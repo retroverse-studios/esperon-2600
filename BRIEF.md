@@ -36,6 +36,8 @@ A painted pack of 36, to print and cut out, with the board game's rules on the l
 
 ## First step
 
+**Built, 2026-12-28.** Two counters, one player against the cartridge or two people, in 32K. A game takes about 26 turns, 13 each. Nobody has any choices to make except at the Heart, as in the old game. *Open:* whether that is enough fun, and whether to let up to four play.
+
 The board, two dice and two counters, with the rules above. It is a game before it is a fortune machine, and the board has to be drawn for both.
 
 ## Where the facts came from
@@ -43,4 +45,5 @@ The board, two dice and two counters, with the rules above. It is a game before 
 Found by searching on 2026-12-26, mostly in secondary pages. Check again at the source before any of it goes on a public page or into the cartridge.
 
 - The Game of Hope: [Lozzy's Lenormand](https://lozzyslenormand.com/the-game-of-hope-two-ways-to-play-the-game/), [Lenormand Reader](https://www.lenormandreader.com/blog/the-game-of-hope), [Johann Kaspar Hechtel](https://en.wikipedia.org/wiki/Johann_Kaspar_Hechtel).
-- Marie Anne Lenormand: from memory, and not looked up yet.
+- Marie Anne Lenormand, 1772 to 1843, fortune teller in Paris: [Wikipedia](https://en.wikipedia.org/wiki/Marie_Anne_Lenormand). Her name was put on the cards after she died.
+- Read again on 2026-12-28. The two accounts agree about what every card does. They disagree on which of 28 and 29 is the gentleman, and on whether the pot matters.

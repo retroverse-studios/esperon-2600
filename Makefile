@@ -25,11 +25,18 @@ test: $(ROM)
 	python3 tests/test_fortune.py
 	python3 tests/test_game.py
 
-# The web page's copies of the cartridge's words and pictures. Needs Pillow and Node.
+# The web page's copies of the cartridge, its words and pictures, the things to print, and its document pages.
+# Needs Pillow, Node, pandoc, Chrome, pdftoppm and the studio's landing-kit beside this folder.
 site: $(ROM)
 	cp $(ROM) downloads/esperon.bin
+	cp $(ROM) site/esperon.bin
 	python3 tools/web_data.py
 	node tests/test_report.mjs
+	python3 tools/compose_print.py site/print
+	python3 tools/deck.py site/print
+	python3 tools/booklet.py
+	node ../landing-kit/pages.mjs
+	node ../landing-kit/pages.mjs check
 
 clean:
 	rm -rf build

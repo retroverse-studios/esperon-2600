@@ -1,0 +1,11 @@
+{
+  "repo": "https://github.com/retroverse-studios/esperon-2600",
+  "pages": [
+    { "from": "MANUAL.md", "to": "manual.html", "toc": 2, "pdf": true,
+      "description": "The manual for ESPERON, Lenormand cards for the Atari 2600: how to have your fortune told, how to make a story of it, and how to play the Game of Hope." },
+    { "from": "AI-USE.md", "to": "ai-use.html" },
+    { "from": "JOURNAL.md", "to": "journal.html" },
+    { "from": "BRIEF.md", "to": "brief.html" },
+    { "from": "art/README.md", "to": "art.html" }
+  ]
+}

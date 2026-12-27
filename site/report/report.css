@@ -6,6 +6,7 @@
 .bar .brand { font: 400 1.5rem/1 Limelight, serif; color: var(--light); margin-right: auto; }
 .page-report main { padding: 1.5rem var(--side) 2rem; }
 .page-report section { padding: 0; }
+.page-report #make { scroll-margin-top: 1rem; }
 .page-report #shelf { margin-top: 3.4rem; max-width: 46rem; }
 .page-report h1 { font-size: clamp(2.2rem, 5.5vw, 3.8rem); line-height: 1.05; margin: 0.4rem 0 1.6rem; overflow-wrap: anywhere; outline: none; }
 .page-report h2 { font-size: 1.8rem; margin-bottom: 0.5rem; }
@@ -30,7 +31,10 @@
 .sign { display: inline-block; width: 1.05rem; height: 1.6rem; image-rendering: pixelated; margin-right: 0.6rem; vertical-align: -0.12rem; }
 .story { max-width: 46rem; }
 #private p + p { margin-top: 0.7rem; }
-.page-report #private, .page-report #bigger { margin-top: 3.4rem; max-width: 46rem; }
+.page-report #private, .page-report #bigger, .page-report #make { margin-top: 3.4rem; max-width: 46rem; }
+#spots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; max-width: 34rem; margin: 1.1rem 0; }
+#spots label { font-size: 1.05rem; }
+#spots select { width: 100%; margin: 0.2rem 0 0; padding: 0.4rem; font-size: 1.05rem; }
 #keep { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0.6rem; max-width: 46rem; }
 .wide { grid-column: 1 / -1; }
 #keep .small { margin: 0; }
@@ -50,7 +54,7 @@ label select { width: auto; max-width: 100%; margin-left: 0.4rem; }
   #keep input { grid-column: 1 / -1; }
 }
 @media print {
-  .notice, .bar, #private, #keep, #shelf, #bigger { display: none; }
+  .notice, .bar, #private, #keep, #shelf, #bigger, #make { display: none; }
   .laid { grid-template-columns: 80mm minmax(0, 1fr); }
   .pair { grid-template-columns: 45mm minmax(0, 1fr); }
   body { background: #fff; color: #000; }

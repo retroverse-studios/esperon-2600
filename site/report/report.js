@@ -1,5 +1,5 @@
 // report.html: the digits after the # become the cartridge's reading, and readings are kept on a shelf in the browser.
-import { parse, tell } from "./reading.js";
+import { parse, tell, link, card } from "./reading.js";
 import * as shelf from "./shelf.js";
 
 const KEY = "esperon-2600-readings", $ = (id) => document.getElementById(id);
@@ -105,6 +105,24 @@ $("keep").onsubmit = (e) => {
   } catch { say("This browser will not store anything for this page, so the reading cannot be saved. You can still print it, or keep the link."); }
 };
 $("print").onclick = () => print();
+
+// ---------------------------------------------------------------- cards from a real pack, as they lie
+const SPOTS = [["Above, left", 1], ["Above", 2], ["Above, right", 3], ["Left", 0], ["You", null], ["Right", 6], ["Below, left", 5], ["Below", 4], ["Below, right", 7]];
+SPOTS.forEach(([text, at], i) => {
+  const l = el("label", text), c = el("select"), all = at === null ? [28, 29] : Array.from({ length: 36 }, (_, n) => n + 1);
+  all.forEach((n) => c.append(el("option", `${n} ${card(n).name.replace("The ", "")}`, { value: n })));
+  c.value = at === null ? 28 : i + 1;
+  l.append(c);
+  $("spots").append(l);
+});
+$("lay").onsubmit = (e) => {
+  e.preventDefault();
+  const took = [...$("spots").querySelectorAll("select")].map((c) => +c.value), around = [];
+  SPOTS.forEach(([, at], i) => { if (at !== null) around[at] = took[i]; });
+  const twice = took.find((n, i) => took.indexOf(n) < i);
+  if (twice) return say(`${card(twice).name} is there twice. A pack has only one of each.`), $("notice").scrollIntoView({ block: "center" });
+  open({ id: null, code: link(took[4], around), asked: "" });
+};
 
 // ---------------------------------------------------------------- the archive
 $("export").onclick = () => {

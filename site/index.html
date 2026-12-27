@@ -16,7 +16,8 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-<script>if (/^#\d{20}$/.test(location.hash)) location.replace("report.html" + location.hash);</script>
+<script>if (/^#\d{20}$/.test(location.hash)) location.replace("report.html" + location.hash);
+if (location.hash === "#pack") location.replace("report.html#make");</script>
 </head>
 <body style="--light: #8fd0a8; --dark: #12301f">
 <header>
@@ -24,8 +25,8 @@
     <p class="kind">Lenormand cards for the Atari 2600</p>
     <h1>ESPERON</h1>
     <p class="line">Thirty-six cards with one plain picture each: a ship, a key, a fox, a letter. One card says little alone, so you read them in pairs.</p>
-    <p class="state">It is being built. The cartridge tells a fortune and plays the old board game, and this page opens when it is finished.</p>
-    <p class="act"><button class="go" id="lift" type="button" aria-pressed="false">Lift the sheet</button><a href="https://github.com/retroverse-studios/esperon-2600/blob/main/JOURNAL.md">Watch it being made</a></p>
+    <p class="state">It is being built. The cartridge tells a fortune and plays the old board game, and this page opens when it is finished. Its <a href="manual.html">manual</a> and <a href="print.html">things to print</a> are ready now: the cards to cut out, a poster, a booklet and a box.</p>
+    <p class="act"><button class="go" id="lift" type="button" aria-pressed="false">Lift the sheet</button><a href="journal.html">Watch it being made</a></p>
   </div>
   <div class="stand" id="stand"><img class="under" src="img/esperon.webp" width="520" height="1090" alt="Painting: an old penny arcade machine, lit from inside"><img class="sheet" src="img/sheet.webp" width="520" height="1090" alt=""></div>
 </header>
@@ -51,7 +52,7 @@
 </main>
 <footer>
   <p>It is for fun. There is no scientific evidence that it tells you anything, and nothing here predicts anything.</p>
-  <p>ESPERON is Michael Borck’s idea, made with the help of generative AI models, the paintings here included. <a href="https://github.com/retroverse-studios/esperon-2600/blob/main/AI-USE.md">How AI was used</a> says which parts. It is free, and <a href="https://github.com/retroverse-studios/esperon-2600">the code is open</a>.</p>
+  <p>ESPERON is Michael Borck’s idea, made with the help of generative AI models, the paintings here included. <a href="ai-use.html">How AI was used</a> says which parts. It is free, and <a href="https://github.com/retroverse-studios/esperon-2600">the code is open</a>.</p>
   <p>From <a href="https://2600.retroverse.studio/">RetroVerse 2600</a>. Not made or endorsed by Atari.</p>
 </footer>
 <script src="sheet.js"></script>

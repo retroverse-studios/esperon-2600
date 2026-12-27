@@ -50,3 +50,12 @@
 - **What next?** The reading used to stop on a line about looking at cards. Now it ends with four choices: the phone, read it again, look at any card, or start again.
 - **The report** shows the nine cards as they lay and has room to say what the television cannot: the cards do not know your question, and the story is yours to make. A bigger ESPERON is not built, so the page says it is planned and points to the arcade.
 - The front page stays under its dust sheet. It hands a reading on to the report.
+
+**Off the screen, 2026-12-27.** Michael asked for the manual, the box art, a label, a poster of the cards, a book of the cards and their meanings, and "maybe even cards you can print", as ARCANON has. He meant the Atari's own cards.
+
+- **The pack** is 36 cards, eight to a sheet, which leaves room for four more. They say how to read a fortune, where the four pairs lie, how to play the game, and where to point a phone. Under each name a small die says what the card does in the game, so the pack is the game as well.
+- **The poster** has the 36 in a square, six by six, because that is the board. Put it on a table with two dice.
+- **The booklet** gives each card a few sentences. The cartridge has room for four words. One page has the first and second half of every pair, 1,260 of them.
+- **The box.** Fourteen paintings. Six were of cards on a table, and an image model only knows ordinary playing cards. Eight were of a fox with a letter in its mouth. It never once held the letter, but in one the letter lies open beside a fox who looks pleased with itself. On the cartridge those two cards say "A letter, and not quite honest."
+- **Cards from a real pack** can go in on the report page, laid out as they lie on the table.
+- The history was checked again before it went into a book. Nothing we read shows that Mlle Lenormand ever used these cards, and the booklet says so.

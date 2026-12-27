@@ -2,9 +2,9 @@
 
 Lenormand cards for the Atari 2600, and the dice game they came from. Thirty-six cards with one plain picture each. Shuffle them all, find your own card, and read the eight around it. Before anybody told fortunes with them they were the squares of a board game, the Game of Hope, and you can play that too.
 
-**[Its page](https://esperon-2600.retroverse.studio/)**, where the machine is still under a dust sheet. [Its report page](https://esperon-2600.retroverse.studio/report.html) is open.
+**[Its page](https://esperon-2600.retroverse.studio/)**, where the machine is still under a dust sheet. [Its manual](https://esperon-2600.retroverse.studio/manual.html), [its report page](https://esperon-2600.retroverse.studio/report.html) and [the things to print](https://esperon-2600.retroverse.studio/print.html) are open.
 
-**Status, 2026-12-27:** it tells a fortune and sends it to a phone, and the board game plays from beginning to end, against the cartridge or between two people. A title picture, a manual and its own page are still to come. The [brief](BRIEF.md) says what is planned and the [journal](JOURNAL.md) tells how it goes.
+**Status, 2026-12-27:** it tells a fortune and sends it to a phone, and the board game plays from beginning to end, against the cartridge or between two people. There are a [manual](MANUAL.md), a box and labels, a booklet of what the cards mean, a poster, and a pack to cut out. A title picture and its own page are still to come. The [brief](BRIEF.md) says what is planned and the [journal](JOURNAL.md) tells how it goes.
 
 ## Try it
 
@@ -60,7 +60,7 @@ ESPERON is one of the Fortune Machines, with [NUMERON](https://github.com/retrov
 
 ## The page
 
-`site/index.html` and its style are written by `tools/soon.py` in [fortune-machines](https://github.com/retroverse-studios/fortune-machines), so change them there. The report page, `site/report.html` and `site/report/`, belongs here. `make site` writes its words and pictures from the cartridge's own and tests it.
+`site/index.html` and its style are written by `tools/soon.py` in [fortune-machines](https://github.com/retroverse-studios/fortune-machines), so change them there. The report page, `site/report.html` and `site/report/`, belongs here, and so do `site/print.html` and `site/docs.css`. `make site` writes the report's words and pictures from the cartridge's own and tests it, makes the things to print, and turns the manual and the other documents into pages. `tools/deck.py` makes the pack and the poster, `tools/booklet.py` the booklet, with its longer words from [`words/booklet.txt`](words/booklet.txt), and `tools/compose_print.py` the box and labels, from the [painting](art/README.md).
 
 ## Who made this, and how
 
@@ -68,4 +68,4 @@ ESPERON is made with the help of generative AI models, under the direction of Mi
 
 ## Licence
 
-The code and the cartridge are under the MIT licence ([`LICENSE`](LICENSE)). The words, pictures and documents are under CC BY-NC-SA 4.0 ([`LICENSE-DOCS`](LICENSE-DOCS)).
+The code and the cartridge are under the MIT licence ([`LICENSE`](LICENSE)). The words, pictures, documents and things to print are under CC BY-NC-SA 4.0 ([`LICENSE-DOCS`](LICENSE-DOCS)).

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How AI was used · ESPERON for the Atari 2600</title>
+<meta name="description" content="ESPERON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-27: a brief, a page, a report page, a…">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body class="page-ai-use" style="--light: #8fd0a8; --dark: #12301f">
+<nav class="bar">
+  <a class="brand" href="./">ESPERON</a>
+  <a href="report.html">Readings</a>
+  <a href="manual.html">Manual</a>
+  <a href="print.html">Print</a>
+  <a href="ai-use.html">How made</a>
+</nav>
+<div class="doc-head">
+  <h1>How AI was used</h1>
+  
+</div>
+<main class="doc-wrap">
+  
+  <article class="doc">
+<p>ESPERON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-27: a brief, a page, a report page, a manual, a cartridge that tells a fortune and plays the board game, and a pack of cards, a poster, a booklet, a box and labels to print.</p>
+<h2 id="what-generative-ai-models-did">What generative AI models did</h2>
+<ul>
+<li><strong>The brief.</strong> Looked up the history, suggested the name and how it could work on the console, and wrote <a href="brief.html"><code>BRIEF.md</code></a>.</li>
+<li><strong>The program.</strong> Wrote the 6502 assembly in <code>src/</code>, on the lab kit the other machines use, and the tests in <code>tests/</code>.</li>
+<li><strong>The cards.</strong> Drew the 36 small pictures, the dice and the five signs, in <code>tools/pictures.py</code>, and the 36 large ones, in <code>tools/large.py</code>, and wrote what each card says in the game and in a reading. What each one does comes from the old rules, and the meanings follow the usual ones.</li>
+<li><strong>The page.</strong> Wrote the words, the HTML, the styles and the script. An image model painted the cabinet and the dust sheets, from descriptions that a language model wrote.</li>
+<li><strong>The report page.</strong> Wrote the QR code's program and the page it opens, from HEXON's.</li>
+<li><strong>The things to print.</strong> Wrote the booklet, and the programs that lay out the pack, the poster, the booklet, the box and the labels. The cards on them are the cartridge's. An image model painted the fox on the box and the booklet. <a href="art.html">The art page</a> has the words it was given. A program sets all the lettering.</li>
+<li><strong>The documents.</strong> Wrote the manual, the README, the journal and this page.</li>
+</ul>
+<h2 id="what-i-did">What I did</h2>
+<p>I asked what could follow NUMERON, ASTRON and ARCANON, named Lenormand cards as one of them, and asked for a brief. I agreed to the name. I asked for every one to work on the Atari 2600. I played the first version of the game, said that it dragged at the end, and asked where the fortune telling was. I played the second and asked if the reading should zoom in on the cards. I agreed to one zoom for each pair. I found the reading hard to follow, asked if there was a summary, and agreed to a page with all of it at the end. I found the names of the four places obscure and asked for an icon for each. I asked for the QR code that the other machines have. I asked for the manual, the box, the label, the poster, the book of meanings, and the Atari cards to print.</p>
+<p>I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out how to program it are.</p>
+<h2 id="what-ai-did-not-make">What AI did not make</h2>
+<p>The fonts on the page are Limelight, by Eben Sorkin, and Alegreya Sans, by Juan Pablo del Peral. Johann Kaspar Hechtel of Nuremberg published the Game of Hope about 1799. The cards were later named after Marie Anne Lenormand. The brief lists where the facts came from. The rules come from his leaflet, in Steph Myriel Es-Tragon's English translation. <a href="manual.html#which-parts-are-ours">The manual</a> links to it and says which rules are ours. dasm, which builds the cartridge, and Stella, which plays it, were made by other people. The way six sprites are drawn in a row was worked out by programmers of the 2600 long ago.</p>
+<h2 id="how-the-work-is-checked">How the work is checked</h2>
+<ul>
+<li>I play each of these games in Stella, in the browser, and from a Harmony cartridge on a real Atari 2600, early in the build and again when it is finished. This one is at the start. I plan to try it on an UnoCart and a Wi-Fi cartridge too.</li>
+<li>I check the work by playing it. I do not review the code line by line; the automated checks below do that job.</li>
+<li><code>tests/test_fair.py</code> throws the dice 120,000 times, and counts the faces, the pairs, and each throw beside the one before.</li>
+<li><code>tests/test_fortune.py</code> has fortunes told, and compares every page with the cards as they lie on the board. It reads the large cards from what the display chip is sent, and checks every dot and colour of all 36. It also deals 50,000 times and counts where each card falls.</li>
+<li>The QR code is compared square by square with one made in Python, and a separate QR reader read it from the emulator's screen.</li>
+<li><code>tests/test_report.mjs</code> compares the report page with 3,000 readings dealt in Python, and tests the shelf. A program opened the page at four screen sizes, saved a reading, deleted it and brought it back, and printed it.</li>
+<li><code>tests/test_game.py</code> plays in an emulator with the joystick, whole games and every card from 4 to 36, and compares each turn with the rules written a second time in Python. Every frame is 262 lines, which is what a television expects.</li>
+<li><code>tools/booklet.py</code> stops if any of a card's words are missing from its page. <code>tools/deck.py</code> stops if the back of a card shows which way up it is.</li>
+<li>The front page was opened by a program at four screen sizes. It lifted the sheet and looked for errors.</li>
+</ul>
+<p>Mistakes may remain. If you find one, please <a href="https://github.com/retroverse-studios/esperon-2600/issues">open an issue</a> or send a pull request.</p>
+<h2 id="the-project-history">The project history</h2>
+<p>Commits that a model helped with carry a <code>Co-Authored-By</code> line. So far that is all of them.</p>
+
+  </article>
+</main>
+<footer>
+  <p>It is for fun. There is no scientific evidence that it tells you anything, and nothing here predicts anything.</p>
+  <p>ESPERON is made by <a href="https://2600.retroverse.studio/">RetroVerse Studios</a> with the help of generative AI models: <a href="ai-use.html">how</a>. This page is made from <code>AI-USE.md</code> in the <a href="https://github.com/retroverse-studios/esperon-2600">repository</a>.</p>
+  <p>Not made or endorsed by Atari.</p>
+</footer>
+</body>
+</html>

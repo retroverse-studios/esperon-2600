@@ -29,3 +29,9 @@
 - **36 large pictures.** Each is 24 dots wide, three times the small ones, and has a colour for every row. The fox, the ship and the bouquet gain the most.
 - **Not side by side.** With both cards on the same lines the console has no time left to change colours. So the first card lies upper left and the second lower right, which is also the order of the two lines of words.
 - **Two mistakes on the way.** Every pair came out as the Fox and the Rider, because the sound of the card turning over wiped the note of which pair it was. And a new variable, stored just after the 36 cards, put a small mark at the bottom of the board. The board looks one card too far there, and the number it found cost it one cycle.
+
+**What does it all mean, 2026-12-27.** Michael liked the zoom, but was still trying to understand the reading. Was there a summary, or did it keep looping? There was none. Four sentences went by one at a time, and nothing put them together.
+
+- **All of it on one page.** The reading now ends with the four sentences under each other, marked BEHIND, MIND, FEET and AHEAD, with the advice below. It writes itself out in about a third of a second.
+- **Six cards say less.** A label takes a third of a line, and six of the things were too long to go beside one. "Something with roots" is now "a deep root", and "a powerful friend" is "a strong friend".
+- **The README says how to read it**, with one whole reading made into a story. The manual should do the same.

@@ -19,7 +19,19 @@ Left and right on the title choose a fortune, a game for one or a game for two. 
 3. All 36 cards are laid out, and a red counter marks yours. Fire or right turns the page, and left goes back.
 4. The card on your left is behind you. The one above is on your mind, the one below is under your feet, and the one on your right is ahead. Each is read with the corner beside it, and the corner gives it its colouring: the Tower and the Rider are "An office, on its way to you."
 5. Each pair has two pages. The first marks the two cards in blue on the board and names them. The second shows them large and in colour, the first upper left and its companion lower right, with their sentence below.
-6. The card ahead of you suggests something to try. After that, move about with the joystick and see what any of the 36 means.
+6. The card ahead of you suggests something to try.
+7. The last page has all four sentences and the advice together, to read from top to bottom. After that, move about with the joystick and see what any of the 36 means.
+
+To make sense of it, join the four into one story about your question:
+
+| Label | Where the cards lie | What it is about | One reading |
+| --- | --- | --- | --- |
+| BEHIND | left | what has been | The House and the Fox: "Your own house, and not quite honest." |
+| MIND | above | what you are thinking about | The Tree and the Dog: "A deep root, and you can trust it." |
+| FEET | below | what it all rests on | The Stork and the Snake: "A change, with a twist in it." |
+| AHEAD | right | what is coming | The Birds and the Bear: "A conversation, with real weight." |
+
+Something at home was not quite straight. You are thinking about an old tie that you can trust. Things are shifting underneath, and a serious talk is on the way. The advice was "Ring them up." Somebody else would tell it differently, and that is the game.
 
 ### The Game of Hope
 

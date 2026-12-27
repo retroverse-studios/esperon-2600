@@ -32,7 +32,7 @@ turned  ds 1                    ; 1: it has been to the end and is coming back
 hop     ds 1                    ; 1: a card sent it. Not a walk, so where it stops does nothing
 die     ds 2                    ; 0 to 5, or $FF not known yet
 dlo     ds 2                    ; the picture of each die, for the kernel: which face, and how far up
-view    ds 1                    ; 1: the dice are over the board. $80: the board is shuffled. $C0: two large cards
+view    ds 1                    ; 1: the dice are over the board. $80: the board is shuffled. $C0: two large cards. $20: words, all the way up
 xs      ds 2                    ; where each counter is on the screen,
 ys      ds 2                    ; and in which row: 2 for the top one, 4, 8 and so on
 menu    ds 1                    ; the title's choice: a fortune, one player, two
@@ -49,5 +49,6 @@ deal    = line                  ; 36: the cards as they lie, 0 to 35, down the c
 page    = left                  ; of the reading
 me      = dirn                  ; the card that is you, 27 or 28
 home    = turned                ; and where it lies, as deal counts
+todo    = stuck                 ; pieces of the page of words still to draw
 at      = hop                   ; the card being looked at
 next    = die                   ; the shuffle: cards still to do

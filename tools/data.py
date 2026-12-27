@@ -36,6 +36,7 @@ SAY = {                                 # what the screen says between cards, tw
     "LOOK": ("THAT IS YOUR FORTUNE.", "NOW LOOK AT ANY CARD"),
 }
 WAYS = ("BEHIND YOU:", "ON YOUR MIND:", "UNDER YOUR FEET:", "AHEAD OF YOU:")       # left, above, below, right
+WHERE = ("BEHIND:", "MIND:", "FEET:", "AHEAD:")         # the same four on the page with all of it
 TRY = "SOMETHING TO TRY:"
 WAIT, HEART, WIN = 0x80, 0x81, 0x82
 
@@ -63,10 +64,10 @@ def readings():
     return [r[1:] for r in rows]
 
 
-def say(text):
+def say(text, room=24, to=str.center):
     s = cells(text)
-    assert len(s) <= 24, f"{text!r} is {len(s)} cells"
-    return "        .byte " + ",".join(f"${ord(c):02X}" for c in s.center(24)) + f"   ; {text}\n"
+    assert len(s) <= room, f"{text!r} is {len(s)} cells, not {room}"
+    return "        .byte " + ",".join(f"${ord(c):02X}" for c in to(s, room)) + f"   ; {text}\n"
 
 
 def halves(name):
@@ -116,6 +117,8 @@ def main(out):
     big(out, head)
     with open(os.path.join(out, "pairs.inc"), "w") as f:
         f.write(head + "".join(say(r[1]) + say(r[2]) for r in rs))
+    with open(os.path.join(out, "all.inc"), "w") as f:          # the pairs again from the left edge, for the page with all of it: a thing goes beside its label
+        f.write(head + "".join(say(r[1], 16, str.ljust) + say(r[2], 24, str.ljust) for r in rs) + "AllWhere\n" + "".join(say(t, 8, str.ljust) for t in WHERE))
     with open(os.path.join(out, "advice.inc"), "w") as f:
         f.write(head + "".join(say(TRY) + say(r[3]) for r in rs))
     with open(os.path.join(out, "does.inc"), "w") as f:         # one for card 0 too, which is nowhere

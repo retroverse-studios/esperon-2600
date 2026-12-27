@@ -11,9 +11,16 @@
 GaKernel
         bit view
         bvs Zoom
+        lda view
+        cmp #$20
+        beq .words
         lda #SL_BOARD
         sta $3F
         jmp Board
+.words  ldy #78                 ; no board: the kit's whole picture, which is words, in the colour the board left.
+        sta WSYNC               ; It is late, so two lines go by in place of the top row, which is blank
+        sta WSYNC
+        jmp HiGo
 GaGive  jsr Return              ; long after the HMOVE that put the sprites back
         sta HMCLR
         jmp HiTail
@@ -47,7 +54,7 @@ FarStr  sta tcol
         inc tptr+1
 .n      lda #12
         sta tlen
-        lda curslice
+FarGo   lda curslice            ; the same with tcol, tptr and tlen ready
         pha
         lda wslice
         sta curslice

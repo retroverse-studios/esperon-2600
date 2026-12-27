@@ -20,6 +20,7 @@ SL_ADVICE       = 6             ; and something to try
 SL_FORTUNE      = 7             ; room 1: the reading
 SL_NAMES        = 8             ; two names on one line, and the four directions
 SL_BIG          = 9             ; the 36 large pictures, 18 here and 18 in slice 10
+SL_ALL          = 11            ; the pairs again, for the page with all of the reading
 
 KIT_SCANLINES   = 1             ; a picture that does not flicker
 KIT_NO_MULTIPLY = 1
@@ -87,6 +88,10 @@ ZPEND
         org [SL_BIG+1] * $800
         rorg $F000
         include "big1.inc"
+
+        org SL_ALL * $800
+        rorg $F000
+        include "all.inc"
 
         SUBROUTINE              ; the kit's local labels start afresh
         include "kit_fixed.inc"

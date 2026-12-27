@@ -5,7 +5,7 @@
 ; in four pairs: the one behind you, over you, under you and ahead of you is the thing,
 ; and the corner next to it gives it its colouring. No card of the eight is left out.
 ; Each pair has two pages: where the two cards lie on the board, and then both of them large
-; with the sentence they make.
+; with the sentence they make. After the advice comes a page with all four sentences and the advice.
 ; Your card is always dealt to one of the 16 middle places, so that it has all eight neighbours;
 ; any of the 16 is as likely, and so is any order of the rest.
 ;
@@ -17,7 +17,7 @@ F_MIX   = 2                     ; fire is held: shuffling
 F_DEAL  = 3                     ; one more shuffle from top to bottom
 F_READ  = 4                     ; a page at a time
 F_LOOK  = 5                     ; any card you like
-PAGES   = 10
+PAGES   = 11
 
         SUBROUTINE
 FoInit  ldx #0                  ; the cards in order
@@ -35,6 +35,8 @@ FoInit  ldx #0                  ; the cards in order
         sta view
         lda #$20
         sta pair
+        lda #0
+        sta todo
         lda #28
         sta pos
         lda #29
@@ -60,6 +62,7 @@ FoWork  cmp #0
         lsr
         bcs .leave
         jsr .play
+        jsr All
         jmp Words
 .leave  lda #ROOM_MENU
         sta nextroom
@@ -241,14 +244,18 @@ Page    lda #0                  ; so that no page goes by unread
         sta view
         lda #$20
         sta pair
+        lda #0
+        sta todo
         lda page
         bne .some
         sta pos+1
         lda #SAY_THERE
         jmp Tell
-.some   cmp #PAGES-1
+.some   cmp #PAGES-2
         bcc .pair
         beq .advice
+        cmp #PAGES-1
+        beq .all
         lda home                ; the last: look round
         sta at
         jsr PosOf
@@ -257,6 +264,11 @@ Page    lda #0                  ; so that no page goes by unread
         jsr Tell
         lda #F_LOOK
         jmp Go
+.all    lda #$20                ; all of it. The advice stays where it is, under the rest
+        sta view
+        lda #20
+        sta todo
+        rts
 .advice lda home                ; from the card ahead
         clc
         adc #6
@@ -334,6 +346,82 @@ Beside  .byte -6, -1, 1, 6      ; behind, over, under, ahead
 Corner  .byte -7, 5, -5, 7      ; and the corner after each, going round
 First   .byte -7, -1, -5, 6     ; the upper one of the two, or the left one
 Two     .byte $60, $21, $21, $60        ; and where the other is from there: below it, or next
+
+; All: the next piece of the page with all of it, if there is one to draw, and time. Five pieces to a
+; sentence: its label, the thing in two pieces, and the colouring in two.
+        SUBROUTINE
+.out    rts
+All     lda todo
+        beq .out
+        lda whalf               ; the two lines under it go first
+        bne .out
+        TIME_LEFT TEXT_TICKS+7
+        bcc .out
+        lda #20
+        sec
+        sbc todo
+        dec todo
+        ldx #$FF
+.five   inx                     ; X the sentence, Y the piece
+        tay
+        sbc #5                  ; carry is set
+        bcs .five
+        lda PieceCol,y
+        sta tcol
+        lda PieceLen,y
+        sta tlen
+        txa
+        asl
+        asl
+        asl
+        asl
+        adc PieceRow,y
+        sta trow
+        lda #SL_ALL
+        sta wslice
+        tya
+        bne .words
+        txa                     ; the label
+        asl
+        asl
+        asl
+        adc #<AllWhere
+        sta tptr
+        lda #>AllWhere
+        adc #0
+        sta tptr+1
+        jmp FarGo
+.words  lda Beside,x
+        cpy #3
+        bcc .card
+        lda Corner,x
+.card   clc
+        adc home
+        tax
+        lda deal,x
+        tax
+        lda PieceAt,y
+        clc
+        adc PairLo,x
+        sta tptr
+        lda PairHi,x
+        adc #0
+        sta tptr+1
+        jmp FarGo
+PieceCol .byte 0, 8, 20, 0, 12
+PieceLen .byte 8, 12, 4, 12, 12
+PieceRow .byte 1, 1, 1, 8, 8
+PieceAt  .byte 0, 0, 12, 16, 28
+.c      SET 0
+PairLo  REPEAT 36               ; 40 characters to a card
+        .byte <[$F000+.c*40]
+.c      SET .c+1
+        REPEND
+.c      SET 0
+PairHi  REPEAT 36
+        .byte >[$F000+.c*40]
+.c      SET .c+1
+        REPEND
 
 ; Name: A and Y are where line A of SL_NAMES is, 24 characters each. X is kept.
         SUBROUTINE

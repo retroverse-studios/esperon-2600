@@ -111,11 +111,22 @@ class Teller(Game):
             pages += [((way, f"{short(a)} & {short(k)}"), {(r + y) * 6 + c + x + 1, (r + v) * 6 + c + u + 1}, None),
                       ((READ[a - 1][1], READ[k - 1][2]), None, (a, k))]
         pages.append((("SOMETHING TO TRY:", READ[b[r][c + 1] - 1][3]), {r * 6 + c + 2}, None))
+        pages.append((pages[-1][0], None, None))    # and all of it on one page, over the same advice
+        whole = tuple(" ".join(t.split()) for i, w in enumerate(("BEHIND:", "MIND:", "FEET:", "AHEAD:")) for t in (f"{w} {pages[2 + i * 2][0][0]}", pages[2 + i * 2][0][1]))
         for i, (words, blue, cards) in enumerate(pages):
             assert self.said() == words, (i, self.said(), words)
             assert self.large() == cards, (i, cards)
             self.frames(3)
             assert blue is None or self.marked() == blue, (i, blue, self.marked())
+            if i == 10:
+                assert self.z("todo")               # still being written: back, and on again
+                self.press("L"); self.frames(12)
+                assert self.large() is None and self.marked() == pages[9][1] and not self.z("todo")
+                self.press("R")
+                self.until(lambda: not self.z("todo"), 40)
+                self.frames(2)
+                assert self.said([r + d for r in (1, 17, 33, 49) for d in (0, 7)]) == whole, whole
+                assert self.said() == words and self.z("view") == 0x20
             if i in (3, 4):                         # back a page, and on again
                 self.press("L"); self.frames(9)
                 assert self.said() == pages[i - 1][0] and self.large() == pages[i - 1][2], self.said()
@@ -193,7 +204,7 @@ def part(p):
         g.begin(me, hold)
         b, r, c = g.reading(me)
         g.look(b, r, c, rng, 25)
-        out.append((True, f"the {'lady' if me == 29 else 'gentleman'}: 10 pages, four of them large, back and on, and 25 looks round, all as dealt"))
+        out.append((True, f"the {'lady' if me == 29 else 'gentleman'}: 11 pages, four of them large and one with all of it, back and on, and 25 looks round, all as dealt"))
         g.frames(20)
         g.press(**({"reset": True} if turn else {"fire": True}))
         g.until(lambda: g.z("room") == 0 and not g.z("clearing"))

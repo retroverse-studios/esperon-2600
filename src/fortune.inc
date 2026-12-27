@@ -4,6 +4,8 @@
 ; They are laid out on the board, and your card is found. The eight cards around it are read
 ; in four pairs: the one behind you, over you, under you and ahead of you is the thing,
 ; and the corner next to it gives it its colouring. No card of the eight is left out.
+; Each pair has two pages: where the two cards lie on the board, and then both of them large
+; with the sentence they make.
 ; Your card is always dealt to one of the 16 middle places, so that it has all eight neighbours;
 ; any of the 16 is as likely, and so is any order of the rest.
 ;
@@ -15,7 +17,7 @@ F_MIX   = 2                     ; fire is held: shuffling
 F_DEAL  = 3                     ; one more shuffle from top to bottom
 F_READ  = 4                     ; a page at a time
 F_LOOK  = 5                     ; any card you like
-PAGES   = 14
+PAGES   = 10
 
         SUBROUTINE
 FoInit  ldx #0                  ; the cards in order
@@ -31,6 +33,8 @@ FoInit  ldx #0                  ; the cards in order
         bne .each
         lda #$80
         sta view
+        lda #$20
+        sta pair
         lda #28
         sta pos
         lda #29
@@ -233,6 +237,10 @@ Reading lda clock
 Page    lda #0                  ; so that no page goes by unread
         sta clock
         jsr Tick
+        lda #$80
+        sta view
+        lda #$20
+        sta pair
         lda page
         bne .some
         sta pos+1
@@ -258,66 +266,91 @@ Page    lda #0                  ; so that no page goes by unread
         lda deal,x
         ldx #SL_ADVICE
         jmp Say
-.pair   ldx #$FF                ; three pages to each of the four: X the direction, Y which page
-        sec
-        sbc #1
-.three  inx
+.pair   sbc #0                  ; carry is clear: this is page - 1
+        lsr                     ; two pages to each of the four. X the direction, carry which page
+        tax
+        lda home
+        bcs .large
+        adc Beside,x            ; where they lie. Carry is clear
         tay
-        sbc #3                  ; carry is set
-        bcs .three
-        tya
-        beq .thing
-        dey
-        beq .beside
-        lda home                ; what the two say together
+        lda deal,y
+        jsr Name
+        sta two
+        sty two+1
+        lda home
+        clc
+        adc Corner,x
+        tay
+        lda deal,y
+        jsr Name
+        sta tail
+        sty tail+1
+        txa                     ; the directions come after the 36 names
+        clc
+        adc #36
+        jsr Name
+        sta one
+        sty one+1
+        lda #SL_NAMES
+        sta wslice
+        lda #4
+        sta whalf
+        lda Two,x
+        sta pair
+        lda home
+        clc
+        adc First,x
+        jsr PosOf
+        sta pos+1
+        lda #$FF                ; straight there
+        sta xs+1
+.r      rts
+.large  lda #$C0                ; what the two say together
+        sta view
+        lda home
+        clc
+        adc Corner,x
+        tay
+        lda deal,y
+        sta big+1
+        lda home
         clc
         adc Beside,x
         tay
         lda deal,y
-        pha
-        jsr .corner
-        ldx #SL_PAIRS           ; the corner's colouring is the second line of its pair
+        sta big
+        lda big+1               ; the corner's colouring is the second line of its pair
+        ldx #SL_PAIRS
         jsr Say
-        pla
+        lda big
         jsr Nth                 ; and the thing is the first line of the other's
         sta one
         sty one+1
-.r      rts
-.corner lda home                ; the blue counter to the corner, and A its card
-        clc
-        adc Corner,x
-.show   tax
-        jsr PosOf
-        sta pos+1
-        lda deal,x
-        rts
-.thing  txa                     ; a direction, and the card there
-        pha
-        lda home
-        clc
-        adc Beside,x
-        jsr .show
-        jmp .name
-.beside lda #4                  ; the corner's own name
-        pha
-        jsr .corner
-.name   ldx #SL_MEAN
-        jsr Say
-        pla
-        tax
-        lda one                 ; the name goes to the second line
-        ldy one+1
-        pha
-        lda WayLo,x
-        sta one
-        lda WayHi,x
-        sta one+1
-        pla
-        jmp Second
+        lda #7                  ; a card turned over
+        ldx #8
+        ldy #9
+        jmp Noise
 Beside  .byte -6, -1, 1, 6      ; behind, over, under, ahead
 Corner  .byte -7, 5, -5, 7      ; and the corner after each, going round
-WayLo   .byte <WAYS, <[WAYS+24], <[WAYS+48], <[WAYS+72], <[WAYS+96]
-WayHi   .byte >WAYS, >[WAYS+24], >[WAYS+48], >[WAYS+72], >[WAYS+96]
+First   .byte -7, -1, -5, 6     ; the upper one of the two, or the left one
+Two     .byte $60, $21, $21, $60        ; and where the other is from there: below it, or next
+
+; Name: A and Y are where line A of SL_NAMES is, 24 characters each. X is kept.
+        SUBROUTINE
+Name    stx keep
+        pha
+        lsr
+        jsr Nth                 ; two lines to a pair
+        tax
+        pla
+        lsr
+        txa
+        bcc .even
+        adc #23                 ; carry is set
+        bcc .even
+        iny
+.even   ldx keep
+        rts
 
         SUBROUTINE
 Look    lda held
@@ -374,3 +407,5 @@ Look    lda held
         pla
         tax
 .r      rts
+
+        include "bigptr.inc"

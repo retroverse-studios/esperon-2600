@@ -18,7 +18,8 @@ Left and right on the title choose a fortune, a game for one or a game for two. 
 2. Think of a question, and hold fire to shuffle. Let go when you like.
 3. All 36 cards are laid out, and a red counter marks yours. Fire or right turns the page, and left goes back.
 4. The card on your left is behind you. The one above is on your mind, the one below is under your feet, and the one on your right is ahead. Each is read with the corner beside it, and the corner gives it its colouring: the Tower and the Rider are "An office, on its way to you."
-5. The card ahead of you suggests something to try. After that, move about with the joystick and see what any of the 36 means.
+5. Each pair has two pages. The first marks the two cards in blue on the board and names them. The second shows them large and in colour, the first upper left and its companion lower right, with their sentence below.
+6. The card ahead of you suggests something to try. After that, move about with the joystick and see what any of the 36 means.
 
 ### The Game of Hope
 
@@ -28,7 +29,7 @@ Left and right on the title choose a fortune, a game for one or a game for two. 
 4. At the Heart, choose the gentleman or the lady.
 5. The first to the Anchor, card 35, takes the pot. You must arrive forwards: a throw past card 36 is walked back.
 
-`make` builds it, with [dasm](https://dasm-assembler.github.io/) and Python 3. `make test` checks that the dice and the shuffle are fair, has fortunes told and compares every page with the cards as they lie, and plays whole games and every card by the joystick against the rules written a second time. What the cards say and do in the game is in [`words/cards.txt`](words/cards.txt), what they say in a reading is in [`words/readings.txt`](words/readings.txt), and their pictures are in [`tools/pictures.py`](tools/pictures.py). `kit/` is the lab kit that the other machines are built on.
+`make` builds it, with [dasm](https://dasm-assembler.github.io/) and Python 3. `make test` checks that the dice and the shuffle are fair, has fortunes told and compares every page with the cards as they lie, checks every dot and colour of the 36 large cards, and plays whole games and every card by the joystick against the rules written a second time. What the cards say and do in the game is in [`words/cards.txt`](words/cards.txt), what they say in a reading is in [`words/readings.txt`](words/readings.txt), their small pictures are in [`tools/pictures.py`](tools/pictures.py), and the large ones are in [`tools/large.py`](tools/large.py). `kit/` is the lab kit that the other machines are built on.
 
 ## The rules
 

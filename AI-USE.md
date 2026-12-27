@@ -6,13 +6,13 @@ ESPERON is made with the help of generative AI models. This page says what they 
 
 - **The brief.** Looked up the history, suggested the name and how it could work on the console, and wrote [`BRIEF.md`](BRIEF.md).
 - **The program.** Wrote the 6502 assembly in `src/`, on the lab kit the other machines use, and the tests in `tests/`.
-- **The cards.** Drew the 36 small pictures and the dice, in `tools/pictures.py`, and wrote what each card says in the game and in a reading. What each one does comes from the old rules, and the meanings follow the usual ones.
+- **The cards.** Drew the 36 small pictures and the dice, in `tools/pictures.py`, and the 36 large ones, in `tools/large.py`, and wrote what each card says in the game and in a reading. What each one does comes from the old rules, and the meanings follow the usual ones.
 - **The page.** Wrote the words, the HTML, the styles and the script. An image model painted the cabinet and the dust sheets, from descriptions that a language model wrote.
 - **The documents.** Wrote the README, the journal and this page.
 
 ## What I did
 
-I asked what could follow NUMERON, ASTRON and ARCANON, named Lenormand cards as one of them, and asked for a brief. I agreed to the name. I asked for every one to work on the Atari 2600. I played the first version of the game, said that it dragged at the end, and asked where the fortune telling was.
+I asked what could follow NUMERON, ASTRON and ARCANON, named Lenormand cards as one of them, and asked for a brief. I agreed to the name. I asked for every one to work on the Atari 2600. I played the first version of the game, said that it dragged at the end, and asked where the fortune telling was. I played the second and asked if the reading should zoom in on the cards. I agreed to one zoom for each pair.
 
 I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out how to program it are.
 
@@ -25,7 +25,7 @@ The fonts on the page are Limelight, by Eben Sorkin, and Alegreya Sans, by Juan 
 - I play each of these games in Stella, in the browser, and from a Harmony cartridge on a real Atari 2600, early in the build and again when it is finished. This one is at the start. I plan to try it on an UnoCart and a Wi-Fi cartridge too.
 - I check the work by playing it. I do not review the code line by line; the automated checks below do that job.
 - `tests/test_fair.py` throws the dice 120,000 times, and counts the faces, the pairs, and each throw beside the one before.
-- `tests/test_fortune.py` has fortunes told, and compares every page with the cards as they lie on the board. It also deals 50,000 times and counts where each card falls.
+- `tests/test_fortune.py` has fortunes told, and compares every page with the cards as they lie on the board. It reads the large cards from what the display chip is sent, and checks every dot and colour of all 36. It also deals 50,000 times and counts where each card falls.
 - `tests/test_game.py` plays in an emulator with the joystick, whole games and every card from 4 to 36, and compares each turn with the rules written a second time in Python. Every frame is 262 lines, which is what a television expects.
 - The page was opened by a program at four screen sizes. It lifted the sheet and looked for errors.
 

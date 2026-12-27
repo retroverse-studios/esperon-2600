@@ -4,7 +4,7 @@
 ; Built on the lab kit (kit/KIT.md): a 3E cartridge of 2K ROM slices with 1K banks
 ; of RAM. The title and the game are one room, game.inc, and the
 ; reading another, fortune.inc. The board and the dice are drawn by a kernel
-; of their own, board.inc, and the kit draws the two lines of words under them.
+; of their own, board.inc, the two large cards by another, zoom.inc, and the kit draws the two lines of words under them.
 ; tools/data.py packs the words and the pictures.
 
         processor 6502
@@ -18,7 +18,8 @@ SL_MEAN         = 4             ; what it means in a reading
 SL_PAIRS        = 5             ; and as a thing, and as a colouring
 SL_ADVICE       = 6             ; and something to try
 SL_FORTUNE      = 7             ; room 1: the reading
-WAYS            = $F000+36*48   ; the four directions and BESIDE IT, after the 36 meanings
+SL_NAMES        = 8             ; two names on one line, and the four directions
+SL_BIG          = 9             ; the 36 large pictures, 18 here and 18 in slice 10
 
 KIT_SCANLINES   = 1             ; a picture that does not flicker
 KIT_NO_MULTIPLY = 1
@@ -74,6 +75,18 @@ ZPEND
         rorg $F000
         include "fortune.inc"
         ECHO "slice 7, the fortune:", [$F800 - *]d, "bytes free"
+
+        org SL_NAMES * $800
+        rorg $F000
+        include "names.inc"
+
+        org SL_BIG * $800
+        rorg $F000
+        include "big0.inc"
+
+        org [SL_BIG+1] * $800
+        rorg $F000
+        include "big1.inc"
 
         SUBROUTINE              ; the kit's local labels start afresh
         include "kit_fixed.inc"

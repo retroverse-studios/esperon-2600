@@ -31,6 +31,8 @@ GaInit  lda rnd                 ; when fire is let go decides the rest
 ; falls through
 Title   lda #0
         sta view
+        lda #$20
+        sta pair
         lda #1
         sta pos
         sta pos+1
@@ -77,8 +79,10 @@ GaWork  cmp #0
 TellAnd jsr Tell
         lda #<line
         sta two
+        sta tail
         lda #0
         sta two+1
+        sta tail+1
         ldx two_up              ; YOU and ESPERON, or RED and BLUE
         beq .start
         ldx #24

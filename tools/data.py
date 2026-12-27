@@ -6,6 +6,7 @@ Counts a line's cells and stops if one is too long: 24 of them, and an M or a W 
 """
 import os, re, sys
 
+import large as L
 import pictures as P
 from font import cells
 
@@ -34,7 +35,7 @@ SAY = {                                 # what the screen says between cards, tw
     "THERE": ("YOU ARE THE RED ONE.", "FIRE: READ ROUND YOU"),
     "LOOK": ("THAT IS YOUR FORTUNE.", "NOW LOOK AT ANY CARD"),
 }
-WAYS = ("BEHIND YOU:", "ON YOUR MIND:", "UNDER YOUR FEET:", "AHEAD OF YOU:", "AND BESIDE IT:")       # left, above, below, right
+WAYS = ("BEHIND YOU:", "ON YOUR MIND:", "UNDER YOUR FEET:", "AHEAD OF YOU:")       # left, above, below, right
 TRY = "SOMETHING TO TRY:"
 WAIT, HEART, WIN = 0x80, 0x81, 0x82
 
@@ -68,6 +69,33 @@ def say(text):
     return "        .byte " + ",".join(f"${ord(c):02X}" for c in s.center(24)) + f"   ; {text}\n"
 
 
+def halves(name):
+    a, b = cells(name) + " ", cells("& " + name)
+    assert max(len(a), len(b)) <= 12, name
+    return "        .byte " + ",".join(f"${ord(c):02X}" for c in a.rjust(12) + b.ljust(12)) + f"   ; {name}\n"
+
+
+STRIDE = 27                             # a strip of a large picture: 26 rows, the bottom one first, and a blank one. Nine to a page
+
+
+def big(out, head):
+    """The large pictures, 18 to a slice, each four strips: three of 8 dots and one of colours. And where each strip is"""
+    where = []
+    for half in (0, 1):
+        strips = []
+        for p in L.large()[half * 18:half * 18 + 18]:
+            strips += [[P.bits(r[0][k:k + 8]) for r in reversed(p)] for k in (0, 8, 16)] + [[r[1] for r in reversed(p)]]
+        with open(os.path.join(out, f"big{half}.inc"), "w") as f:
+            f.write(head)
+            for page in range(8):
+                f.write("        ALIGN 256\n" + "".join(table("", [0] + s) for s in strips[page * 9:page * 9 + 9]) + "        .byte 0\n")
+    for card in range(36):
+        s = card % 18 * 4
+        where.append([(0xF000 + k // 9 * 256 + k % 9 * STRIDE) for k in range(s, s + 4)])
+    with open(os.path.join(out, "bigptr.inc"), "w") as f:
+        f.write(head + "".join(table(f"Big{'LH'[h]}{k}", [w[k] >> 8 * h for w in where]) for k in range(4) for h in (0, 1)))
+
+
 def table(name, vals):
     return name + "\n" + "".join("        .byte " + ",".join(f"${v & 255:02X}" for v in vals[i:i + 12]) + "\n" for i in range(0, len(vals), 12))
 
@@ -82,7 +110,10 @@ def main(out):
         f.write(head + "CardWords\n" + "".join(say(f"{n}. {name}") + say(says) for n, name, says, _, _ in cs))
     rs = readings()
     with open(os.path.join(out, "mean.inc"), "w") as f:
-        f.write(head + "".join(say(f"{c[0]}. {c[1]}") + say(r[0]) for c, r in zip(cs, rs)) + "".join(map(say, WAYS)))
+        f.write(head + "".join(say(f"{c[0]}. {c[1]}") + say(r[0]) for c, r in zip(cs, rs)))
+    with open(os.path.join(out, "names.inc"), "w") as f:        # half a line each: a name to end at the middle, and "& NAME" to begin there. Then the directions
+        f.write(head + "".join(halves(c[1].removeprefix("THE ")) for c in cs) + "".join(map(say, WAYS)))
+    big(out, head)
     with open(os.path.join(out, "pairs.inc"), "w") as f:
         f.write(head + "".join(say(r[1]) + say(r[2]) for r in rs))
     with open(os.path.join(out, "advice.inc"), "w") as f:

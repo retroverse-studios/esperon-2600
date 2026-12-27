@@ -22,3 +22,10 @@
 - **No time to look up a shuffled board.** With the cards in order, the addresses of six pictures are known in advance. Shuffled, each takes 18 cycles to find, and there was not room between two rows. So the next row's are found while the counters of this row are being drawn.
 - **The game, shorter.** In 20,000 pretend games the old rules took 26 turns, and one game in ten took over 70. Letting the player move by either die or both brings it to about 10 between careful players, and a careful player beats a careless one nearly nine times in ten. Nobody is held for more than two throws.
 - **Other people's versions.** Dozens on GitHub, and nearly all without a licence. The one with a licence that has the meanings is in Portuguese. We compared keywords and copied nothing.
+
+**A closer look, 2026-12-27.** Michael liked the new readings better, and asked if it should zoom in on each card and back out again, or if that would be too many zooms. There are eight cards, so it would be 16 changes of view. One zoom for each pair makes four, and the two cards are up while you read the sentence they make.
+
+- **Two pages for each pair, where there were three.** The board marks both cards and names them: "BEHIND YOU: HOUSE & FOX". Then come the two large cards and their sentence, "Your own house, and not quite honest."
+- **36 large pictures.** Each is 24 dots wide, three times the small ones, and has a colour for every row. The fox, the ship and the bouquet gain the most.
+- **Not side by side.** With both cards on the same lines the console has no time left to change colours. So the first card lies upper left and the second lower right, which is also the order of the two lines of words.
+- **Two mistakes on the way.** Every pair came out as the Fox and the Rider, because the sound of the card turning over wiped the note of which pair it was. And a new variable, stored just after the 36 cards, put a small mark at the bottom of the board. The board looks one card too far there, and the number it found cost it one cycle.

@@ -32,14 +32,19 @@ turned  ds 1                    ; 1: it has been to the end and is coming back
 hop     ds 1                    ; 1: a card sent it. Not a walk, so where it stops does nothing
 die     ds 2                    ; 0 to 5, or $FF not known yet
 dlo     ds 2                    ; the picture of each die, for the kernel: which face, and how far up
-view    ds 1                    ; 1: the dice are over the board. $80: the board is shuffled
+view    ds 1                    ; 1: the dice are over the board. $80: the board is shuffled. $C0: two large cards
 xs      ds 2                    ; where each counter is on the screen,
 ys      ds 2                    ; and in which row: 2 for the top one, 4, 8 and so on
 menu    ds 1                    ; the title's choice: a fortune, one player, two
 ptr     ds 12                   ; six pictures, for the kernel
+tail    ds 2                    ; the right half of the second line, if it is from somewhere else
+pair    ds 1                    ; NUSIZ for the blue counter: $20 marks one card, $21 the next one too, and $60 the one below
 line    ds 24                   ; a line of words with numbers in it
         ds 12
+        ds 1                    ; always 0: after the last row the board's kernel looks up the card past the end of deal,
+                                ; and a number over 35 there would cost it a cycle
 ; The fortune's, over the game's.
+big     = ptr+8                 ; 2: the two large cards. The board's kernel, which needs ptr, is not drawn with them
 deal    = line                  ; 36: the cards as they lie, 0 to 35, down the columns and not along the rows
 page    = left                  ; of the reading
 me      = dirn                  ; the card that is you, 27 or 28

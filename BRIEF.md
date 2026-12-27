@@ -36,7 +36,7 @@ A painted pack of 36, to print and cut out, with the board game's rules on the l
 
 ## First step
 
-**Built, 2026-12-27.** Two counters, one player against the cartridge or two people, in 32K. Michael played the first version, got held next to the Anchor and bounced about, and asked where the divination was. So the fortune came next, and the game changed: you move by either die or both, and nobody is held for more than two throws. *Open:* up to four players, a title picture, large card pictures, the QR code.
+**Built, 2026-12-27.** Two counters, one player against the cartridge or two people, in 32K. Michael played the first version, got held next to the Anchor and bounced about, and asked where the divination was. So the fortune came next, and the game changed: you move by either die or both, and nobody is held for more than two throws. The same day the 36 large pictures were drawn, and the reading zooms in on each pair. *Open:* up to four players, a title picture, the QR code.
 
 The board, two dice and two counters, with the rules above. It is a game before it is a fortune machine, and the board has to be drawn for both.
 

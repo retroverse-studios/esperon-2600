@@ -128,12 +128,12 @@ Row                             ; ---- the table, 2 lines. The last line before 
         sta GRP1                ; 8
         lda #$20                ; 10: one copy, and missiles 4 dots wide
         sta NUSIZ0              ; 13
-        sta NUSIZ1              ; 16
-        lda #RED                ; 18
-        sta COLUP0              ; 21
-        lda #BLUE               ; 23
-        sta COLUP1              ; 26
-        bit kt                  ; 29
+        lda pair                ; 16: the blue one may mark two cards
+        sta NUSIZ1              ; 19
+        lda #RED                ; 21
+        sta COLUP0              ; 24
+        lda #BLUE               ; 26
+        sta COLUP1              ; 29
         stx COLUPF              ; 32
         bit view                ; 35
         bmi Shuffled            ; 37

@@ -9,6 +9,8 @@
 
         SUBROUTINE
 GaKernel
+        bit view
+        bvs Zoom
         lda #SL_BOARD
         sta $3F
         jmp Board
@@ -16,6 +18,7 @@ GaGive  jsr Return              ; long after the HMOVE that put the sprites back
         sta HMCLR
         jmp HiTail
 SayCol  .byte $2E
+        include "zoom.inc"
 
         SUBROUTINE
 Noise   sta loud                ; A how loud, X what kind, Y how high
@@ -86,6 +89,8 @@ Say     stx wslice
 ; falls through
 Second  sta two                 ; and the second line, at A and Y
         sty two+1
+        sta tail
+        sty tail+1
         lda #4
         sta whalf
         rts
@@ -114,6 +119,9 @@ Words   lda whalf
         cpx #2
         bcs .first
         ldy #two-one
+        txa
+        bne .first
+        ldy #tail-one
 .first  lda one,y
         sta tptr
         lda one+1,y
@@ -188,11 +196,23 @@ Counters
 .put    sta xs,x
 .there  dex
         bpl .each
-        lda xs
+        bit pair                ; the blue one on the card below as well
+        bvc .one
+        lda ys+1
+        asl
+        ora ys+1
+        sta ys+1
+.one    lda xs
+        ldy xs+1
         ldx #2
-        jsr PosObject
-        lda xs+1
-        ldx #3
+        bit view                ; two large cards have no counters, but they need the sprites moved
+        bvc .place
+        lda #BIG_X
+        ldy #BIG_X+8
+        ldx #0
+.place  jsr PosObject
+        inx
+        tya
         jsr PosObject
         sta WSYNC
         sta HMOVE

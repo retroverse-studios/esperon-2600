@@ -14,13 +14,14 @@ from concurrent.futures import ProcessPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(ROOT, "tests"), os.path.join(ROOT, "kit", "tools"), os.path.join(ROOT, "tools")]
 import data                                     # noqa: E402
-import large, pictures                          # noqa: E402
+import large, pictures, qr                      # noqa: E402
 from labtest import report                      # noqa: E402
 from test_game import Game, ROM, SYM, CARDS     # noqa: E402
 from test_fair import stir                      # noqa: E402
 
 READ = data.readings()
-WHO, ASK, MIX, DEAL, READING, LOOK = range(6)
+WHO, ASK, MIX, DEAL, READING, LOOK, END = range(7)
+LAST = ["SEND TO MY PHONE", "READ IT AGAIN", "LOOK AT ANY CARD", "START AGAIN"]
 WAYS = [("THE PAST:", (0, -1), (-1, -1)), ("ON YOUR MIND:", (-1, 0), (-1, 1)),
         ("THE REASON WHY:", (1, 0), (1, -1)), ("WHAT IS NEXT:", (0, 1), (1, 1))]
 
@@ -142,10 +143,57 @@ class Teller(Game):
                 assert self.said(signs=2) == pages[i - 1][0] and self.large() == pages[i - 1][2], self.said()
                 self.press("R"); self.frames(9)
             self.press(**({"fire": True} if i % 2 else {"stick": "R"})); self.frames(9)
-        assert self.z("state") == LOOK and self.said() == ("THAT IS YOUR FORTUNE.", "NOW LOOK AT ANY CARD"), self.said()
+        self.at_end(0)
+        self.home = b, r, c, whole
         return b, r, c
 
+    def at_end(self, k):
+        assert self.z("state") == END and self.said() == ("THAT IS YOUR FORTUNE.", f"< {LAST[k]} >"), self.said()
+        assert self.large() is None and self.marked() == set()
+
+    def choose(self, k):
+        """Move to choice k at the end, the short way or the long one, and press fire."""
+        while self.z("choice") != k:
+            was = self.z("choice")
+            way = "R" if k > was else "L"
+            self.press(way); self.frames(9)
+            self.at_end((was + (way == "R") - (way == "L")) % 4)
+        self.press(fire=True)
+
+    def phone(self):
+        """The QR code, square by square against tools/qr.py, and back with the same cards."""
+        b, r, c, whole = self.home
+        self.choose(0)
+        self.until(lambda: self.z("room") == 2 and not self.z("clearing") and self.z("qready") and self.z("qstep") == self.sym["QS_DONE"], 200)
+        self.frames(3)
+        n = qr.SIZES[qr.VERSION][0]
+        shown, bits = bytes(self.m.e3ram[self.sym["RAM_QR"]][:6 * n]), ""
+        for spots in qr.path(qr.VERSION):           # the bits, off the picture
+            for y, x in spots:
+                k, bit = qr.strip(qr.VERSION, x)
+                bits += str(int(bool(shown[k * n + n - 1 - y] & bit) ^ ((y + x) % 2 == 0)))
+        key = [int(ch) for ch in f"{int(bits[len(qr.FIXED) + 14:][:10], 2):03d}"]
+        near = [b[r + y][c + x] for _, p, q in WAYS for y, x in (p, q)]
+        text = qr.message(b[r][c], near, key)
+        assert qr.reading(text) == (b[r][c], near)
+        assert shown == bytes(qr.picture(qr.VERSION, qr.esperon(text))), text
+        self.press(fire=True)
+        self.until(lambda: self.z("room") == 1 and not self.z("clearing"))
+        self.frames(8)
+        self.at_end(0)
+        assert self.board() == b
+        self.choose(1)                              # and all of it again, after the picture was cleared
+        self.until(lambda: not self.z("todo") and not self.z("whalf"), 60)
+        self.frames(12)
+        assert self.z("view") == 0x20 and self.said([r + d for r in (4, 20, 36, 52) for d in (0, 7)], 2) == whole
+        assert self.signs([2, 18, 34, 50, 65], 6) == [1, 2, 3, 4, 5]
+        self.press("R"); self.frames(9)
+        self.at_end(0)
+        return text
+
     def look(self, b, r, c, rng, steps):
+        self.choose(2)
+        assert self.said() == ("MOVE TO ANY CARD.", "FIRE: BACK"), self.said()
         for _ in range(steps):
             k = rng.choice("UDLR")
             y, x = r + (k == "D") - (k == "U"), c + (k == "R") - (k == "L")
@@ -213,10 +261,17 @@ def part(p):
     for turn, (me, hold) in enumerate({"a": [(28, 45), (29, 20)], "b": [(29, 77), (28, 33)], "c": [(29, 51), (29, 90)]}[p]):
         g.begin(me, hold)
         b, r, c = g.reading(me)
+        g.phone()
         g.look(b, r, c, rng, 25)
-        out.append((True, f"the {'lady' if me == 29 else 'gentleman'}: 11 pages, four of them large and one with all of it, back and on, and 25 looks round, all as dealt"))
+        out.append((True, f"the {'lady' if me == 29 else 'gentleman'}: 11 pages, four of them large and one with all of it, back and on, the QR code and back, and 25 looks round, all as dealt"))
         g.frames(20)
-        g.press(**({"reset": True} if turn else {"fire": True}))
+        if not turn:                                # fire, and then the last choice
+            g.press(fire=True); g.frames(9)
+            g.at_end(2)
+        if turn:
+            g.press(reset=True)
+        else:
+            g.choose(3)
         g.until(lambda: g.z("room") == 0 and not g.z("clearing"))
     g.begin(29, 5)                                  # and the Python copy deals the same
     g.press(reset=True)

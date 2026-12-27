@@ -4,6 +4,7 @@
 ; They are laid out on the board, and your card is found. The eight cards around it are read
 ; in four pairs: the one behind you, over you, under you and ahead of you is the thing,
 ; and the corner next to it gives it its colouring. No card of the eight is left out.
+; After that, what next: a phone, all of it again, any card, or the title.
 ; Each pair has two pages: where the two cards lie on the board, and then both of them large
 ; with the sentence they make. After the advice comes a page with all four sentences and the advice.
 ; Your card is always dealt to one of the 16 middle places, so that it has all eight neighbours;
@@ -17,10 +18,21 @@ F_MIX   = 2                     ; fire is held: shuffling
 F_DEAL  = 3                     ; one more shuffle from top to bottom
 F_READ  = 4                     ; a page at a time
 F_LOOK  = 5                     ; any card you like
+F_END   = 6                     ; what next?
+F_BACK  = 7                     ; back from the QR code
 PAGES   = 11
 
         SUBROUTINE
-FoInit  ldx #0                  ; the cards in order
+FoInit  lda state
+        cmp #F_BACK
+        bne .new
+        ldy #35                 ; the cards as they were
+.kept   jsr QrGet
+        sta deal,y
+        dey
+        bpl .kept
+        jmp End
+.new    ldx #0                  ; the cards in order
         txa
 .each   sta deal,x
         clc
@@ -75,8 +87,8 @@ FoWork  cmp #0
         lda FoLo,x
         pha
         rts
-FoLo    .byte <(Who-1), <(Ask-1), <(Mix-1), <(Deal-1), <(Reading-1), <(Look-1)
-FoHi    .byte >(Who-1), >(Ask-1), >(Mix-1), >(Deal-1), >(Reading-1), >(Look-1)
+FoLo    .byte <(Who-1), <(Ask-1), <(Mix-1), <(Deal-1), <(Reading-1), <(Look-1), <(Choose-1)
+FoHi    .byte >(Who-1), >(Ask-1), >(Mix-1), >(Deal-1), >(Reading-1), >(Look-1), >(Choose-1)
 
         SUBROUTINE
 Who     lda joyNew              ; left the gentleman, right the lady
@@ -241,12 +253,7 @@ Reading lda clock
 Page    lda #0                  ; so that no page goes by unread
         sta clock
         jsr Tick
-        lda #$80
-        sta view
-        lda #$20
-        sta pair
-        lda #0
-        sta todo
+        jsr Plain
         ldx page
         lda PageSign,x
         sta sign
@@ -262,19 +269,20 @@ Page    lda #0                  ; so that no page goes by unread
         beq .advice
         cmp #PAGES-1
         beq .all
-        lda home                ; the last: look round
-        sta at
-        jsr PosOf
-        sta pos+1
-        lda #SAY_LOOK
+        lda #0                  ; and that is the end of it
+        sta choice
+; End: what next?
+End     jsr Plain
+        lda #SAY_SEND
+        clc
+        adc choice
         jsr Tell
-        lda #F_LOOK
+        lda #F_END
         jmp Go
-.all    lda #$20                ; all of it. The advice stays where it is, under the rest
+.all    lda #$20                ; all of it, over the advice
         sta view
         lda #20
         sta todo
-        rts
 .advice lda home                ; from the card ahead
         clc
         adc #6
@@ -463,6 +471,65 @@ Name    stx keep
 .even   ldx keep
         rts
 
+; Plain: the board, with you on it and nothing else.
+        SUBROUTINE
+Plain   lda #$80
+        sta view
+        lda #$20
+        sta pair
+        lda #0
+        sta todo
+        sta sign
+        sta pos+1
+        rts
+
+; Choose: left and right through the four, and fire.
+        SUBROUTINE
+Choose  lda clock
+        cmp #8
+        bcc .r
+        lda held
+        cmp #$80
+        beq .go
+        lda joyNew
+        and #$C0
+        beq .r
+        asl
+        lda choice
+        bcc .left
+        adc #0                  ; one more, which is the carry
+        bcc .put                ; always
+.left   adc #3
+.put    and #3
+        sta choice
+        jsr Tick
+        jmp End
+.go     ldx choice
+        beq .phone
+        dex
+        beq .again
+        dex
+        beq .look
+        lda #ROOM_MENU
+        sta nextroom
+.r      rts
+.phone  lda #ROOM_QR
+        sta nextroom
+        rts
+.again  lda #F_READ
+        sta state
+        lda #PAGES-1
+        sta page
+        jmp Page
+.look   lda home
+        sta at
+        jsr PosOf
+        sta pos+1
+        lda #SAY_LOOK
+        jsr Tell
+        lda #F_LOOK
+        jmp Go
+
         SUBROUTINE
 Look    lda held
         cmp #$80
@@ -470,9 +537,7 @@ Look    lda held
         lda clock
         cmp #15
         bcc .r
-        lda #ROOM_MENU
-        sta nextroom
-        rts
+        jmp End
 .stick  lda joyNew
         beq .r
         lda at                  ; X = the row it is in

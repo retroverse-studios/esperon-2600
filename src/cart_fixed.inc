@@ -13,11 +13,11 @@ GaKernel
         bvs Zoom
         lda view
         cmp #$20
-        beq .words
+        beq AllWords
         lda #SL_BOARD
         sta $3F
         jmp Board
-.words  ldy #78                 ; no board: the kit's whole picture, which is words, in the colour the board left.
+AllWords ldy #78                ; no board: the kit's whole picture, which is words, in the colour the board left.
         sta WSYNC               ; It is late, so two lines go by in place of the top row, which is blank
         sta WSYNC
         jmp HiGo
@@ -26,6 +26,40 @@ GaGive  jsr Return              ; long after the HMOVE that put the sprites back
         jmp HiTail
 SayCol  .byte $2E
         include "zoom.inc"
+
+; The QR code's: what must run while its bank of RAM is in the window, or another slice. HEXON's.
+;   QrPut   A to the RAM at wp, and Y        QrTurn  the dots qmask of byte X, turned over
+;   QrShow  the kernel, in the RAM           Peek    A = the byte at sptr, and Y, of slice dslice
+;   QrGet   A = card Y of those kept there
+        SUBROUTINE
+QrPut   ldx #RAM_QR
+        stx $3E
+        sta (wp),y
+AsBack  lda curslice
+        sta $3F
+        rts
+QrTurn  lda #RAM_QR
+        sta $3E
+        lda $F000,x
+        eor qmask
+        sta $F000+WOFF,x
+        jmp AsBack
+QrGet   lda #RAM_QR
+        sta $3E
+        lda KEPT,y
+        pha
+        jsr AsBack
+        pla
+        rts
+QrShow  lda #RAM_QR
+        sta $3E
+        jmp $F100               ; QrKern's copy
+Peek    ldx dslice
+        stx $3F
+        lda (sptr),y
+        ldx curslice
+        stx $3F
+        rts
 
         SUBROUTINE
 Noise   sta loud                ; A how loud, X what kind, Y how high

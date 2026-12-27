@@ -11,7 +11,7 @@ all: $(ROM)
 $(GEN)/font.inc: tools/font.py $(KIT)/tools/make_font.py
 	@mkdir -p $(GEN)
 	python3 tools/font.py $@
-$(GEN)/say.inc: tools/data.py tools/font.py tools/pictures.py tools/large.py words/cards.txt words/readings.txt
+$(GEN)/say.inc: tools/data.py tools/font.py tools/pictures.py tools/large.py tools/qr.py words/cards.txt words/readings.txt
 	@mkdir -p $(GEN)
 	python3 tools/data.py $(GEN)
 
@@ -25,8 +25,14 @@ test: $(ROM)
 	python3 tests/test_fortune.py
 	python3 tests/test_game.py
 
+# The web page's copies of the cartridge's words and pictures. Needs Pillow and Node.
+site: $(ROM)
+	cp $(ROM) downloads/esperon.bin
+	python3 tools/web_data.py
+	node tests/test_report.mjs
+
 clean:
 	rm -rf build
 
-.PHONY: all test clean
+.PHONY: all test site clean
 .DELETE_ON_ERROR:

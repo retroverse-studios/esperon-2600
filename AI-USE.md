@@ -1,6 +1,6 @@
 # How AI was used
 
-ESPERON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-27: a brief, a page, and a cartridge that tells a fortune and plays the board game.
+ESPERON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-27: a brief, a page, a report page, and a cartridge that tells a fortune and plays the board game.
 
 ## What generative AI models did
 
@@ -8,11 +8,12 @@ ESPERON is made with the help of generative AI models. This page says what they 
 - **The program.** Wrote the 6502 assembly in `src/`, on the lab kit the other machines use, and the tests in `tests/`.
 - **The cards.** Drew the 36 small pictures, the dice and the five signs, in `tools/pictures.py`, and the 36 large ones, in `tools/large.py`, and wrote what each card says in the game and in a reading. What each one does comes from the old rules, and the meanings follow the usual ones.
 - **The page.** Wrote the words, the HTML, the styles and the script. An image model painted the cabinet and the dust sheets, from descriptions that a language model wrote.
+- **The report page.** Wrote the QR code's program and the page it opens, from HEXON's.
 - **The documents.** Wrote the README, the journal and this page.
 
 ## What I did
 
-I asked what could follow NUMERON, ASTRON and ARCANON, named Lenormand cards as one of them, and asked for a brief. I agreed to the name. I asked for every one to work on the Atari 2600. I played the first version of the game, said that it dragged at the end, and asked where the fortune telling was. I played the second and asked if the reading should zoom in on the cards. I agreed to one zoom for each pair. I found the reading hard to follow, asked if there was a summary, and agreed to a page with all of it at the end. I found the names of the four places obscure and asked for an icon for each.
+I asked what could follow NUMERON, ASTRON and ARCANON, named Lenormand cards as one of them, and asked for a brief. I agreed to the name. I asked for every one to work on the Atari 2600. I played the first version of the game, said that it dragged at the end, and asked where the fortune telling was. I played the second and asked if the reading should zoom in on the cards. I agreed to one zoom for each pair. I found the reading hard to follow, asked if there was a summary, and agreed to a page with all of it at the end. I found the names of the four places obscure and asked for an icon for each. I asked for the QR code that the other machines have.
 
 I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out how to program it are.
 
@@ -26,8 +27,10 @@ The fonts on the page are Limelight, by Eben Sorkin, and Alegreya Sans, by Juan 
 - I check the work by playing it. I do not review the code line by line; the automated checks below do that job.
 - `tests/test_fair.py` throws the dice 120,000 times, and counts the faces, the pairs, and each throw beside the one before.
 - `tests/test_fortune.py` has fortunes told, and compares every page with the cards as they lie on the board. It reads the large cards from what the display chip is sent, and checks every dot and colour of all 36. It also deals 50,000 times and counts where each card falls.
+- The QR code is compared square by square with one made in Python, and a separate QR reader read it from the emulator's screen.
+- `tests/test_report.mjs` compares the report page with 3,000 readings dealt in Python, and tests the shelf. A program opened the page at four screen sizes, saved a reading, deleted it and brought it back, and printed it.
 - `tests/test_game.py` plays in an emulator with the joystick, whole games and every card from 4 to 36, and compares each turn with the rules written a second time in Python. Every frame is 262 lines, which is what a television expects.
-- The page was opened by a program at four screen sizes. It lifted the sheet and looked for errors.
+- The front page was opened by a program at four screen sizes. It lifted the sheet and looked for errors.
 
 Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/esperon-2600/issues) or send a pull request.
 

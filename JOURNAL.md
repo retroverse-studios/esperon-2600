@@ -41,3 +41,12 @@
 - **Past, mind, why, next.** The card under your feet is now "THE REASON WHY". The four places are the same.
 - **A sign for each:** an hourglass, a thought bubble, a question mark and an arrow, and an exclamation mark for the advice. Each stays beside the words while its pair is read, and is there again on the last page.
 - **Six dots wide.** The thought bubble took three goes. Filled in, it was a stack of stripes, and as a round outline it looked like the question mark.
+
+**To a phone, 2026-12-27.** Michael asked where the QR code was, since the other machines have one. It had been waiting behind the title picture and the manual.
+
+- **What it holds:** 1 or 2 for the gentleman or the lady, and the eight cards. The page looks the rest up. The program is HEXON's, with another message, and it matched the Python version the first time it ran.
+- **Scrambled.** HEXON and ARCANON put plain digits in the link. ESPERON scrambles them as NUMERON does, with three digits picked by chance, so the same cards never make quite the same link twice.
+- **No room to remember.** The code needs the memory the 36 cards are in, so they wait in the cartridge's own RAM and come back afterwards.
+- **What next?** The reading used to stop on a line about looking at cards. Now it ends with four choices: the phone, read it again, look at any card, or start again.
+- **The report** shows the nine cards as they lay and has room to say what the television cannot: the cards do not know your question, and the story is yours to make. A bigger ESPERON is not built, so the page says it is planned and points to the arcade.
+- The front page stays under its dust sheet. It hands a reading on to the report.

@@ -5,6 +5,7 @@
 ; of RAM. The title and the game are one room, game.inc, and the
 ; reading another, fortune.inc. The board and the dice are drawn by a kernel
 ; of their own, board.inc, the two large cards by another, zoom.inc, and the kit draws the two lines of words under them.
+; The QR code for a phone is a third room, qr.inc.
 ; tools/data.py packs the words and the pictures.
 
         processor 6502
@@ -21,6 +22,11 @@ SL_FORTUNE      = 7             ; room 1: the reading
 SL_NAMES        = 8             ; two names on one line, and the four directions
 SL_BIG          = 9             ; the 36 large pictures, 18 here and 18 in slice 10
 SL_ALL          = 11            ; the pairs again, for the page with all of the reading
+SL_QR           = 12            ; room 2: the QR code,
+SL_QRPATH       = 13            ; and where its squares are
+RAM_QR          = 1             ; the RAM bank it is shown from
+ROOM_FORTUNE    = 1
+ROOM_QR         = 2
 
 KIT_SCANLINES   = 1             ; a picture that does not flicker
 KIT_NO_MULTIPLY = 1
@@ -92,6 +98,16 @@ ZPEND
         org SL_ALL * $800
         rorg $F000
         include "all.inc"
+
+        include "qr.inc"
+        IF * > $F800
+            ECHO "the QR code's slice is too long"
+            ERR
+        ENDIF
+
+        org SL_QRPATH * $800
+        rorg $F000
+        include "qr_path.inc"
 
         SUBROUTINE              ; the kit's local labels start afresh
         include "kit_fixed.inc"

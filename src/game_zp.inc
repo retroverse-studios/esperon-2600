@@ -51,5 +51,26 @@ me      = dirn                  ; the card that is you, 27 or 28
 home    = turned                ; and where it lies, as deal counts
 sign    = pot                   ; the sign to draw beside the words, when they are up
 todo    = stuck                 ; pieces of the page of words still to draw
+choice  = who                   ; what next
 at      = hop                   ; the card being looked at
 next    = die                   ; the shuffle: cards still to do
+; The QR code's. The first two are what its Peek reads and from which slice, and the rest is scratch.
+sptr    = pSL
+dslice  = pSH
+rows    = pSH+1
+bi      = pDL
+bj      = pDL+1
+bk      = pDH
+low     = pDH+1
+qec     = ptr                   ; 26: the correction bytes; before that, the reading's digits
+qstep   = qec+26                ; what to do next
+qi      = qstep+1               ; how far it has got
+qready  = qi+1                  ; 1: there is a code to show
+qk      = qready+1              ; the byte of the message
+qb      = qk+1                  ; and its bits, as they go
+qmask   = qb+1                  ; the dots of a byte to turn over
+qv      = qmask+1               ; 11: the bytes that change
+        IF qv+11 > deal+36
+            ECHO "the QR code has more variables than the board, tail and pair"
+            ERR
+        ENDIF

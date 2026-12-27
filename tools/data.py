@@ -8,6 +8,7 @@ import os, re, sys
 
 import large as L
 import pictures as P
+import qr
 from font import cells
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -33,7 +34,11 @@ SAY = {                                 # what the screen says between cards, tw
     "ASK": ("THINK OF A QUESTION.", "HOLD FIRE TO SHUFFLE"),
     "MIX": ("SHUFFLING", "LET GO WHEN YOU LIKE"),
     "THERE": ("YOU ARE THE RED ONE.", "FIRE: READ ROUND YOU"),
-    "LOOK": ("THAT IS YOUR FORTUNE.", "NOW LOOK AT ANY CARD"),
+    "SEND": ("THAT IS YOUR FORTUNE.", "< SEND TO MY PHONE >"),       # what next, in F_END's order
+    "AGAIN": ("THAT IS YOUR FORTUNE.", "< READ IT AGAIN >"),
+    "ANY": ("THAT IS YOUR FORTUNE.", "< LOOK AT ANY CARD >"),
+    "TITLE": ("THAT IS YOUR FORTUNE.", "< START AGAIN >"),
+    "LOOK": ("MOVE TO ANY CARD.", "FIRE: BACK"),
 }
 WAYS = ("THE PAST:", "ON YOUR MIND:", "THE REASON WHY:", "WHAT IS NEXT:")       # left, above, below, right
 WHERE = ("PAST", "MIND", "WHY", "NEXT")         # the same four on the page with all of it
@@ -115,6 +120,7 @@ def main(out):
     with open(os.path.join(out, "names.inc"), "w") as f:        # half a line each: a name to end at the middle, and "& NAME" to begin there. Then the directions
         f.write(head + "".join(halves(c[1].removeprefix("THE ")) for c in cs) + "".join(map(say, WAYS)))
     big(out, head)
+    qr.tables(out)
     with open(os.path.join(out, "pairs.inc"), "w") as f:
         f.write(head + "".join(say(r[1]) + say(r[2]) for r in rs))
     with open(os.path.join(out, "all.inc"), "w") as f:          # the pairs again from the left edge, for the page with all of it: a thing goes beside its label

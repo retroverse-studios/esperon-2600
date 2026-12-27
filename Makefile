@@ -11,7 +11,7 @@ all: $(ROM)
 $(GEN)/font.inc: tools/font.py $(KIT)/tools/make_font.py
 	@mkdir -p $(GEN)
 	python3 tools/font.py $@
-$(GEN)/say.inc: tools/data.py tools/font.py tools/pictures.py words/cards.txt
+$(GEN)/say.inc: tools/data.py tools/font.py tools/pictures.py words/cards.txt words/readings.txt
 	@mkdir -p $(GEN)
 	python3 tools/data.py $(GEN)
 
@@ -22,6 +22,7 @@ $(ROM): $(SRC) $(GEN)/font.inc $(GEN)/say.inc
 test: $(ROM)
 	python3 $(KIT)/tools/vendor.py --check .
 	python3 tests/test_fair.py
+	python3 tests/test_fortune.py
 	python3 tests/test_game.py
 
 clean:

@@ -1,6 +1,6 @@
-; game.inc: the Game of Hope, after the old rules. The kit's room 0.
+; game.inc: the title, and the Game of Hope, after the old rules. The kit's room 0.
 ;
-; Hold fire to shake the dice, and let go to throw. The counter walks that many cards, and
+; Hold fire to shake the dice, and let go to throw. Move by either die or by both, and
 ; the card it stops on may cost marks, pay some, send it somewhere or hold it there.
 ; The Anchor, 35, takes the pot, but only from the front: a throw past the last card is
 ; walked back. What each card does is in words/cards.txt.
@@ -10,6 +10,7 @@ S_TITLE = 0
 S_TURN  = 1                     ; whose turn it is
 S_SHAKE = 2                     ; fire is held
 S_THROW = 3                     ; the dice are down, or nearly
+S_PICK  = 9                     ; the left one, both, or the right one
 S_WALK  = 4
 S_CARD  = 5                     ; what the card says
 S_HEART = 6                     ; the gentleman or the lady
@@ -21,9 +22,11 @@ PURSE   = 16                    ; and what each has to begin with
 LAST    = 36
 
         SUBROUTINE
-GaInit  lda #$5A                ; when fire is let go decides the rest
+GaInit  lda rnd                 ; when fire is let go decides the rest
+        eor #$5A
         sta rnd
-        lda #$C3
+        lda rnd+2
+        eor #$C3
         sta rnd+2
 ; falls through
 Title   lda #0
@@ -34,20 +37,28 @@ Title   lda #0
         jsr Home
         jsr Players
         lda #S_TITLE
-; falls through
-Go      sta state               ; begin state A
-        lda #0
-        sta clock
-        rts
-Players lda two_up
+        jmp Go
+Players lda menu
         clc
-        adc #SAY_ONE
+        adc #SAY_FORTUNE
         jmp Tell
 
         SUBROUTINE
 GaWork  cmp #0
         bne .under
         jsr Counters            ; before the picture: what it shows
+        lda state               ; whose turn it is: that one blinks
+        cmp #S_TURN
+        beq .blink
+        cmp #S_PICK
+        bne .steady
+.blink  lda frame
+        and #$10
+        beq .steady
+        ldx who
+        lda #0
+        sta ys,x
+.steady
         jsr Dice2
         jmp Words
 .under  inc clock               ; after it: the game's thinking
@@ -60,52 +71,9 @@ GaWork  cmp #0
         bcc .play
         jsr Title
 .play   jsr Play
-; falls through
+        jmp Words
 
-; Words: the next half of a line of words, if there is one to draw, and time.
         SUBROUTINE
-Words   lda whalf
-        beq .out
-        TIME_LEFT TEXT_TICKS+6
-        bcc .out
-        dec whalf
-        ldx whalf
-        ldy #0
-        cpx #2
-        bcs .first
-        ldy #two-one
-.first  lda one,y
-        sta tptr
-        lda one+1,y
-        sta tptr+1
-        lda WordRow,x
-        sta trow
-        lda WordCol,x
-        jmp FarStr
-.out    rts
-WordRow .byte 74, 74, 67, 67
-WordCol .byte 12, 0, 12, 0
-
-; Tell: put the pair of lines A of SayWords on the screen. TellAnd: the first of them, and the purses.
-        SUBROUTINE
-Tell    tax
-        lda SayLo,x
-        ldy SayHi,x
-        ldx #SL_SAY
-; falls through
-; Put: the words at A and Y, and the 24 after them, in slice X.
-Put     sta one
-        sty one+1
-        stx wslice
-        clc
-        adc #24
-        sta two
-        tya
-        adc #0
-        sta two+1
-        lda #4
-        sta whalf
-        rts
 TellAnd jsr Tell
         lda #<line
         sta two
@@ -123,13 +91,13 @@ TellAnd jsr Tell
         bne .copy
         lda purse
         ldx #4
-        jsr .number
+        jsr number
         lda purse+1
         ldx #15
-        jsr .number
+        jsr number
         lda pot
         ldx #22
-.number ldy #0                  ; A as two digits, at line+X
+number  ldy #0                  ; A as two digits, at line+X
 .ten    cmp #10
         bcc .units
         sbc #10
@@ -144,33 +112,16 @@ TellAnd jsr Tell
 .r      rts
 Purses  .byte "YOU    ESPERON    POT   "
         .byte "RED       BLUE    POT   "
-        MAC PAIRS               ; {1} addresses 48 apart from {3}: the low bytes, or the high
-.k      SET 0
-        REPEAT {1}
-        .byte {2}({3}+.k*48)
-.k      SET .k+1
-        REPEND
-        ENDM
-SayLo   PAIRS SAYS, <, SayWords
-SayHi   PAIRS SAYS, >, SayWords
-CardLo  PAIRS 36, <, CardWords
-CardHi  PAIRS 36, >, CardWords
-
         SUBROUTINE
-Play    lda btn                 ; held: bit 7 is fire now, bit 6 is fire last time
-        and #$80
-        lsr held
-        ora held
-        and #$C0
-        sta held
+Play    jsr Held
         ldx state
         lda PlayHi,x
         pha
         lda PlayLo,x
         pha
         rts
-PlayLo  .byte <(Titled-1), <(Turn-1), <(Shake-1), <(Throw-1), <(Walk-1), <(Card-1), <(Heart-1), <(Pause-1), <(Over-1)
-PlayHi  .byte >(Titled-1), >(Turn-1), >(Shake-1), >(Throw-1), >(Walk-1), >(Card-1), >(Heart-1), >(Pause-1), >(Over-1)
+PlayLo  .byte <(Titled-1), <(Turn-1), <(Shake-1), <(Throw-1), <(Walk-1), <(Card-1), <(Heart-1), <(Pause-1), <(Over-1), <(Pick-1)
+PlayHi  .byte >(Titled-1), >(Turn-1), >(Shake-1), >(Throw-1), >(Walk-1), >(Card-1), >(Heart-1), >(Pause-1), >(Over-1), >(Pick-1)
 
 ; Robot: Z clear if it is ESPERON's turn.
         SUBROUTINE
@@ -183,14 +134,30 @@ Robot   lda two_up
 Titled  lda joyNew
         and #$C0
         beq .same
-        lda two_up
-        eor #1
-        sta two_up
+        asl                     ; right: the next. Left: the one before
+        lda menu
+        bcs .up
+        sbc #0                  ; carry is clear: take 1
+        bpl .set
+        lda #2
+        bne .set                ; always
+.up     adc #0                  ; carry is set: add 1
+        cmp #3
+        bne .set
+        lda #0
+.set    sta menu
         jsr Tick
         jsr Players
 .same   lda held
         cmp #$80
         bne .r
+        ldx menu
+        dex
+        bpl .game
+        lda #1                  ; to the fortune, the kit's room 1
+        sta nextroom
+        rts
+.game   stx two_up
         lda #0
         sta who
 Match   lda #PURSE
@@ -336,30 +303,164 @@ Throw   ldx #1
         bmi .r                  ; not once in many millions of throws
         lda #0
         sta view
-        sta turned
         sta hop
-        lda die
-        clc
-        adc die+1
-        adc #2
-        sta left
-        lda #1
-        sta dirn
         ldx who
+        lda pos,x
+        sta from
         lda stuck,x
-        beq .walk
+        beq .move
         lda die
         cmp die+1
         bne .stay
         lda #0
         sta stuck,x
-        lda #SAY_FREE
-        jsr TellAnd
-.walk   lda #S_WALK
+.move   jsr Robot
+        bne .robot
+        lda #1                  ; both, unless the player says otherwise
+        sta which
+        jsr Offer
+        lda #S_PICK
         jmp Go
-.stay   lda #SAY_STUCK
+.robot  lda #SAY_ESP
+        jsr TellAnd
+        jsr Best
+        lda #0
+        sta turned
+        lda #1
+        sta dirn
+        lda #S_WALK
+        jmp Go
+.stay   dec stuck,x
+        beq .last
+        lda #SAY_STUCK
+        dc.b $2C                ; skip the next two bytes
+.last   lda #SAY_LAST
         jsr TellAnd
         lda #S_PAUSE
+        jmp Go
+.r      rts
+
+; Steps: A = how far choice X goes: 0 the left die, 1 both, 2 the right one.
+        SUBROUTINE
+Steps   lda die
+        cpx #1
+        bcc .one
+        beq .both
+        lda die+1
+.one    clc
+        adc #1
+        rts
+.both   adc die+1               ; carry is set
+        adc #1
+        rts
+
+; Dest: A = the card A steps on from `from`, and turned.
+Dest    ldx #0
+        clc
+        adc from
+        cmp #LAST+1
+        bcc .in
+        eor #$FF                ; 72 less A
+        adc #LAST*2             ; carry is set
+        inx
+.in     stx turned
+        rts
+
+; Best: ESPERON's choice, in left. The Anchor if it can, and then whatever ends furthest on, not held.
+Best    ldx #2
+        stx which
+        lda #0
+        sta third
+.each   ldx which
+        jsr Steps
+        pha
+        jsr Dest
+        tay
+        lda GoTo,y
+        beq .here
+        bpl .worth              ; it is sent there
+        cmp #D_WIN
+        bne .wait
+        lda turned
+        bne .here
+        lda #$FF
+        bne .worth              ; always
+.wait   tya
+        cpy #24                 ; the Heart is as good as 28
+        beq .worth
+        sec
+        sbc #8
+        bcs .worth              ; always
+.here   tya
+.worth  tay
+        pla
+        cpy third
+        bcc .no
+        sty third
+        sta left
+.no     dec which
+        bpl .each
+        rts
+
+; Offer: the counter stands where this choice would put it, and the words say which card and how far.
+        SUBROUTINE
+Offer   ldx which
+        jsr Steps
+        sta left
+        jsr Dest
+        ldx who
+        sta pos,x
+        sec
+        sbc #1
+        ldx #SL_CARDS           ; its name
+        jsr Say
+        ldy #23
+.copy   lda Choice,y
+        sta line,y
+        dey
+        bpl .copy
+        lda die
+        clc
+        adc #1
+        ldx #0
+        jsr number
+        lda die+1
+        clc
+        adc #1
+        ldx #6
+        jsr number
+        lda left
+        ldx #18
+        jsr number
+        lda #<line
+        ldy #0
+        jmp Second
+Choice  .byte "   AND  . < ",$5B,$5C,"OVE    >  "  ; the font's wide M
+
+        SUBROUTINE
+Pick    lda joyNew
+        and #$C0
+        beq .same
+        asl
+        lda which
+        bcs .up
+        sbc #0                  ; carry is clear: take 1
+        bpl .set
+        lda #2
+        bne .set                ; always
+.up     adc #0                  ; carry is set: add 1
+        cmp #3
+        bne .set
+        lda #0
+.set    sta which
+        jsr Tick
+        jmp Offer
+.same   lda held
+        cmp #$80
+        bne .r
+        lda #0                  ; it is there already
+        sta left
+        lda #S_WALK
         jmp Go
 .r      rts
 Lands   .byte 28, 40            ; the frame each die is down
@@ -413,13 +514,10 @@ Walk    lda clock
         bne .alone
         ldy #0
         sty stuck,x
-.alone  tay
-        ldx CardLo-1,y          ; what the card says
-        lda CardHi-1,y
-        tay
-        txa
-        ldx #SL_CARDS
-        jsr Put
+.alone  sec
+        sbc #1
+        ldx #SL_CARDS           ; what the card says
+        jsr Say
         lda #S_CARD
         jsr Go
         ldx who                 ; and what it does
@@ -460,7 +558,7 @@ Walk    lda clock
         jmp Go
 .back   lda #SAY_BACK
         jmp Tell
-.held   lda #1
+.held   lda #2
         sta stuck,x
         lda #10
         ldx #7
@@ -498,19 +596,6 @@ Send    ldy #1
 .on     sta left
         lda #S_WALK
         jmp Go
-.r      rts
-
-; Read: carry set when this has been up for long enough, or fire says so.
-        SUBROUTINE
-Read    lda clock
-        cmp #110
-        bcs .r
-        cmp #15
-        bcc .r
-        lda held
-        cmp #$80
-        beq .r                  ; equal: carry is set
-        clc
 .r      rts
 
         SUBROUTINE
@@ -564,77 +649,7 @@ Over    lda clock               ; three rising notes
 When    .byte 1, 13, 25
 Tune    .byte 23, 18, 15
 
-        SUBROUTINE
-Tick    lda #5
-        ldx #12
-        ldy #20
-        jmp Noise
-
 ; ------------------------------------------------------------------ what is seen
-; Counters: where the two missiles go. They slide along a row and jump to the next.
-        SUBROUTINE
-Home    lda #$FF                ; no sliding: straight there
-        sta xs
-        sta xs+1
-        rts
-Counters
-        ldx #1
-.each   lda pos,x
-        sec
-        sbc #1
-        ldy #$FF
-.row    iny                     ; which row,
-        sbc #6
-        bcs .row
-        adc #6                  ; carry is clear: and which card in it
-        sty ys,x
-        asl
-        asl
-        asl
-        asl
-        adc Side,x
-        sta keep                ; where it should be
-        sec
-        sbc xs,x
-        beq .there
-        bcs .right
-        cmp #$EC                ; under 20 to go?
-        bcc .jump
-        lda xs,x
-        sbc #4                  ; carry is set
-        bne .put                ; always
-.right  cmp #20
-        bcs .jump
-        lda xs,x
-        adc #4                  ; carry is clear
-        bne .put                ; always
-.jump   lda keep
-.put    sta xs,x
-.there  dex
-        bpl .each
-        lda state               ; whose turn it is: that one blinks
-        cmp #S_TURN
-        bne .place
-        lda frame
-        and #$10
-        beq .place
-        ldx who
-        lda #$FF
-        sta ys,x
-.place  lda xs
-        ldx #2
-        jsr PosObject
-        lda xs+1
-        ldx #3
-        jsr PosObject
-        sta WSYNC
-        sta HMOVE
-        jsr Return
-        jsr Return
-        sta HMCLR
-        rts
-Side    .byte 34, 40            ; red on the left of a card, blue on the right
-
 ; Dice2: the pictures of the dice: tumbling, or as they fell.
         SUBROUTINE
 Dice2   ldx #1
@@ -681,23 +696,4 @@ Faces   .byte 2, 5, 0, 3, 1, 4, 5, 2
 DieLo   .byte 4, 17, 30, 43, 56, 69 ; Dice begins 4 bytes into its page
 
 ; ------------------------------------------------------------------ small things
-        SUBROUTINE
-Stir    ldy #11                 ; eleven steps of a 32-bit shift register, ARCANON's
-.step   lsr rnd+3
-        ror rnd+2
-        ror rnd+1
-        ror rnd
-        bcc .no
-        lda rnd+3
-        eor #$80
-        sta rnd+3
-        lda rnd+2
-        eor #$20
-        sta rnd+2
-        lda rnd
-        eor #$03
-        sta rnd
-.no     dey
-        bne .step
-        rts
         include "does.inc"

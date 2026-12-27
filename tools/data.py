@@ -11,6 +11,7 @@ from font import cells
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAY = {                                 # what the screen says between cards, two lines each
+    "FORTUNE": ("ESPERON", "< YOUR FORTUNE >"),
     "ONE": ("THE GAME OF HOPE", "< ONE PLAYER >"),
     "TWO": ("THE GAME OF HOPE", "< TWO PLAYERS >"),
     "YOU": ("YOUR TURN. HOLD FIRE", ""),
@@ -19,15 +20,22 @@ SAY = {                                 # what the screen says between cards, tw
     "BLUE": ("BLUE'S TURN. HOLD FIRE", ""),
     "HELD": ("A DOUBLE SETS YOU FREE", ""),
     "HELDESP": ("ESPERON NEEDS A DOUBLE", ""),
-    "FREE": ("A DOUBLE! FREE TO GO", ""),
     "STUCK": ("NOT A DOUBLE. NOT YET", ""),
+    "LAST": ("NOT A DOUBLE. NEXT TIME", ""),
     "PICK": ("THE HEART. WHICH ONE?", "< GENTLEMAN     LADY >"),
     "BACK": ("THE ANCHOR, BACKWARDS.", "THAT DOES NOT COUNT."),
     "WINYOU": ("YOU WIN THE POT!", ""),
     "WINESP": ("ESPERON WINS THE POT", ""),
     "WINRED": ("RED WINS THE POT!", ""),
     "WINBLUE": ("BLUE WINS THE POT!", ""),
+    "WHO": ("WHICH CARD IS YOU?", "< GENTLEMAN     LADY >"),
+    "ASK": ("THINK OF A QUESTION.", "HOLD FIRE TO SHUFFLE"),
+    "MIX": ("SHUFFLING", "LET GO WHEN YOU LIKE"),
+    "THERE": ("YOU ARE THE RED ONE.", "FIRE: READ ROUND YOU"),
+    "LOOK": ("THAT IS YOUR FORTUNE.", "NOW LOOK AT ANY CARD"),
 }
+WAYS = ("BEHIND YOU:", "ON YOUR MIND:", "UNDER YOUR FEET:", "AHEAD OF YOU:", "AND BESIDE IT:")       # left, above, below, right
+TRY = "SOMETHING TO TRY:"
 WAIT, HEART, WIN = 0x80, 0x81, 0x82
 
 
@@ -45,6 +53,13 @@ def cards():
             out.append((int(n), name, says, pay, go))
     assert [c[0] for c in out] == list(range(1, 37))
     return out
+
+
+def readings():
+    """For each card: what it means, as a thing, as a colouring, and something to try"""
+    rows = [[x.strip() for x in r.split("|")] for r in open(os.path.join(ROOT, "words", "readings.txt")).read().splitlines() if r and r[0] != "#"]
+    assert [int(r[0]) for r in rows] == list(range(1, 37)) and all(len(r) == 5 for r in rows)
+    return [r[1:] for r in rows]
 
 
 def say(text):
@@ -65,6 +80,13 @@ def main(out):
         f.write(f"SAYS = {len(SAY)}\nSayWords\n" + "".join(say(t) for p in SAY.values() for t in p))
     with open(os.path.join(out, "cards.inc"), "w") as f:
         f.write(head + "CardWords\n" + "".join(say(f"{n}. {name}") + say(says) for n, name, says, _, _ in cs))
+    rs = readings()
+    with open(os.path.join(out, "mean.inc"), "w") as f:
+        f.write(head + "".join(say(f"{c[0]}. {c[1]}") + say(r[0]) for c, r in zip(cs, rs)) + "".join(map(say, WAYS)))
+    with open(os.path.join(out, "pairs.inc"), "w") as f:
+        f.write(head + "".join(say(r[1]) + say(r[2]) for r in rs))
+    with open(os.path.join(out, "advice.inc"), "w") as f:
+        f.write(head + "".join(say(TRY) + say(r[3]) for r in rs))
     with open(os.path.join(out, "does.inc"), "w") as f:         # one for card 0 too, which is nowhere
         f.write(head + f"D_WAIT = ${WAIT:02X}\nD_HEART = ${HEART:02X}\nD_WIN = ${WIN:02X}\n")
         f.write(table("Pay", [0] + [c[3] for c in cs]) + table("GoTo", [0] + [c[4] for c in cs]))

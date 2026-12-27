@@ -14,3 +14,11 @@
 - **An old rule that is neat.** Cards send you to other cards, and I expected chains of them. There are none. Every card that somebody is sent to is a quiet one, or is told to stay quiet.
 - **The Heart.** The old rules send a woman to one card and a man to another. Here the player picks who to go and see.
 - Neither of the two accounts of the rules says how many marks to begin with, or if a double moves you as well as freeing you. Those are ours, and the README says so.
+
+**Where is the fortune, 2026-12-27.** Michael played the board game. He overshot the Anchor by one, was held on the Cross waiting for a double, and watched ESPERON win. He asked where the divination was. A fortune machine that tells no fortune was the wrong thing to show first.
+
+- **The leaflet had the answer.** An English translation turned up. It says to shuffle all 36, lay them out, find the gentleman or the lady, and make up a merry story from the cards nearby. The board was already a layout of all 36, so the reading happens on it.
+- **Eight cards, four sentences.** Going round your card like a pinwheel, each side card is a thing and the corner after it is its colouring. None of the eight is used twice or left out. 72 short pieces make 1,260 sentences. The first one it told was "An office, on its way to you."
+- **No time to look up a shuffled board.** With the cards in order, the addresses of six pictures are known in advance. Shuffled, each takes 18 cycles to find, and there was not room between two rows. So the next row's are found while the counters of this row are being drawn.
+- **The game, shorter.** In 20,000 pretend games the old rules took 26 turns, and one game in ten took over 70. Letting the player move by either die or both brings it to about 10 between careful players, and a careful player beats a careless one nearly nine times in ten. Nobody is held for more than two throws.
+- **Other people's versions.** Dozens on GitHub, and nearly all without a licence. The one with a licence that has the meanings is in Portuguese. We compared keywords and copied nothing.

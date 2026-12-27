@@ -18,6 +18,16 @@ RED     = $44
 BLUE    = $84
 DICE    = $0E
 
+        MAC LO                  ; column {1} of row X of a shuffled board: 11 cycles,
+        ldy deal+{1}*6,x
+        lda CardLo,y
+        sta ptr+{1}*2
+        ENDM
+        MAC HI                  ; and 7
+        lda CardHi,y
+        sta ptr+{1}*2+1
+        ENDM
+
         SUBROUTINE
 Board   lda #$E0                ; 2 dots right
         sta HMP0
@@ -41,7 +51,23 @@ Board   lda #$E0                ; 2 dots right
         sta WSYNC
         sty COLUBK
         sty COLUPF              ; 6
-        sta WSYNC
+        bit view                ; 9
+        bpl .square             ; 11
+                                ; a shuffled board: the first row's pictures. 108
+        LO 0
+        HI 0
+        LO 1
+        HI 1
+        LO 2
+        HI 2
+        LO 3
+        HI 3
+        LO 4
+        HI 4
+        LO 5
+        HI 5                    ; 119, which is 43 into the next line
+        jmp Row
+.square sta WSYNC
 
 Row                             ; ---- the table, 2 lines. The last line before it runs over into them
         lda #0
@@ -54,6 +80,8 @@ Row                             ; ---- the table, 2 lines. The last line before 
         sta COLUP0
         lda InkB,x
         sta COLUP1              ; 30
+        bit view                ; a shuffled board has its pictures by now
+        bmi .ready
 .k      SET 0
         REPEAT 6
         lda PicLo+.k*6,x
@@ -66,20 +94,10 @@ Row                             ; ---- the table, 2 lines. The last line before 
         sta ptr+5
         sta ptr+7
         sta ptr+9
-        sta ptr+11              ; 18
-        ldy #0                  ; which counters are here
-        cpx ys
-        bne .no0
-        ldy #2
-.no0    sty en0
-        ldy #0
-        cpx ys+1
-        bne .no1
-        ldy #2
-.no1    sty en1                 ; 42 at most
-        ldy #12
-        ldx #CARD               ; 46
-        jmp .pic                ; 49
+        sta ptr+11
+.ready  ldy #12
+        ldx #CARD
+        jmp .pic
 
         ALIGN 256
 .pic    sta WSYNC               ; ---- the pictures, 13 lines
@@ -117,8 +135,12 @@ Row                             ; ---- the table, 2 lines. The last line before 
         sta COLUP1              ; 26
         bit kt                  ; 29
         stx COLUPF              ; 32
-        jsr Return              ; 44
-        jsr Return              ; 56
+        bit view                ; 35
+        bmi Shuffled            ; 37
+        jsr Return              ; 49
+        bit kt                  ; 52
+        nop                     ; 54
+        nop                     ; 56
         nop                     ; 58
         ldy #4                  ; 60
         lda #TABLE              ; 62
@@ -145,17 +167,96 @@ Row                             ; ---- the table, 2 lines. The last line before 
             ERR
         ENDIF
 
+        lsr en0                 ; the next row's turn to have a counter
+        lsr en1
         inc krow
         ldx krow
         cpx #6
-        beq .end
+        beq .below
         cpx #2
         bne .row
         lda view
-        bne Throwing
+        beq .row
+        jmp Throwing
+.below  jmp Below
 .row    jmp Row
 
-.end    sta HMCLR
+; The same foot when the cards are shuffled. It is also the only time there is to look up the
+; next row's six pictures, 18 cycles each.
+        SUBROUTINE
+Shuffled                        ; 38
+        inc krow                ; 43
+        ldx krow                ; 46
+        LO 0                    ; 57
+        bit kt                  ; 60
+        lda #TABLE              ; 62
+        sta COLUPF              ; 65
+        HI 0                    ; 72
+        sta WSYNC               ; ---- 1
+        lda en0                 ; 3
+        sta ENAM0               ; 6
+        lda en1                 ; 9
+        sta ENAM1               ; 12
+        LO 1                    ; 23
+        nop                     ; 25
+        nop                     ; 27
+        lda #CARD               ; 29
+        sta COLUPF              ; 32
+        HI 1                    ; 39
+        LO 2                    ; 50
+        HI 2                    ; 57
+        bit kt                  ; 60
+        lda #TABLE              ; 62
+        sta COLUPF              ; 65
+        sta WSYNC               ; ---- 2
+        lsr en0                 ; 5
+        lsr en1                 ; 10
+        LO 3                    ; 21
+        nop                     ; 23
+        nop                     ; 25
+        nop                     ; 27
+        lda #CARD               ; 29
+        sta COLUPF              ; 32
+        HI 3                    ; 39
+        LO 4                    ; 50
+        HI 4                    ; 57
+        bit kt                  ; 60
+        lda #TABLE              ; 62
+        sta COLUPF              ; 65
+        sta WSYNC               ; ---- 3
+        LO 5                    ; 11
+        HI 5                    ; 18
+        bit kt                  ; 21
+        nop                     ; 23
+        nop                     ; 25
+        nop                     ; 27
+        lda #CARD               ; 29
+        sta COLUPF              ; 32
+        jsr Return              ; 44
+        jsr Return              ; 56
+        nop                     ; 58
+        nop                     ; 60
+        lda #TABLE              ; 62
+        sta COLUPF              ; 65
+        sta WSYNC               ; ---- 4
+        jsr Return              ; 12
+        jsr Return              ; 24
+        bit kt                  ; 27
+        lda #CARD               ; 29
+        sta COLUPF              ; 32
+        jsr Return              ; 44
+        jsr Return              ; 56
+        nop                     ; 58
+        nop                     ; 60
+        lda #TABLE              ; 62
+        sta COLUPF              ; 65
+        cpx #6                  ; 67
+        beq Below               ; 69
+        sta WSYNC               ; the looking up is done, so there is a whole line to spare
+        sta WSYNC
+        jmp Row
+
+Below    sta HMCLR
         ldy #0                  ; ---- as the kit wants it: its sprites 2 dots back, and its colours
         sty ENAM0
         sty ENAM1
@@ -208,6 +309,10 @@ Throwing
         nop
         sta RESP1               ; 54
         sta WSYNC
+        lsr en0                 ; two rows are not drawn
+        lsr en0
+        lsr en1
+        lsr en1
 .die    lda (ptr),y             ; 12 rows of 3 lines
         tax
         lda (ptr+2),y
@@ -255,6 +360,20 @@ PicLo   REPEAT 6
 .c      SET .c+1
         REPEND
 PicHi   .byte >Pics0, >Pics0, >Pics0, >Pics1, >Pics1, >Pics1
+.c      SET 0
+CardLo  REPEAT 36               ; the same by the card's number
+        .byte <[[.c%18]*13]
+.c      SET .c+1
+        REPEND
+.c      SET 0
+CardHi  REPEAT 36
+        .byte >[Pics0+[.c/18]*256]
+.c      SET .c+1
+        REPEND
+        IF >CardLo != >[CardHi+35]
+            ECHO "the pictures' addresses cross a page"
+            ERR
+        ENDIF
         include "pics.inc"
         ALIGN 256
         include "dice.inc"

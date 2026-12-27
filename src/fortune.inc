@@ -1,0 +1,376 @@
+; fortune.inc: the oracle game, the booklet's other use for the cards. The kit's room 1.
+;
+; You say which card is you, the gentleman or the lady, and hold fire to shuffle all 36.
+; They are laid out on the board, and your card is found. The eight cards around it are read
+; in four pairs: the one behind you, over you, under you and ahead of you is the thing,
+; and the corner next to it gives it its colouring. No card of the eight is left out.
+; Your card is always dealt to one of the 16 middle places, so that it has all eight neighbours;
+; any of the 16 is as likely, and so is any order of the rest.
+;
+; deal counts down the columns: 1 more is the card below, and 6 more the card to the right.
+
+F_WHO   = 0                     ; the gentleman or the lady
+F_ASK   = 1                     ; think of a question
+F_MIX   = 2                     ; fire is held: shuffling
+F_DEAL  = 3                     ; one more shuffle from top to bottom
+F_READ  = 4                     ; a page at a time
+F_LOOK  = 5                     ; any card you like
+PAGES   = 14
+
+        SUBROUTINE
+FoInit  ldx #0                  ; the cards in order
+        txa
+.each   sta deal,x
+        clc
+        adc #6
+        cmp #36
+        bcc .same
+        sbc #35
+.same   inx
+        cpx #36
+        bne .each
+        lda #$80
+        sta view
+        lda #28
+        sta pos
+        lda #29
+        sta pos+1
+        jsr Home
+        lda #SAY_WHO
+        jsr Tell
+        lda #F_WHO
+        jmp Go
+
+        SUBROUTINE
+FoWork  cmp #0
+        bne .under
+        jsr Counters
+        jmp Words
+.under  inc clock
+        bne .go
+        dec clock
+.go     jsr Stir
+        jsr Sound
+        jsr Held
+        lda btnNew
+        lsr
+        bcs .leave
+        jsr .play
+        jmp Words
+.leave  lda #ROOM_MENU
+        sta nextroom
+        rts
+
+.play   ldx state
+        lda FoHi,x
+        pha
+        lda FoLo,x
+        pha
+        rts
+FoLo    .byte <(Who-1), <(Ask-1), <(Mix-1), <(Deal-1), <(Reading-1), <(Look-1)
+FoHi    .byte >(Who-1), >(Ask-1), >(Mix-1), >(Deal-1), >(Reading-1), >(Look-1)
+
+        SUBROUTINE
+Who     lda joyNew              ; left the gentleman, right the lady
+        and #$C0
+        beq .r
+        asl
+        lda #27
+        adc #0
+        sta me
+        tax
+        inx
+        stx pos
+        lda #0
+        sta pos+1
+        jsr Tick
+        lda #SAY_ASK
+        jsr Tell
+        lda #F_ASK
+        jmp Go
+.r      rts
+
+        SUBROUTINE
+Ask     lda held
+        cmp #$80
+        bne .r
+        lda #0
+        sta pos
+        lda #35
+        sta next
+        lda #SAY_MIX
+        jsr Tell
+        lda #F_MIX
+        jmp Go
+.r      rts
+
+        SUBROUTINE
+Mix     lda clock
+        and #3
+        bne .quiet
+        lda #4                  ; a riffle
+        ldx #8
+        ldy #3
+        jsr Noise
+.quiet  jsr Shuffle
+        lda next                ; round and round while fire is held
+        bne .on
+        lda #35
+        sta next
+.on     lda clock
+        cmp #30
+        bcc .r
+        bit held
+        bmi .r
+        lda #35                 ; and then once more, for you
+        sta next
+        lda #F_DEAL
+        jmp Go
+.r      rts
+
+; Shuffle: three goes at putting a card, any of those not done yet, in the last place not done.
+        SUBROUTINE
+Shuffle jsr .go
+        jsr .go
+.go     ldx next
+        beq .r
+        jsr Stir
+        lda #0                  ; as many bits as it takes
+.mask   sec
+        rol
+        cmp next
+        bcc .mask
+        and rnd
+        cmp next
+        beq .fits
+        bcs .r                  ; too big: again, so that each is as likely
+.fits   tay
+        ldx next
+; falls through
+; Swap: the cards in places X and Y.
+Swap    lda deal,x
+        pha
+        lda deal,y
+        sta deal,x
+        pla
+        sta deal,y
+        dec next
+.r      rts
+
+        SUBROUTINE
+Deal    lda next                ; the end is a frame's work of its own
+        beq .done
+        jmp Shuffle
+.done   ldx #36                 ; where are you?
+.find   dex
+        lda deal,x
+        cmp me
+        bne .find
+        jsr Stir
+        lda rnd                 ; and one of the 16 middle places
+        and #3
+        sta keep
+        lda rnd
+        lsr
+        lsr
+        and #3
+        tay
+        lda Column,y
+        clc
+        adc keep
+        sta home
+        tay
+        jsr Swap
+        lda home
+        jsr PosOf
+        sta pos
+        lda #10
+        ldx #12
+        ldy #14
+        jsr Noise
+        lda #0
+        sta page
+        lda #SAY_THERE
+        jsr Tell
+        lda #F_READ
+        jmp Go
+Column  .byte 7, 13, 19, 25
+
+; PosOf: A = the card's number on the board, 1 to 36 along the rows, for place A of deal.
+        SUBROUTINE
+PosOf   ldy #0
+.col    cmp #6
+        bcc .row
+        sbc #6
+        iny
+        bne .col                ; always
+.row    sta keep                ; 6 times this, and Y, and 1
+        asl
+        adc keep
+        asl
+        sty keep
+        sec
+        adc keep
+        rts
+
+        SUBROUTINE
+Reading lda clock
+        cmp #8
+        bcc .no
+        lda held                ; fire or right: on
+        cmp #$80
+        beq .on
+        lda joyNew
+        and #$C0
+        bmi .on
+        beq .no
+        lda page                ; left: back
+        beq .no
+        dec page
+        jmp Page
+.no     rts
+.on     inc page
+Page    lda #0                  ; so that no page goes by unread
+        sta clock
+        jsr Tick
+        lda page
+        bne .some
+        sta pos+1
+        lda #SAY_THERE
+        jmp Tell
+.some   cmp #PAGES-1
+        bcc .pair
+        beq .advice
+        lda home                ; the last: look round
+        sta at
+        jsr PosOf
+        sta pos+1
+        lda #SAY_LOOK
+        jsr Tell
+        lda #F_LOOK
+        jmp Go
+.advice lda home                ; from the card ahead
+        clc
+        adc #6
+        tax
+        jsr PosOf
+        sta pos+1
+        lda deal,x
+        ldx #SL_ADVICE
+        jmp Say
+.pair   ldx #$FF                ; three pages to each of the four: X the direction, Y which page
+        sec
+        sbc #1
+.three  inx
+        tay
+        sbc #3                  ; carry is set
+        bcs .three
+        tya
+        beq .thing
+        dey
+        beq .beside
+        lda home                ; what the two say together
+        clc
+        adc Beside,x
+        tay
+        lda deal,y
+        pha
+        jsr .corner
+        ldx #SL_PAIRS           ; the corner's colouring is the second line of its pair
+        jsr Say
+        pla
+        jsr Nth                 ; and the thing is the first line of the other's
+        sta one
+        sty one+1
+.r      rts
+.corner lda home                ; the blue counter to the corner, and A its card
+        clc
+        adc Corner,x
+.show   tax
+        jsr PosOf
+        sta pos+1
+        lda deal,x
+        rts
+.thing  txa                     ; a direction, and the card there
+        pha
+        lda home
+        clc
+        adc Beside,x
+        jsr .show
+        jmp .name
+.beside lda #4                  ; the corner's own name
+        pha
+        jsr .corner
+.name   ldx #SL_MEAN
+        jsr Say
+        pla
+        tax
+        lda one                 ; the name goes to the second line
+        ldy one+1
+        pha
+        lda WayLo,x
+        sta one
+        lda WayHi,x
+        sta one+1
+        pla
+        jmp Second
+Beside  .byte -6, -1, 1, 6      ; behind, over, under, ahead
+Corner  .byte -7, 5, -5, 7      ; and the corner after each, going round
+WayLo   .byte <WAYS, <[WAYS+24], <[WAYS+48], <[WAYS+72], <[WAYS+96]
+WayHi   .byte >WAYS, >[WAYS+24], >[WAYS+48], >[WAYS+72], >[WAYS+96]
+
+        SUBROUTINE
+Look    lda held
+        cmp #$80
+        bne .stick
+        lda clock
+        cmp #15
+        bcc .r
+        lda #ROOM_MENU
+        sta nextroom
+        rts
+.stick  lda joyNew
+        beq .r
+        lda at                  ; X = the row it is in
+.mod    cmp #6
+        bcc .row
+        sbc #6
+        bcs .mod                ; always
+.row    tax
+        lda joyNew
+        asl
+        bcs .right
+        asl
+        bcs .left
+        asl
+        bcs .down
+        cpx #0
+        beq .r
+        ldx #$FF
+        bne .by                 ; always
+.down   cpx #5
+        beq .r
+        ldx #1
+        bne .by                 ; always
+.left   ldx #$FA
+        dc.b $2C                ; skip the next two bytes
+.right  ldx #6
+.by     txa
+        clc
+        adc at
+        cmp #36                 ; off the side, either way
+        bcs .r
+        sta at
+        tax
+        jsr PosOf
+        sta pos+1
+        jsr .tick
+        lda deal,x
+        ldx #SL_MEAN
+        jmp Say
+.tick   txa
+        pha
+        jsr Tick
+        pla
+        tax
+.r      rts

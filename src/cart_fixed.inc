@@ -5,6 +5,7 @@
 ;   Later     nothing, for 12 cycles
 ;   FarStr    half a line of words from another slice. ARCANON's
 ;   Noise, Sound
+; and what the game and the fortune share: Go, Tell, Put, Words, Held, Read, Counters, Stir, Tick
 
         SUBROUTINE
 GaKernel
@@ -53,3 +54,177 @@ FarStr  sta tcol
         sta curslice
         sta $3F
         rts
+
+        SUBROUTINE
+Go      sta state               ; begin state A
+        lda #0
+        sta clock
+        rts
+
+; Held: bit 7 is fire now, and bit 6 is fire last time, so $80 is a new press.
+        SUBROUTINE
+Held    lda btn
+        and #$80
+        lsr held
+        ora held
+        and #$C0
+        sta held
+        rts
+
+; Tell: put the pair of lines A of SL_SAY on the screen. Say: pair A of slice X, which starts with them.
+        SUBROUTINE
+Tell    ldx #SL_SAY
+Say     stx wslice
+        jsr Nth
+        sta one
+        sty one+1
+        clc
+        adc #24
+        bcc .n
+        iny
+.n
+; falls through
+Second  sta two                 ; and the second line, at A and Y
+        sty two+1
+        lda #4
+        sta whalf
+        rts
+; Nth: A and Y are where pair A starts.
+Nth     tax
+        lda #0
+        ldy #$F0
+.next   dex
+        bmi .r
+        clc
+        adc #48
+        bcc .next
+        iny
+        bne .next               ; always
+.r      rts
+
+        SUBROUTINE
+; Words: the next half of a line of words, if there is one to draw, and time.
+Words   lda whalf
+        beq .out
+        TIME_LEFT TEXT_TICKS+6
+        bcc .out
+        dec whalf
+        ldx whalf
+        ldy #0
+        cpx #2
+        bcs .first
+        ldy #two-one
+.first  lda one,y
+        sta tptr
+        lda one+1,y
+        sta tptr+1
+        lda WordRow,x
+        sta trow
+        lda WordCol,x
+        jmp FarStr
+.out    rts
+WordRow .byte 74, 74, 67, 67
+WordCol .byte 12, 0, 12, 0
+
+        SUBROUTINE
+; Read: carry set when this has been up for long enough, or fire says so.
+Read    lda clock
+        cmp #110
+        bcs .r
+        cmp #15
+        bcc .r
+        lda held
+        cmp #$80
+        beq .r                  ; equal: carry is set
+        clc
+.r      rts
+
+; Counters: where the two missiles go. They slide along a row and jump to the next.
+        SUBROUTINE
+Home    lda #$FF                ; no sliding: straight there
+        sta xs
+        sta xs+1
+        rts
+Counters
+        ldx #1
+.each   lda pos,x
+        sec
+        sbc #1
+        bcs .here
+        lda #0                  ; card 0 is nowhere
+        sta ys,x
+        beq .there              ; always
+.here
+        ldy #$FF
+.row    iny                     ; which row,
+        sbc #6
+        bcs .row
+        adc #6                  ; carry is clear: and which card in it
+        sta keep
+        lda RowBit,y
+        sta ys,x
+        lda keep
+        asl
+        asl
+        asl
+        asl
+        adc Side,x
+        sta keep                ; where it should be
+        sec
+        sbc xs,x
+        beq .there
+        bcs .right
+        cmp #$EC                ; under 20 to go?
+        bcc .jump
+        lda xs,x
+        sbc #4                  ; carry is set
+        bne .put                ; always
+.right  cmp #20
+        bcs .jump
+        lda xs,x
+        adc #4                  ; carry is clear
+        bne .put                ; always
+.jump   lda keep
+.put    sta xs,x
+.there  dex
+        bpl .each
+        lda xs
+        ldx #2
+        jsr PosObject
+        lda xs+1
+        ldx #3
+        jsr PosObject
+        sta WSYNC
+        sta HMOVE
+        jsr Return
+        jsr Return
+        sta HMCLR
+        rts
+RowBit  .byte 2, 4, 8, 16, 32, 64
+Side    .byte 34, 40            ; red on the left of a card, blue on the right
+
+        SUBROUTINE
+Stir    ldy #11                 ; eleven steps of a 32-bit shift register, ARCANON's
+.step   lsr rnd+3
+        ror rnd+2
+        ror rnd+1
+        ror rnd
+        bcc .no
+        lda rnd+3
+        eor #$80
+        sta rnd+3
+        lda rnd+2
+        eor #$20
+        sta rnd+2
+        lda rnd
+        eor #$03
+        sta rnd
+.no     dey
+        bne .step
+        rts
+        SUBROUTINE
+Tick    lda #5
+        ldx #12
+        ldy #20
+        jmp Noise
+

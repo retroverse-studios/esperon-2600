@@ -1,8 +1,9 @@
 ; ESPERON for the Atari 2600: Lenormand cards, and the board game they came from.
-; So far it is the game: 36 cards in a square, two dice and two counters.
+; A reading of the eight cards around your own, and the game: two dice and two counters.
 ;
 ; Built on the lab kit (kit/KIT.md): a 3E cartridge of 2K ROM slices with 1K banks
-; of RAM. The game is one room, game.inc. The board and the dice are drawn by a kernel
+; of RAM. The title and the game are one room, game.inc, and the
+; reading another, fortune.inc. The board and the dice are drawn by a kernel
 ; of their own, board.inc, and the kit draws the two lines of words under them.
 ; tools/data.py packs the words and the pictures.
 
@@ -12,7 +13,12 @@ SLICES          = 16            ; 32K. The last is the kit's fixed slice
 SL_MENU         = 0             ; room 0: the game
 SL_BOARD        = 1             ; the kernel, the 36 pictures and the dice
 SL_SAY          = 2             ; what the screen says
-SL_CARDS        = 3             ; what each card says
+SL_CARDS        = 3             ; what each card says in the game
+SL_MEAN         = 4             ; what it means in a reading
+SL_PAIRS        = 5             ; and as a thing, and as a colouring
+SL_ADVICE       = 6             ; and something to try
+SL_FORTUNE      = 7             ; room 1: the reading
+WAYS            = $F000+36*48   ; the four directions and BESIDE IT, after the 36 meanings
 
 KIT_SCANLINES   = 1             ; a picture that does not flicker
 KIT_NO_MULTIPLY = 1
@@ -51,6 +57,23 @@ ZPEND
         org SL_CARDS * $800
         rorg $F000
         include "cards.inc"
+
+        org SL_MEAN * $800
+        rorg $F000
+        include "mean.inc"
+
+        org SL_PAIRS * $800
+        rorg $F000
+        include "pairs.inc"
+
+        org SL_ADVICE * $800
+        rorg $F000
+        include "advice.inc"
+
+        org SL_FORTUNE * $800
+        rorg $F000
+        include "fortune.inc"
+        ECHO "slice 7, the fortune:", [$F800 - *]d, "bytes free"
 
         SUBROUTINE              ; the kit's local labels start afresh
         include "kit_fixed.inc"

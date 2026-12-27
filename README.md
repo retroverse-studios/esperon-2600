@@ -1,28 +1,42 @@
 # ESPERON
 
-Lenormand cards for the Atari 2600, and the dice game they came from. Thirty-six cards with one plain picture each, read in pairs. Before anybody told fortunes with them they were the squares of a board game, the Game of Hope, and that is the part you can play now.
+Lenormand cards for the Atari 2600, and the dice game they came from. Thirty-six cards with one plain picture each. Shuffle them all, find your own card, and read the eight around it. Before anybody told fortunes with them they were the squares of a board game, the Game of Hope, and you can play that too.
 
 **[Its page](https://esperon-2600.retroverse.studio/)**, where the machine is still under a dust sheet.
 
-**Status, 2026-12-27:** the board game plays from beginning to end, against the cartridge or between two people. The fortune telling is not there yet. The [brief](BRIEF.md) says what is planned and the [journal](JOURNAL.md) tells how it goes.
+**Status, 2026-12-27:** it tells a fortune, and the board game plays from beginning to end, against the cartridge or between two people. A title picture, a manual and its own page are still to come. The [brief](BRIEF.md) says what is planned and the [journal](JOURNAL.md) tells how it goes.
 
 ## Try it
 
 `stella -bs 3E downloads/esperon.bin`, a 32K cartridge. The arrow keys and the space bar are the joystick, and F2 is RESET (Fn+F2 on a Mac laptop).
 
-1. Choose one player or two with left and right, and press fire. Two players pass the joystick.
+Left and right on the title choose a fortune, a game for one or a game for two. Fire begins.
+
+### Your fortune
+
+1. Say which card is you, the gentleman or the lady.
+2. Think of a question, and hold fire to shuffle. Let go when you like.
+3. All 36 cards are laid out, and a red counter marks yours. Fire or right turns the page, and left goes back.
+4. The card on your left is behind you. The one above is on your mind, the one below is under your feet, and the one on your right is ahead. Each is read with the corner beside it, and the corner gives it its colouring: the Tower and the Rider are "An office, on its way to you."
+5. The card ahead of you suggests something to try. After that, move about with the joystick and see what any of the 36 means.
+
+### The Game of Hope
+
+1. Two players pass the joystick.
 2. Hold fire to shake the dice, and let go to throw.
-3. The counter walks, and the card it stops on has its say. Some cost marks, some pay, some send you on or back. The Coffin, the Mountain and the Cross hold you until you throw a double or somebody else lands there.
+3. Move by the left die, the right die or both. Left and right show where each would put you, and fire goes there. The card has its say: some cost marks, some pay, some send you on or back. The Coffin, the Mountain and the Cross hold you until you throw a double or somebody else lands there, and for two throws at most.
 4. At the Heart, choose the gentleman or the lady.
 5. The first to the Anchor, card 35, takes the pot. You must arrive forwards: a throw past card 36 is walked back.
 
-`make` builds it, with [dasm](https://dasm-assembler.github.io/) and Python 3. `make test` checks that the dice are fair, and plays whole games and every card by the joystick against the rules written a second time. What the cards say and do is in [`words/cards.txt`](words/cards.txt), and their pictures are in [`tools/pictures.py`](tools/pictures.py). `kit/` is the lab kit that the other machines are built on.
+`make` builds it, with [dasm](https://dasm-assembler.github.io/) and Python 3. `make test` checks that the dice and the shuffle are fair, has fortunes told and compares every page with the cards as they lie, and plays whole games and every card by the joystick against the rules written a second time. What the cards say and do in the game is in [`words/cards.txt`](words/cards.txt), what they say in a reading is in [`words/readings.txt`](words/readings.txt), and their pictures are in [`tools/pictures.py`](tools/pictures.py). `kit/` is the lab kit that the other machines are built on.
 
 ## The rules
 
-They follow two modern accounts of the booklet that came with the game about 1799, on [Lozzy's Lenormand](https://lozzyslenormand.com/the-game-of-hope-two-ways-to-play-the-game/) and [Lenormand Reader](https://www.lenormandreader.com/blog/the-game-of-hope). We have not seen the booklet. Where the accounts say nothing, we chose: everybody has 16 marks and puts in 6, a double both frees you and moves you, and a card that sends you somewhere has no more to say when you get there. In the accounts the Heart sends a woman to one card and a man to the other. Here you pick.
+What each card does comes from the leaflet that was sold with the game about 1800. We read it in [the English translation](https://www.tarotassociation.net/lenormand/GameofHope.pdf) by Steph Myriel Es-Tragon, published by Tarot Professionals, and none of its wording is used here.
 
-The dice are fair, and the shuffle will be. The meanings belong to a tradition that grew up after the game. It is for fun: there is no scientific evidence that it tells anybody anything, and nothing here predicts anything.
+Two rules are ours, to make it quicker and to give you something to decide. In the leaflet you always move by both dice, and you are held until a double or another player frees you, however long that takes. Our test games took 26 turns that way and take about 10 to 20 now. We also chose what the leaflet does not settle: everybody has 16 marks and puts in 6, and a double both frees you and moves you. The leaflet sends a woman from the Heart to one card and a man to the other. Here you pick.
+
+The leaflet also describes the fortune telling: shuffle, lay out all 36, find the gentleman or the lady, and make up a merry story from the cards nearby. It lays them out in four rows of eight and one of four, and gives no meanings. We use the square of the board. Which card colours which, and the rule that yours always falls in the middle so that it has eight around it, are ours. The dice and the shuffle are fair. The meanings follow the usual ones, which grew up after the game, and the words are our own. It is for fun: there is no scientific evidence that it tells anybody anything, and nothing here predicts anything.
 
 ## The family
 

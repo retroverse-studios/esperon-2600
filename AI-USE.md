@@ -1,30 +1,31 @@
 # How AI was used
 
-ESPERON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-27: a brief, a page, and a cartridge with the board game on it.
+ESPERON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-27: a brief, a page, and a cartridge that tells a fortune and plays the board game.
 
 ## What generative AI models did
 
 - **The brief.** Looked up the history, suggested the name and how it could work on the console, and wrote [`BRIEF.md`](BRIEF.md).
 - **The program.** Wrote the 6502 assembly in `src/`, on the lab kit the other machines use, and the tests in `tests/`.
-- **The cards.** Drew the 36 small pictures and the dice, in `tools/pictures.py`, and wrote what each card says. What each one does comes from the old rules.
+- **The cards.** Drew the 36 small pictures and the dice, in `tools/pictures.py`, and wrote what each card says in the game and in a reading. What each one does comes from the old rules, and the meanings follow the usual ones.
 - **The page.** Wrote the words, the HTML, the styles and the script. An image model painted the cabinet and the dust sheets, from descriptions that a language model wrote.
 - **The documents.** Wrote the README, the journal and this page.
 
 ## What I did
 
-I asked what could follow NUMERON, ASTRON and ARCANON, named Lenormand cards as one of them, and asked for a brief. I agreed to the name. I asked for every one to work on the Atari 2600.
+I asked what could follow NUMERON, ASTRON and ARCANON, named Lenormand cards as one of them, and asked for a brief. I agreed to the name. I asked for every one to work on the Atari 2600. I played the first version of the game, said that it dragged at the end, and asked where the fortune telling was.
 
 I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out how to program it are.
 
 ## What AI did not make
 
-The fonts on the page are Limelight, by Eben Sorkin, and Alegreya Sans, by Juan Pablo del Peral. Johann Kaspar Hechtel of Nuremberg published the Game of Hope about 1799. The cards were later named after Marie Anne Lenormand. The brief lists where the facts came from. The rules come from two modern accounts of his booklet, and [the README](README.md#the-rules) says which. dasm, which builds the cartridge, and Stella, which plays it, were made by other people. The way six sprites are drawn in a row was worked out by programmers of the 2600 long ago.
+The fonts on the page are Limelight, by Eben Sorkin, and Alegreya Sans, by Juan Pablo del Peral. Johann Kaspar Hechtel of Nuremberg published the Game of Hope about 1799. The cards were later named after Marie Anne Lenormand. The brief lists where the facts came from. The rules come from his leaflet, in Steph Myriel Es-Tragon's English translation. [The README](README.md#the-rules) links to it and says which rules are ours. dasm, which builds the cartridge, and Stella, which plays it, were made by other people. The way six sprites are drawn in a row was worked out by programmers of the 2600 long ago.
 
 ## How the work is checked
 
 - I play each of these games in Stella, in the browser, and from a Harmony cartridge on a real Atari 2600, early in the build and again when it is finished. This one is at the start. I plan to try it on an UnoCart and a Wi-Fi cartridge too.
 - I check the work by playing it. I do not review the code line by line; the automated checks below do that job.
 - `tests/test_fair.py` throws the dice 120,000 times, and counts the faces, the pairs, and each throw beside the one before.
+- `tests/test_fortune.py` has fortunes told, and compares every page with the cards as they lie on the board. It also deals 50,000 times and counts where each card falls.
 - `tests/test_game.py` plays in an emulator with the joystick, whole games and every card from 4 to 36, and compares each turn with the rules written a second time in Python. Every frame is 262 lines, which is what a television expects.
 - The page was opened by a program at four screen sizes. It lifted the sheet and looked for errors.
 

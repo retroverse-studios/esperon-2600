@@ -1,5 +1,5 @@
 # The 36 cards: number | name | what it says when you land on it | effect
-# Effects, from two modern accounts of the booklet of about 1799: +n and -n are marks from the pot and into it,
+# Effects, checked in a translation of the leaflet of about 1800: +n and -n are marks from the pot and into it,
 # >n sends the counter to card n, WAIT holds it there, HEART goes to 28 or 29, WIN takes the pot.
 1 | THE RIDER | NEWS IS ON ITS WAY. |
 2 | THE CLOVER | A LITTLE LUCK. |

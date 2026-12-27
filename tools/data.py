@@ -35,8 +35,8 @@ SAY = {                                 # what the screen says between cards, tw
     "THERE": ("YOU ARE THE RED ONE.", "FIRE: READ ROUND YOU"),
     "LOOK": ("THAT IS YOUR FORTUNE.", "NOW LOOK AT ANY CARD"),
 }
-WAYS = ("BEHIND YOU:", "ON YOUR MIND:", "UNDER YOUR FEET:", "AHEAD OF YOU:")       # left, above, below, right
-WHERE = ("BEHIND:", "MIND:", "FEET:", "AHEAD:")         # the same four on the page with all of it
+WAYS = ("THE PAST:", "ON YOUR MIND:", "THE REASON WHY:", "WHAT IS NEXT:")       # left, above, below, right
+WHERE = ("PAST", "MIND", "WHY", "NEXT")         # the same four on the page with all of it
 TRY = "SOMETHING TO TRY:"
 WAIT, HEART, WIN = 0x80, 0x81, 0x82
 
@@ -119,6 +119,8 @@ def main(out):
         f.write(head + "".join(say(r[1]) + say(r[2]) for r in rs))
     with open(os.path.join(out, "all.inc"), "w") as f:          # the pairs again from the left edge, for the page with all of it: a thing goes beside its label
         f.write(head + "".join(say(r[1], 16, str.ljust) + say(r[2], 24, str.ljust) for r in rs) + "AllWhere\n" + "".join(say(t, 8, str.ljust) for t in WHERE))
+    with open(os.path.join(out, "signs.inc"), "w") as f:        # the bottom row first, and a blank one before them all
+        f.write(head + table("Signs", [0] * 8) + "".join(table(f"; {n}", [P.bits(r) for r in reversed(s)]) for n, s in zip(P.SIGNS, P.signs())))
     with open(os.path.join(out, "advice.inc"), "w") as f:
         f.write(head + "".join(say(TRY) + say(r[3]) for r in rs))
     with open(os.path.join(out, "does.inc"), "w") as f:         # one for card 0 too, which is nowhere

@@ -88,6 +88,24 @@ ROWS = """
 """
 
 
+# The four places of a reading, and something to try: 8 dots by 8 rows, the last two of each row blank.
+SIGNS = ("PAST", "MIND", "WHY", "NEXT", "TRY")
+SIGN_ROWS = """
+###### ###### .####. ...... ..##..
+.#..#. #....# ##..## ..#... ..##..
+.####. #.##.# ....## ..##.. ..##..
+..##.. #....# ...##. ###### ..##..
+..##.. ###### ..##.. ###### ..##..
+.#..#. .##... ...... ..##.. ......
+.####. .#.... ..##.. ..#... ..##..
+###### ...... ..##.. ...... ..##..
+"""
+
+
+def signs():
+    return [[row.split()[i] + ".." for row in SIGN_ROWS.strip().split("\n")] for i in range(len(SIGNS))]
+
+
 def pictures():
     blocks = [b.split("\n") for b in ROWS.strip().split("\n\n")]
     out = []

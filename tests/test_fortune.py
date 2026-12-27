@@ -21,8 +21,8 @@ from test_fair import stir                      # noqa: E402
 
 READ = data.readings()
 WHO, ASK, MIX, DEAL, READING, LOOK = range(6)
-WAYS = [("BEHIND YOU:", (0, -1), (-1, -1)), ("ON YOUR MIND:", (-1, 0), (-1, 1)),
-        ("UNDER YOUR FEET:", (1, 0), (1, -1)), ("AHEAD OF YOU:", (0, 1), (1, 1))]
+WAYS = [("THE PAST:", (0, -1), (-1, -1)), ("ON YOUR MIND:", (-1, 0), (-1, 1)),
+        ("THE REASON WHY:", (1, 0), (1, -1)), ("WHAT IS NEXT:", (0, 1), (1, 1))]
 
 
 BIG = [[(*(pictures.bits(dots[k:k + 8]) for k in (0, 8, 16)), ink) for dots, ink in p] for p in large.large()]
@@ -70,6 +70,12 @@ class Teller(Game):
             found.append(BIG.index(card[2:-2:2]) + 1)
         return tuple(found)
 
+    def signs(self, tops, n):
+        """The signs at the left edge, by their numbers, 1 to 5. 0 is none."""
+        lit = self.picture()
+        rows = [["".join("#" if (x, t + y) in lit else "." for x in range(n)) for y in range(8)] for t in tops]
+        return [0 if not any("#" in r for r in s) else 1 + [[r[:n] for r in p] for p in pictures.signs()].index(s) for s in rows]
+
     def marked(self):
         """Which cards the blue counter marks, 1 to 36."""
         c, two, rows = (self.z("xs", 1) - 40) // 16, 0, []
@@ -112,9 +118,12 @@ class Teller(Game):
                       ((READ[a - 1][1], READ[k - 1][2]), None, (a, k))]
         pages.append((("SOMETHING TO TRY:", READ[b[r][c + 1] - 1][3]), {r * 6 + c + 2}, None))
         pages.append((pages[-1][0], None, None))    # and all of it on one page, over the same advice
-        whole = tuple(" ".join(t.split()) for i, w in enumerate(("BEHIND:", "MIND:", "FEET:", "AHEAD:")) for t in (f"{w} {pages[2 + i * 2][0][0]}", pages[2 + i * 2][0][1]))
+        whole = tuple(" ".join(t.split()) for i, w in enumerate(("PAST", "MIND", "WHY", "NEXT")) for t in (f"{w} {pages[2 + i * 2][0][0]}", pages[2 + i * 2][0][1]))
         for i, (words, blue, cards) in enumerate(pages):
-            assert self.said() == words, (i, self.said(), words)
+            assert self.said(signs=2 if i else 0) == words, (i, self.said(signs=2), words)
+            self.frame()                            # the sign comes after the words
+            if 0 < i < 11:                          # an hourglass, a thought, ?, an arrow and !
+                assert self.signs([65], 6) == [min((i + 1) // 2, 5)], (i, self.signs([65], 6))
             assert self.large() == cards, (i, cards)
             self.frames(3)
             assert blue is None or self.marked() == blue, (i, blue, self.marked())
@@ -125,11 +134,12 @@ class Teller(Game):
                 self.press("R")
                 self.until(lambda: not self.z("todo"), 40)
                 self.frames(2)
-                assert self.said([r + d for r in (1, 17, 33, 49) for d in (0, 7)]) == whole, whole
-                assert self.said() == words and self.z("view") == 0x20
+                assert self.said([r + d for r in (4, 20, 36, 52) for d in (0, 7)], 2) == whole, (self.said([r + d for r in (4, 20, 36, 52) for d in (0, 7)]), whole)
+                assert self.signs([2, 18, 34, 50, 65], 6) == [1, 2, 3, 4, 5]
+                assert self.said(signs=2) == words and self.z("view") == 0x20
             if i in (3, 4):                         # back a page, and on again
                 self.press("L"); self.frames(9)
-                assert self.said() == pages[i - 1][0] and self.large() == pages[i - 1][2], self.said()
+                assert self.said(signs=2) == pages[i - 1][0] and self.large() == pages[i - 1][2], self.said()
                 self.press("R"); self.frames(9)
             self.press(**({"fire": True} if i % 2 else {"stick": "R"})); self.frames(9)
         assert self.z("state") == LOOK and self.said() == ("THAT IS YOUR FORTUNE.", "NOW LOOK AT ANY CARD"), self.said()

@@ -35,3 +35,9 @@
 - **All of it on one page.** The reading now ends with the four sentences under each other, marked BEHIND, MIND, FEET and AHEAD, with the advice below. It writes itself out in about a third of a second.
 - **Six cards say less.** A label takes a third of a line, and six of the things were too long to go beside one. "Something with roots" is now "a deep root", and "a powerful friend" is "a strong friend".
 - **The README says how to read it**, with one whole reading made into a story. The manual should do the same.
+
+**Plainer words, and signs, 2026-12-27.** The page at the end helped, but Michael still found BEHIND, MIND, FEET and AHEAD obscure, and asked for an icon for each. The words were half the trouble: they say where a card lies, and not what it is for.
+
+- **Past, mind, why, next.** The card under your feet is now "THE REASON WHY". The four places are the same.
+- **A sign for each:** an hourglass, a thought bubble, a question mark and an arrow, and an exclamation mark for the advice. Each stays beside the words while its pair is read, and is there again on the last page.
+- **Six dots wide.** The thought bubble took three goes. Filled in, it was a stack of stripes, and as a round outline it looked like the question mark.

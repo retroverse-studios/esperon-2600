@@ -6,13 +6,13 @@ ESPERON is made with the help of generative AI models. This page says what they 
 
 - **The brief.** Looked up the history, suggested the name and how it could work on the console, and wrote [`BRIEF.md`](BRIEF.md).
 - **The program.** Wrote the 6502 assembly in `src/`, on the lab kit the other machines use, and the tests in `tests/`.
-- **The cards.** Drew the 36 small pictures and the dice, in `tools/pictures.py`, and the 36 large ones, in `tools/large.py`, and wrote what each card says in the game and in a reading. What each one does comes from the old rules, and the meanings follow the usual ones.
+- **The cards.** Drew the 36 small pictures, the dice and the five signs, in `tools/pictures.py`, and the 36 large ones, in `tools/large.py`, and wrote what each card says in the game and in a reading. What each one does comes from the old rules, and the meanings follow the usual ones.
 - **The page.** Wrote the words, the HTML, the styles and the script. An image model painted the cabinet and the dust sheets, from descriptions that a language model wrote.
 - **The documents.** Wrote the README, the journal and this page.
 
 ## What I did
 
-I asked what could follow NUMERON, ASTRON and ARCANON, named Lenormand cards as one of them, and asked for a brief. I agreed to the name. I asked for every one to work on the Atari 2600. I played the first version of the game, said that it dragged at the end, and asked where the fortune telling was. I played the second and asked if the reading should zoom in on the cards. I agreed to one zoom for each pair. I found the reading hard to follow, asked if there was a summary, and agreed to a page with all of it at the end.
+I asked what could follow NUMERON, ASTRON and ARCANON, named Lenormand cards as one of them, and asked for a brief. I agreed to the name. I asked for every one to work on the Atari 2600. I played the first version of the game, said that it dragged at the end, and asked where the fortune telling was. I played the second and asked if the reading should zoom in on the cards. I agreed to one zoom for each pair. I found the reading hard to follow, asked if there was a summary, and agreed to a page with all of it at the end. I found the names of the four places obscure and asked for an icon for each.
 
 I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out how to program it are.
 

@@ -49,6 +49,7 @@ deal    = line                  ; 36: the cards as they lie, 0 to 35, down the c
 page    = left                  ; of the reading
 me      = dirn                  ; the card that is you, 27 or 28
 home    = turned                ; and where it lies, as deal counts
+sign    = pot                   ; the sign to draw beside the words, when they are up
 todo    = stuck                 ; pieces of the page of words still to draw
 at      = hop                   ; the card being looked at
 next    = die                   ; the shuffle: cards still to do

@@ -87,12 +87,13 @@ class Game(Lab):
     def poke(self, name, i, v):
         self.m.ram[((self.sym[name] & 0x7F) + i) & 0x7F] = v
 
-    def said(self, rows=(67, 74)):
+    def said(self, rows=(67, 74), signs=0):
+        """the words on these rows. signs: pass over the first 2 characters of every other line"""
         self.until(lambda: not self.z("whalf"))
         lit = self.picture()
         out = []
-        for row in rows:
-            cell = [tuple("".join("#" if (c * 4 + i, row + r) in lit else "." for i in range(4)) for r in range(5)) for c in range(24)]
+        for k, row in enumerate(rows):
+            cell = [tuple("".join("#" if (c * 4 + i, row + r) in lit else "." for i in range(4)) for r in range(5)) for c in range(0 if k % 2 or not signs else signs, 24)]
             out.append(" ".join(uncells("".join(GLYPH.get(c, "?") for c in cell)).split()))
         return tuple(out)
 

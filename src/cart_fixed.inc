@@ -65,6 +65,35 @@ FarGo   lda curslice            ; the same with tcol, tptr and tlen ready
         sta $3F
         rts
 
+; Sign: the small picture A of Signs, in this slice, at the left edge. Y = 72 less its top row. 0 is blank
+        SUBROUTINE
+Sign    asl
+        asl
+        asl
+        adc #<Signs             ; carry is clear
+        sta tptr
+        lda #>Signs
+        adc #0
+        sta tptr+1
+        tya
+        clc
+        adc ColWLo
+        sta wp
+        lda ColWHi
+        sta wp+1
+        ldy #7
+.row    lda (tptr),y
+        tax
+        lda #RAM_PIC
+        sta $3E
+        txa
+        sta (wp),y
+        lda curslice
+        sta $3F
+        dey
+        bpl .row
+        rts
+
         SUBROUTINE
 Go      sta state               ; begin state A
         lda #0

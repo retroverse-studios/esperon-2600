@@ -37,6 +37,7 @@ FoInit  ldx #0                  ; the cards in order
         sta pair
         lda #0
         sta todo
+        sta sign
         lda #28
         sta pos
         lda #29
@@ -246,6 +247,11 @@ Page    lda #0                  ; so that no page goes by unread
         sta pair
         lda #0
         sta todo
+        ldx page
+        lda PageSign,x
+        sta sign
+        ldy #72-65
+        jsr Sign
         lda page
         bne .some
         sta pos+1
@@ -342,6 +348,7 @@ Page    lda #0                  ; so that no page goes by unread
         ldx #8
         ldy #9
         jmp Noise
+PageSign .byte 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 0       ; beside the words
 Beside  .byte -6, -1, 1, 6      ; behind, over, under, ahead
 Corner  .byte -7, 5, -5, 7      ; and the corner after each, going round
 First   .byte -7, -1, -5, 6     ; the upper one of the two, or the left one
@@ -351,10 +358,16 @@ Two     .byte $60, $21, $21, $60        ; and where the other is from there: bel
 ; sentence: its label, the thing in two pieces, and the colouring in two.
         SUBROUTINE
 .out    rts
-All     lda todo
-        beq .out
-        lda whalf               ; the two lines under it go first
+All     lda whalf               ; the two lines at the bottom go first
         bne .out
+        lda sign                ; and their sign, because their spaces have wiped it
+        beq .page
+        ldy #0
+        sty sign
+        ldy #72-65
+        jmp Sign
+.page   lda todo
+        beq .out
         TIME_LEFT TEXT_TICKS+7
         bcc .out
         lda #20
@@ -381,7 +394,17 @@ All     lda todo
         sta wslice
         tya
         bne .words
-        txa                     ; the label
+        txa                     ; the label, and its sign
+        pha
+        lda trow
+        eor #$FF                ; 72 - [trow-2] is 75 more than the opposite of trow less 1
+        clc
+        adc #75
+        tay
+        inx
+        txa
+        jsr Sign
+        pla
         asl
         asl
         asl
@@ -408,9 +431,9 @@ All     lda todo
         adc #0
         sta tptr+1
         jmp FarGo
-PieceCol .byte 0, 8, 20, 0, 12
-PieceLen .byte 8, 12, 4, 12, 12
-PieceRow .byte 1, 1, 1, 8, 8
+PieceCol .byte 2, 8, 20, 0, 12
+PieceLen .byte 6, 12, 4, 12, 12
+PieceRow .byte 4, 4, 4, 11, 11
 PieceAt  .byte 0, 0, 12, 16, 28
 .c      SET 0
 PairLo  REPEAT 36               ; 40 characters to a card
@@ -497,3 +520,4 @@ Look    lda held
 .r      rts
 
         include "bigptr.inc"
+        include "signs.inc"

@@ -4,7 +4,7 @@ Lenormand cards for the Atari 2600, and the dice game they came from. Thirty-six
 
 **[Its page](https://esperon-2600.retroverse.studio/)**, where the machine is still under a dust sheet.
 
-**Status, 2026-12-28:** the board game plays from beginning to end, against the cartridge or between two people. The fortune telling is not there yet. The [brief](BRIEF.md) says what is planned and the [journal](JOURNAL.md) tells how it goes.
+**Status, 2026-12-27:** the board game plays from beginning to end, against the cartridge or between two people. The fortune telling is not there yet. The [brief](BRIEF.md) says what is planned and the [journal](JOURNAL.md) tells how it goes.
 
 ## Try it
 

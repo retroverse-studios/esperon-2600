@@ -1,6 +1,6 @@
 # How AI was used
 
-ESPERON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-28: a brief, a page, and a cartridge with the board game on it.
+ESPERON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-27: a brief, a page, and a cartridge with the board game on it.
 
 ## What generative AI models did
 

@@ -6,7 +6,7 @@
 
 **A page.** Made the same day, from the painting of its cabinet in the arcade. The machine stands under a dust sheet that can be lifted.
 
-**The board, 2026-12-28.** HEXON was finished, and Michael said to start on this one. The game comes first and the fortunes later, because the board is needed for both.
+**The board, 2026-12-27.** HEXON was finished, and Michael said to start on this one. The game comes first and the fortunes later, because the board is needed for both.
 
 - **It fits.** The console draws two sprites, and three copies of each make six across, with a gap between. That is one row of the board, and it is exactly where the lab kit already puts them. All 36 pictures are there at once, and nothing flickers.
 - **Eight dots to draw a stork.** The fox, the stork and the dog came out best. The first cards were yellow. White ones look like playing cards, with the pictures in red and black by turns.

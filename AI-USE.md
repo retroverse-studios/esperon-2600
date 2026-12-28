@@ -10,6 +10,7 @@ ESPERON is made with the help of generative AI models. This page says what they 
 - **The page.** Wrote the words, the HTML, the styles and the script. An image model painted the cabinets and the dust sheets, from descriptions that a language model wrote.
 - **The report page.** Wrote the QR code's program and the page it opens, from HEXON's.
 - **The things to print.** Wrote the booklet, and the programs that lay out the pack, the poster, the booklet, the box and the labels. The cards on them are the cartridge's. An image model painted the fox on the box and the booklet. [The art page](art/README.md) has the words it was given. A program sets all the lettering.
+- **The trailer.** An image model painted its three scenes, and the art page has those words too. Its music and voice come from generative AI models, and its game footage is recorded from the cartridge.
 - **The documents.** Wrote the manual, the README, the journal and this page.
 
 ## What I did

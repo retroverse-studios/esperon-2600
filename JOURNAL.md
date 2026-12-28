@@ -85,3 +85,8 @@
 
 - **Which card is you?** A program had a fortune told with the page's buttons, and stopped at the first question. It kept pressing fire, and that question wants left or right. The screen says so, but neither the page nor the manual did. Both do now.
 - **Back to the title.** The page has a button for the console's RESET, because a dice game can be a long way from the title.
+
+**A trailer, and two tiles, 2026-12-28.** Michael asked for tiles for HEXON and ESPERON on the RetroVerse 2600 site, and for ESPERON's trailer.
+
+- **The story was in the cards.** A ship comes in, it has brought a letter, and a fox has already read it. The three are painted, and the same three come up on the cartridge. The biggest moment is the letter lying next to the fox: "A letter, and not quite honest."
+- **The shuffle is the cartridge's own.** Where the cards end up depends on the moment the button is let go. A program worked out each time how they would lie, and let go when the letter lay by the fox.

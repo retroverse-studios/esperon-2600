@@ -21,6 +21,7 @@ F_LOOK  = 5                     ; any card you like
 F_END   = 6                     ; what next?
 F_BACK  = 7                     ; back from the QR code
 PAGES   = 11
+IDLE    = 112                   ; times 64 frames: two minutes
 
         SUBROUTINE
 FoInit  lda state
@@ -34,6 +35,7 @@ FoInit  lda state
         jmp End
 .new    ldx #0                  ; the cards in order
         txa
+        sta idle
 .each   sta deal,x
         clc
         adc #6
@@ -55,6 +57,10 @@ FoInit  lda state
         jmp Go
 
         SUBROUTINE
+FoStir  STIR
+        rts
+
+        SUBROUTINE
 FoWork  cmp #0
         bne .under
         jsr Counters
@@ -62,13 +68,28 @@ FoWork  cmp #0
 .under  inc clock
         bne .go
         dec clock
-.go     jsr Stir
+.go     jsr FoStir
         jsr Sound
         jsr Held
         lda btnNew
         lsr
         bcs .leave
-        jsr .play
+        lda state               ; before the shuffle, two minutes with nothing touched bring the title back
+        cmp #F_MIX
+        bcs .on
+        lda joy
+        ora btn
+        beq .alone
+        lda #0
+        sta idle
+.alone  lda frame
+        and #$3F
+        bne .on
+        inc idle
+        lda idle
+        cmp #IDLE
+        bcs .leave
+.on     jsr .play
         jsr All
         jmp Words
 .leave  lda #ROOM_MENU
@@ -148,7 +169,7 @@ Shuffle jsr .go
         jsr .go
 .go     ldx next
         beq .r
-        jsr Stir
+        jsr FoStir
         lda #0                  ; as many bits as it takes
 .mask   sec
         rol
@@ -180,7 +201,7 @@ Deal    lda next                ; the end is a frame's work of its own
         lda deal,x
         cmp me
         bne .find
-        jsr Stir
+        jsr FoStir
         lda rnd                 ; and one of the 16 middle places
         and #3
         sta keep

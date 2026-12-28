@@ -7,11 +7,11 @@ The shuffle and the dice are fair. The meanings are the usual ones, in our own w
 ## Switch it on
 
 <div class="pair">
-<img src="site/img/m-title.png" alt="All 36 cards on green, in six rows of six, over the words ESPERON and YOUR FORTUNE">
-<img src="site/img/m-who.png" alt="The same cards, with a red mark on the gentleman and a blue one on the lady, and WHICH CARD IS YOU?">
+<img src="site/img/m-title.png" alt="The title screen: ESPERON over a fox on a harbour wall at night, with a ship, an open letter and the moon, and the words FIRE: TAKE A CARD and YOUR FORTUNE">
+<img src="site/img/m-who.png" alt="All 36 cards on green, in six rows of six, with a red mark on the gentleman and a blue one on the lady, and WHICH CARD IS YOU?">
 </div>
 
-Plug a joystick into the left port and turn the console on. Left and right choose what to do, and fire begins.
+Plug a joystick into the left port and turn the console on. A fox is sitting on the harbour wall with a letter. It says it found it like that. Left and right choose what to do, and fire begins.
 
 - **YOUR FORTUNE** is for one person and a question.
 - **ONE PLAYER** is the Game of Hope against the cartridge.
@@ -24,6 +24,9 @@ Plug a joystick into the left port and turn the console on. Left and right choos
 | Left, right | Pages back and on. Choices | Which die to move by |
 | Down, on the title | How it works, on one page. Down again: a code for this manual | How it works |
 | RESET | Back to the title | Back to the title |
+| Nothing at all, for two minutes | Before you shuffle, the title comes back for the next person. After that your cards wait for you | The game waits for you |
+
+On the title, SELECT moves to the next choice and RESET begins, as fire does.
 
 **In a hurry?** Push down on the title. One page says what you do, what the cartridge does with it, and what the answer is for. Push down again and it draws a QR code. Point a phone at it, and this manual opens there. Fire goes back.
 
@@ -195,7 +198,7 @@ The rules come from the leaflet, in [the English translation](https://www.tarota
 ## If something seems wrong
 
 - **The picture is there but nothing happens.** The joystick belongs in the left port.
-- **It will not run in an emulator or on a flash cartridge.** ESPERON is a 32K cartridge of the type called 3E. If the type is not found by itself, choose 3E. In Stella: `stella -bs 3E esperon.bin`. Some flash cartridges want the file's name to end in `.3e`.
+- **It will not run in an emulator or on a flash cartridge.** ESPERON is a 64K cartridge of the type called 3E. If the type is not found by itself, choose 3E. In Stella: `stella -bs 3E esperon.bin`. Some flash cartridges want the file's name to end in `.3e`.
 - **In Stella,** the arrow keys are the stick, Space is fire and F2 is RESET. On a Mac laptop hold Fn as well.
 - **The reading does not fit your question.** Shuffle again. The cards will not be offended.
 

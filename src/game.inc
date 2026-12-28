@@ -1,4 +1,4 @@
-; game.inc: the title, and the Game of Hope, after the old rules. The kit's room 0.
+; game.inc: the Game of Hope, after the old rules. The kit's room 4.
 ;
 ; Hold fire to shake the dice, and let go to throw. Move by either die or by both, and
 ; the card it stops on may cost marks, pay some, send it somewhere or hold it there.
@@ -6,7 +6,6 @@
 ; walked back. What each card does is in words/cards.txt.
 ; RESET goes back to the title at any time.
 
-S_TITLE = 0
 S_TURN  = 1                     ; whose turn it is
 S_SHAKE = 2                     ; fire is held
 S_THROW = 3                     ; the dice are down, or nearly
@@ -22,37 +21,18 @@ PURSE   = 16                    ; and what each has to begin with
 LAST    = 36
 
         SUBROUTINE
-GaInit  lda rnd                 ; when fire is let go decides the rest
-        eor #$5A
-        sta rnd
-        lda rnd+2
-        eor #$C3
-        sta rnd+2
-; falls through
-Title   lda #0
+GaInit  lda #0
         sta view
+        sta who
         lda #$20
         sta pair
-        lda #1
-        sta pos
-        sta pos+1
         lda #WORDS
         sta ink
         jsr Home
-        jsr Players
-        lda #S_TITLE
-        jmp Go
-Players lda menu
-        clc
-        adc #SAY_FORTUNE
-        jsr Tell
-        bit frame               ; the upper line takes turns with how it works
-        bpl .r
-        lda #SAY_HOW
-        jsr Nth
-        sta one
-        sty one+1
-.r      rts
+        ldx menu                ; the title's choice: 1 one player, 2 two
+        dex
+        stx two_up
+        jmp Match
 
         SUBROUTINE
 GaWork  cmp #0
@@ -75,12 +55,14 @@ GaWork  cmp #0
 .under  inc clock               ; after it: the game's thinking
         bne .go
         dec clock               ; it stops at 255
-.go     jsr Stir
+.go     STIR
         jsr Sound
         lda btnNew
         lsr
         bcc .play
-        jsr Title
+        lda #ROOM_MENU          ; RESET: the title
+        sta nextroom
+        rts
 .play   jsr Play
         jmp Words
 
@@ -133,8 +115,8 @@ Play    jsr Held
         lda PlayLo,x
         pha
         rts
-PlayLo  .byte <(Titled-1), <(Turn-1), <(Shake-1), <(Throw-1), <(Walk-1), <(Card-1), <(Heart-1), <(Pause-1), <(Over-1), <(Pick-1)
-PlayHi  .byte >(Titled-1), >(Turn-1), >(Shake-1), >(Throw-1), >(Walk-1), >(Card-1), >(Heart-1), >(Pause-1), >(Over-1), >(Pick-1)
+PlayLo  .byte <(Turn-1), <(Turn-1), <(Shake-1), <(Throw-1), <(Walk-1), <(Card-1), <(Heart-1), <(Pause-1), <(Over-1), <(Pick-1)
+PlayHi  .byte >(Turn-1), >(Turn-1), >(Shake-1), >(Throw-1), >(Walk-1), >(Card-1), >(Heart-1), >(Pause-1), >(Over-1), >(Pick-1)
 
 ; Robot: Z clear if it is ESPERON's turn.
         SUBROUTINE
@@ -144,45 +126,6 @@ Robot   lda two_up
         rts
 
         SUBROUTINE
-Titled  lda joyNew
-        and #$C0
-        beq .same
-        asl                     ; right: the next. Left: the one before
-        lda menu
-        bcs .up
-        sbc #0                  ; carry is clear: take 1
-        bpl .set
-        lda #2
-        bne .set                ; always
-.up     adc #0                  ; carry is set: add 1
-        cmp #3
-        bne .set
-        lda #0
-.set    sta menu
-        jsr Tick
-        jsr Players
-.same   lda joyNew
-        and #$20                ; down
-        beq .turn
-        lda #ROOM_HOW
-        sta nextroom
-        rts
-.turn   lda frame
-        and #$7F
-        bne .fire
-        jsr Players
-.fire   lda held
-        cmp #$80
-        bne .r
-        ldx menu
-        dex
-        bpl .game
-        lda #1                  ; to the fortune, the kit's room 1
-        sta nextroom
-        rts
-.game   stx two_up
-        lda #0
-        sta who
 Match   lda #PURSE
         sta purse
         sta purse+1

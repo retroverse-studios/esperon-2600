@@ -13,9 +13,6 @@ from font import cells
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAY = {                                 # what the screen says between cards, two lines each
-    "FORTUNE": ("ESPERON", "< YOUR FORTUNE >"),
-    "ONE": ("THE GAME OF HOPE", "< ONE PLAYER >"),
-    "TWO": ("THE GAME OF HOPE", "< TWO PLAYERS >"),
     "YOU": ("YOUR TURN. HOLD FIRE", ""),
     "ESP": ("ESPERON THROWS", ""),
     "RED": ("RED'S TURN. HOLD FIRE", ""),
@@ -38,7 +35,6 @@ SAY = {                                 # what the screen says between cards, tw
     "AGAIN": ("THAT IS YOUR FORTUNE.", "< READ IT AGAIN >"),
     "ANY": ("THAT IS YOUR FORTUNE.", "< LOOK AT ANY CARD >"),
     "TITLE": ("THAT IS YOUR FORTUNE.", "< START AGAIN >"),
-    "HOW": ("DOWN: HOW IT WORKS", ""),      # the title's upper line, by turns
     "LOOK": ("MOVE TO ANY CARD.", "FIRE: BACK"),
 }
 WAYS = ("THE PAST:", "ON YOUR MIND:", "THE REASON WHY:", "WHAT IS NEXT:")       # left, above, below, right

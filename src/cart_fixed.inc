@@ -5,7 +5,7 @@
 ;   Later     nothing, for 12 cycles
 ;   FarStr    half a line of words from another slice. ARCANON's
 ;   Noise, Sound
-; and what the game and the fortune share: Go, Tell, Put, Words, Held, Read, Counters, Stir, Tick
+; and what the game and the fortune share: Go, Tell, Put, Words, Held, Read, Counters, Tick
 
         SUBROUTINE
 GaKernel
@@ -290,25 +290,6 @@ Counters
 RowBit  .byte 2, 4, 8, 16, 32, 64
 Side    .byte 34, 40            ; red on the left of a card, blue on the right
 
-        SUBROUTINE
-Stir    ldy #11                 ; eleven steps of a 32-bit shift register, ARCANON's
-.step   lsr rnd+3
-        ror rnd+2
-        ror rnd+1
-        ror rnd
-        bcc .no
-        lda rnd+3
-        eor #$80
-        sta rnd+3
-        lda rnd+2
-        eor #$20
-        sta rnd+2
-        lda rnd
-        eor #$03
-        sta rnd
-.no     dey
-        bne .step
-        rts
         SUBROUTINE
 Tick    lda #5
         ldx #12

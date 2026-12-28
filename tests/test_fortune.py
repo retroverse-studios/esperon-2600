@@ -107,7 +107,7 @@ class Teller(Game):
 
     def begin(self, me, hold):
         self.frames(30)
-        self.titled("ESPERON", "< YOUR FORTUNE >")
+        self.titled(0)
         self.press(fire=True)
         self.until(lambda: self.z("room") == 1 and not self.z("clearing"))
         self.frames(3)

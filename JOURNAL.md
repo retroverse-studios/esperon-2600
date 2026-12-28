@@ -68,3 +68,11 @@
 - **A colour for each part of the reading.** Also Michael's. The past is blue, your mind violet, the reason gold, and what is next green. The counters on the board, the words, the last page and the report on the phone all agree.
 - **Two cycles.** The large cards came out a line too long, because the program reached them two cycles later than before. One write moved past the end of the line, and they fit again. The fixed part of the cartridge is now full to the last byte.
 - **The manual, on your phone.** Michael asked if the page could have a code for the manual, for somebody at an emulator with a phone beside them. Down again draws it. The address never changes, so the finished squares are in the cartridge and the console works nothing out.
+
+**The fox on the title, 2026-12-28.** ESPERON was the only machine that opened on its board and not on a picture. Michael asked for a title screen that works the way the others do: the choices on it, and the help behind it.
+
+- **The fox from the box.** It sits on the harbour wall at night, with the ship and the moon, and beside it is a letter. The letter is open. The fox blinks, looks at the ship and flicks its tail.
+- **Six pictures and no memory.** The other titles are drawn into memory and coloured by a routine in the part of the cartridge that is always in reach. ESPERON had no room left there. So there are six whole pictures, each in its own slice of the cartridge with its own copy of the routine, in the same place in each. The routine changes slices while it runs, and the next copy carries on in the middle of the sentence.
+- **64K.** That is five more slices than 32K had, so the cartridge is twice the size and ten slices are empty.
+- **Eyes.** The first ones were neat and almost invisible. The console shows every other line of each part of the picture, so anything one row high is half gone. They are four and five rows high now.
+- **Left alone.** Before the shuffle, two minutes with nothing touched bring the fox back. After that the cards wait for as long as you like, and so does a game.

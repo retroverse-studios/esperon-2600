@@ -4,11 +4,11 @@ Lenormand cards for the Atari 2600, and the dice game they came from. Thirty-six
 
 **[Its page](https://esperon-2600.retroverse.studio/)**, where the machine is still under a dust sheet. [Its manual](https://esperon-2600.retroverse.studio/manual.html), [its report page](https://esperon-2600.retroverse.studio/report.html) and [the things to print](https://esperon-2600.retroverse.studio/print.html) are open.
 
-**Status, 2026-12-28:** it tells a fortune and sends it to a phone, and the board game plays from beginning to end, against the cartridge or between two people. There are a [manual](MANUAL.md), a box and labels, a booklet of what the cards mean, a poster, and a pack to cut out. A title picture and its own page are still to come. The [brief](BRIEF.md) says what is planned and the [journal](JOURNAL.md) tells how it goes.
+**Status, 2026-12-28:** it tells a fortune and sends it to a phone, and the board game plays from beginning to end, against the cartridge or between two people. There are a [manual](MANUAL.md), a box and labels, a booklet of what the cards mean, a poster, and a pack to cut out. There is a title screen, with the fox from the box. Its own page is still to come. The [brief](BRIEF.md) says what is planned and the [journal](JOURNAL.md) tells how it goes.
 
 ## Try it
 
-`stella -bs 3E downloads/esperon.bin`, a 32K cartridge. The arrow keys and the space bar are the joystick, and F2 is RESET (Fn+F2 on a Mac laptop).
+`stella -bs 3E downloads/esperon.bin`, a 64K cartridge. The arrow keys and the space bar are the joystick, and F2 is RESET (Fn+F2 on a Mac laptop).
 
 Left and right on the title choose a fortune, a game for one or a game for two. Fire begins. Down shows how it works, on one page, and down again draws a QR code that opens the manual on a phone.
 

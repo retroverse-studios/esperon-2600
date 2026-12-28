@@ -14,11 +14,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(ROOT, "kit", "tools"), os.path.join(ROOT, "tools")]
 from labtest import Lab, report     # noqa: E402
 import data                         # noqa: E402
+import title                        # noqa: E402
 from font import G, uncells         # noqa: E402
 
 ROM, SYM = (os.path.join(ROOT, "build", "esperon." + e) for e in ("bin", "sym"))
 GLYPH = {tuple(rows): ch for ch, rows in G.items()}
-TITLE, TURN, SHAKE, THROW, WALK, CARD, HEART, PAUSE, OVER, PICK = range(10)
+_, TURN, SHAKE, THROW, WALK, CARD, HEART, PAUSE, OVER, PICK = range(10)
 CARDS = {c[0]: c for c in data.cards()}
 
 
@@ -97,23 +98,24 @@ class Game(Lab):
             out.append(" ".join(uncells("".join(GLYPH.get(c, "?") for c in cell)).split()))
         return tuple(out)
 
-    def titled(self, name, choice):
-        """the title: its upper line is the name and how it works, by turns"""
-        said = self.said()
-        assert said in ((name, choice), ("DOWN: HOW IT WORKS", choice)), said
+    def titled(self, choice):
+        """the title: its upper lines take turns"""
+        up, low = self.said()
+        assert low == title.OPTIONS[choice] and up in title.SAY + [title.GAME], (up, low)
 
     def now(self):
         return [self.z("pos"), self.z("pos", 1)], [self.z("purse"), self.z("purse", 1)], self.z("pot"), [self.z("stuck"), self.z("stuck", 1)]
 
     def start(self, two):
         self.frames(20)
-        self.titled("ESPERON", "< YOUR FORTUNE >")
+        self.titled(0)
         self.press("R")
-        self.titled("THE GAME OF HOPE", "< ONE PLAYER >")
+        self.titled(1)
         if two:
             self.press("L"); self.press("L")            # round the other way
-            self.titled("THE GAME OF HOPE", "< TWO PLAYERS >")
+            self.titled(2)
         self.press(fire=True)
+        self.until(lambda: self.z("room") == 4 and not self.z("clearing"))
 
     def turn(self, rules, two, rng, dice=None, moved=False, way=None):
         """One turn from beginning to end. -> the dice, and what came of them"""
@@ -202,7 +204,9 @@ def part(name):
                 assert g.z("who") == first and g.now() == (rules.pos, rules.purse, rules.pot, rules.stuck), (g.now(), vars(rules))
         out.append((True, f"{'two players' if two else 'against ESPERON'}: {won} won, {turns} turns, as the rules say"))
         g.press(reset=True)
-        out.append((g.z("state") == TITLE, "RESET goes back to the title"))
+        g.until(lambda: g.z("room") == 0 and not g.z("clearing"), 30)
+        g.titled(1 + two)
+        out.append((True, "RESET goes back to the title"))
     else:                                           # every card, from three before it
         g.start(name == "c")
         rules = Rules()

@@ -19,13 +19,18 @@ $(GEN)/how_pic.inc: tools/how.py tools/font.py words/how.txt
 	@mkdir -p $(GEN)
 	python3 tools/how.py $@
 
-$(ROM): $(SRC) $(GEN)/font.inc $(GEN)/say.inc $(GEN)/how_pic.inc
+$(GEN)/title_say.inc: tools/title.py tools/data.py tools/font.py
+	@mkdir -p $(GEN)
+	python3 tools/title.py $(GEN)
+
+$(ROM): $(SRC) $(GEN)/font.inc $(GEN)/say.inc $(GEN)/how_pic.inc $(GEN)/title_say.inc
 	dasm src/main.asm -Isrc -I$(KIT)/src -I$(GEN) -I$(DASM_INC) -f3 -v0 -o$@ -lbuild/esperon.lst -sbuild/esperon.sym
-	@size=$$(wc -c < $@); if [ $$size -ne 32768 ]; then echo "FAIL: ROM is $$size bytes, not 32768"; exit 1; fi
+	@size=$$(wc -c < $@); if [ $$size -ne 65536 ]; then echo "FAIL: ROM is $$size bytes, not 65536"; exit 1; fi
 
 test: $(ROM)
 	python3 $(KIT)/tools/vendor.py --check .
 	python3 tests/test_fair.py
+	python3 tests/test_title.py
 	python3 tests/test_fortune.py
 	python3 tests/test_game.py
 	python3 tests/test_how.py

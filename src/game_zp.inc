@@ -54,6 +54,7 @@ sign    = pot                   ; the sign to draw beside the words, when they a
 todo    = stuck                 ; pieces of the page of words still to draw
 hue     = stuck+1               ; the colour of the counter that marks a pair
 choice  = who                   ; what next
+idle    = two_up                ; how long nothing has been touched
 at      = hop                   ; the card being looked at
 next    = die                   ; the shuffle: cards still to do
 ; The QR code's. The first two are what its Peek reads and from which slice, and the rest is scratch.

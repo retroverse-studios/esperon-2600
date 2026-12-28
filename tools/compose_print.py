@@ -127,7 +127,7 @@ def box_front():
     ry = ty + (tb[3] - tb[1]) + 40
     d.text((pad, ry), TAG.upper(), font=font(38, "Medium"), fill=GOLD)
     beside(img, pad, W - pad, ry + 75, H - 185, 26)
-    foot(d, (("VIDEO GAME CARTRIDGE  ·  32K", PAPER),
+    foot(d, (("VIDEO GAME CARTRIDGE  ·  64K", PAPER),
              ("FOR THE ATARI 2600  ·  NOT MADE OR ENDORSED BY ATARI", DIM)))
     return img
 

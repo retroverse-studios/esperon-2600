@@ -56,7 +56,7 @@ The leaflet also describes the fortune telling: shuffle, lay out all 36, find th
 
 ## The family
 
-ESPERON is one of the Fortune Machines, with [NUMERON](https://github.com/retroverse-studios/numeron-2600), [ASTRON](https://github.com/retroverse-studios/astron-2600), [ARCANON](https://github.com/retroverse-studios/arcanon-2600) and [HEXON](https://github.com/retroverse-studios/hexon-2600), which can be played now. [RUNON](https://github.com/retroverse-studios/runon-2600), [SABLON](https://github.com/retroverse-studios/sablon-2600) and [BIORON](https://github.com/retroverse-studios/bioron-2600) are planned with it.
+ESPERON is one of the Fortune Machines, with [NUMERON](https://github.com/retroverse-studios/numeron-2600), [ASTRON](https://github.com/retroverse-studios/astron-2600), [ARCANON](https://github.com/retroverse-studios/arcanon-2600) and [HEXON](https://github.com/retroverse-studios/hexon-2600), which can be played now. [RUNON](https://github.com/retroverse-studios/runon-2600), [SABLON](https://github.com/retroverse-studios/sablon-2600) and [BIORON](https://github.com/retroverse-studios/bioron-2600) are planned with it. There is a bigger ESPERON for the web at [esperon.retroverse.studio](https://esperon.retroverse.studio/), and [its code](https://github.com/retroverse-studios/esperon) is open too.
 
 ## The page
 

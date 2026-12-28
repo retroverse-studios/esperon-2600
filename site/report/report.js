@@ -40,6 +40,7 @@ function part(p, i) {
 function draw() {
   const r = shown;
   $("report").hidden = !r;
+  $("big").href = "https://esperon.retroverse.studio/" + (r ? "#" + r.code : "");
   $("howto").hidden = !!r;
   if (!r) return;
   const t = tell(r.code);

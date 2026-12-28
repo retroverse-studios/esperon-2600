@@ -90,3 +90,5 @@
 
 - **The story was in the cards.** A ship comes in, it has brought a letter, and a fox has already read it. The three are painted, and the same three come up on the cartridge. The biggest moment is the letter lying next to the fox: "A letter, and not quite honest."
 - **The shuffle is the cartridge's own.** Where the cards end up depends on the moment the button is let go. A program worked out each time how they would lie, and let go when the letter lay by the fox.
+
+**A bigger one to go to, 2026-12-28.** ESPERON has a web version now, with a painted pack. The report page used to say that one was planned. It links there now, and takes the open reading with it.

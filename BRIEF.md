@@ -32,7 +32,9 @@ The booklet has a second use: lay the cards out, find your own card, and "spin a
 
 - A page that plays it in a browser. **Built,** 2026-12-28, when Michael said its dust sheet could come off.
 
-## The big one, *proposed*
+## The big one
+
+**Begun,** 2026-12-28, in [a project of its own](https://github.com/retroverse-studios/esperon), and live at [esperon.retroverse.studio](https://esperon.retroverse.studio/). This was the plan:
 
 A painted pack of 36, to print and cut out, with the board game's rules on the last cards. The painting tools are ARCANON's. Play the game in the browser.
 

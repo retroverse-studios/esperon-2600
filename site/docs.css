@@ -38,7 +38,7 @@
 .page-print footer { padding-top: 3rem; }
 @media (max-width: 62rem) { .prints ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 40rem) { .prints ul { grid-template-columns: minmax(0, 1fr); } .prints li img { height: auto; max-height: 24rem; } }
-@media (max-width: 30rem) { .bar { gap: 0 0.85rem; font-size: 1.05rem; } .bar .brand { font-size: 1.25rem; } }
+@media (max-width: 30rem) { .bar { gap: 0 0.85rem; font-size: 1.05rem; } .bar .brand { font-size: 1.25rem; flex-basis: 100%; } }
 @media (max-width: 52rem) {
   .doc-wrap.has-toc { grid-template-columns: minmax(0, 1fr); }
   .toc { position: static; max-height: none; }

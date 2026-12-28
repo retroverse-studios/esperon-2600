@@ -30,6 +30,8 @@ The booklet has a second use: lay the cards out, find your own card, and "spin a
 - The game: 2 to 4 players with one joystick passed round, or against the console.
 - Size: a guess of 32K to 64K, not measured.
 
+- A page that plays it in a browser. **Built,** 2026-12-28, when Michael said its dust sheet could come off.
+
 ## The big one, *proposed*
 
 A painted pack of 36, to print and cut out, with the board game's rules on the last cards. The painting tools are ARCANON's. Play the game in the browser.

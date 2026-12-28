@@ -2,9 +2,9 @@
 
 Lenormand cards for the Atari 2600, and the dice game they came from. Thirty-six cards with one plain picture each. Shuffle them all, find your own card, and read the eight around it. Before anybody told fortunes with them they were the squares of a board game, the Game of Hope, and you can play that too.
 
-**[Its page](https://esperon-2600.retroverse.studio/)**, where the machine is still under a dust sheet. [Its manual](https://esperon-2600.retroverse.studio/manual.html), [its report page](https://esperon-2600.retroverse.studio/report.html) and [the things to print](https://esperon-2600.retroverse.studio/print.html) are open.
+**[Play it in your browser](https://esperon-2600.retroverse.studio/)**. [Its manual](https://esperon-2600.retroverse.studio/manual.html), [its report page](https://esperon-2600.retroverse.studio/report.html) and [the things to print](https://esperon-2600.retroverse.studio/print.html) are open.
 
-**Status, 2026-12-28:** it tells a fortune and sends it to a phone, and the board game plays from beginning to end, against the cartridge or between two people. There are a [manual](MANUAL.md), a box and labels, a booklet of what the cards mean, a poster, and a pack to cut out. There is a title screen, with the fox from the box. Its own page is still to come. The [brief](BRIEF.md) says what is planned and the [journal](JOURNAL.md) tells how it goes.
+**Status, 2026-12-28:** it tells a fortune and sends it to a phone, and the board game plays from beginning to end, against the cartridge or between two people. There are a [manual](MANUAL.md), a box and labels, a booklet of what the cards mean, a poster, and a pack to cut out. There is a title screen, with the fox from the box. Its page plays it in a browser. The [brief](BRIEF.md) says what is planned and the [journal](JOURNAL.md) tells how it goes.
 
 ## Try it
 
@@ -14,7 +14,7 @@ Left and right on the title choose a fortune, a game for one or a game for two. 
 
 ### Your fortune
 
-1. Say which card is you, the gentleman or the lady.
+1. Say which card is you: left for the gentleman, right for the lady.
 2. Think of a question, and hold fire to shuffle. Let go when you like.
 3. All 36 cards are laid out, and a red counter marks yours. Fire or right turns the page, and left goes back.
 4. The card on your left is the past. The one above is what is on your mind, the one below is the reason why, and the one on your right is what is next. Each place has a sign and a colour of its own. Each card is read with the corner beside it, and the corner gives it its colouring: the Tower and the Rider are "An office, on its way to you."
@@ -60,7 +60,7 @@ ESPERON is one of the Fortune Machines, with [NUMERON](https://github.com/retrov
 
 ## The page
 
-`site/index.html` and its style are written by `tools/soon.py` in [fortune-machines](https://github.com/retroverse-studios/fortune-machines), so change them there. The report page, `site/report.html` and `site/report/`, belongs here, and so do `site/print.html` and `site/docs.css`. `make site` writes the report's words and pictures from the cartridge's own and tests it, makes the things to print, and turns the manual and the other documents into pages. `tools/deck.py` makes the pack and the poster, `tools/booklet.py` the booklet, with its longer words from [`words/booklet.txt`](words/booklet.txt), and `tools/compose_print.py` the box and labels, from the [painting](art/README.md).
+`site/index.html` is the front page, with its style in `site/style.css` and `site/docs.css`. `site/play.js` runs the cartridge there, in the emulator in `site/player/`. The report page is `site/report.html` and `site/report/`, and the page of things to print is `site/print.html`. `make site` writes the report's words and pictures from the cartridge's own and tests it, makes the things to print, and turns the manual and the other documents into pages. `tools/deck.py` makes the pack and the poster, `tools/booklet.py` the booklet, with its longer words from [`words/booklet.txt`](words/booklet.txt), and `tools/compose_print.py` the box and labels, from the [painting](art/README.md).
 
 ## Who made this, and how
 

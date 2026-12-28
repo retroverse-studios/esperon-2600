@@ -43,7 +43,7 @@ On the title, SELECT moves to the next choice and RESET begins, as fire does.
 
 ## Your fortune
 
-Say which card is you, the gentleman or the lady. Think of your question. There is nowhere to type it, so nobody else has to know. A question that starts with *what* or *how* gives you more to think about than one that wants a yes or a no.
+Say which card is you: left for the gentleman, right for the lady. Think of your question. There is nowhere to type it, so nobody else has to know. A question that starts with *what* or *how* gives you more to think about than one that wants a yes or a no.
 
 Hold fire to shuffle, and let go when it feels right. All 36 cards are laid out. A red counter marks yours, and it always has eight cards around it.
 

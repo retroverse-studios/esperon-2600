@@ -80,3 +80,8 @@
 **White tells, yellow does, 2026-12-28.** Michael asked if the two lines of words could follow a standard: white for information, yellow for the stick and fire. There was none. So all five Fortune Machines have one rule now, in `tools/ink.py`, and one test for it.
 
 - Both lines were always one colour, because the lab kit draws them together. The page with the whole reading already changed colour between its parts, so the two lines are drawn by the end of that same loop. The table under the cards is black now, also Michael's idea, and the cards stand out more.
+
+**The sheet comes off, 2026-12-28.** Michael said yes to a page that plays the cartridge, like the other four have. The cabinet is lit, all 36 cards are laid out on the page, and the box, the pack, the poster and the booklet are there to print.
+
+- **Which card is you?** A program had a fortune told with the page's buttons, and stopped at the first question. It kept pressing fire, and that question wants left or right. The screen says so, but neither the page nor the manual did. Both do now.
+- **Back to the title.** The page has a button for the console's RESET, because a dice game can be a long way from the title.

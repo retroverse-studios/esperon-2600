@@ -28,6 +28,13 @@
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
 .pair ul { list-style: none; padding: 0; margin-top: 0.7rem; }
 .pair .small { margin-top: 0.5rem; }
+/* the cartridge's own colours for the four pairs, and for something to try */
+.part-1 { --hue: #75b5ef; }
+.part-2 { --hue: #c57cee; }
+.part-3 { --hue: #dfb755; }
+.part-4 { --hue: #80e880; }
+.page-report .pair { border-top: 3px solid var(--hue); padding-top: 1rem; }
+.pair h2 { color: var(--hue); }
 .sign { display: inline-block; width: 1.05rem; height: 1.6rem; image-rendering: pixelated; margin-right: 0.6rem; vertical-align: -0.12rem; }
 .story { max-width: 46rem; }
 #private p + p { margin-top: 0.7rem; }
@@ -58,7 +65,8 @@ label select { width: auto; max-width: 100%; margin-left: 0.4rem; }
   .laid { grid-template-columns: 80mm minmax(0, 1fr); }
   .pair { grid-template-columns: 45mm minmax(0, 1fr); }
   body { background: #fff; color: #000; }
-  h1, h2, .page-report h1 { color: #000; }
+  h1, h2, .page-report h1, .pair h2 { color: #000; }
+  .sign { filter: brightness(0.55); }
   .card figcaption, .small, footer { color: #333; }
   .page-report main { padding: 0; }
   footer { padding: 1.5rem 0 0; }

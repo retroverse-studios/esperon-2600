@@ -1,6 +1,6 @@
 # How AI was used
 
-ESPERON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-27: a brief, a page, a report page, a manual, a cartridge that tells a fortune and plays the board game, and a pack of cards, a poster, a booklet, a box and labels to print.
+ESPERON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-28: a brief, a page, a report page, a manual, a cartridge that tells a fortune and plays the board game, and a pack of cards, a poster, a booklet, a box and labels to print.
 
 ## What generative AI models did
 
@@ -14,7 +14,7 @@ ESPERON is made with the help of generative AI models. This page says what they 
 
 ## What I did
 
-I asked what could follow NUMERON, ASTRON and ARCANON, named Lenormand cards as one of them, and asked for a brief. I agreed to the name. I asked for every one to work on the Atari 2600. I played the first version of the game, said that it dragged at the end, and asked where the fortune telling was. I played the second and asked if the reading should zoom in on the cards. I agreed to one zoom for each pair. I found the reading hard to follow, asked if there was a summary, and agreed to a page with all of it at the end. I found the names of the four places obscure and asked for an icon for each. I asked for the QR code that the other machines have. I asked for the manual, the box, the label, the poster, the book of meanings, and the Atari cards to print.
+I asked what could follow NUMERON, ASTRON and ARCANON, named Lenormand cards as one of them, and asked for a brief. I agreed to the name. I asked for every one to work on the Atari 2600. I played the first version of the game, said that it dragged at the end, and asked where the fortune telling was. I played the second and asked if the reading should zoom in on the cards. I agreed to one zoom for each pair. I found the reading hard to follow, asked if there was a summary, and agreed to a page with all of it at the end. I found the names of the four places obscure and asked for an icon for each. I asked for the QR code that the other machines have. I asked for the manual, the box, the label, the poster, the book of meanings, and the Atari cards to print. I asked for a page about how it works in every Fortune Machine, the same in each, with a colour for each part, and for a colour for each part of the reading.
 
 I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out how to program it are.
 
@@ -28,6 +28,7 @@ The fonts on the page are Limelight, by Eben Sorkin, and Alegreya Sans, by Juan 
 - I check the work by playing it. I do not review the code line by line; the automated checks below do that job.
 - `tests/test_fair.py` throws the dice 120,000 times, and counts the faces, the pairs, and each throw beside the one before.
 - `tests/test_fortune.py` has fortunes told, and compares every page with the cards as they lie on the board. It reads the large cards from what the display chip is sent, and checks every dot and colour of all 36. It also deals 50,000 times and counts where each card falls.
+- `tests/test_how.py` compares the page about how it works with its words, dot by dot and colour by colour, and goes there and back 18 times.
 - The QR code is compared square by square with one made in Python, and a separate QR reader read it from the emulator's screen.
 - `tests/test_report.mjs` compares the report page with 3,000 readings dealt in Python, and tests the shelf. A program opened the page at four screen sizes, saved a reading, deleted it and brought it back, and printed it.
 - `tests/test_game.py` plays in an emulator with the joystick, whole games and every card from 4 to 36, and compares each turn with the rules written a second time in Python. Every frame is 262 lines, which is what a television expects.

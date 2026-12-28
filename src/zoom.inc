@@ -41,8 +41,8 @@ Zoom    lda #SL_FORTUNE         ; where the pointers are
         lda #0
         sta CTRLPF              ; the right half of the playfield repeats the left
         sta PF0
-        sta NUSIZ1
         sta WSYNC
+        sta NUSIZ1
         sta WSYNC               ; the table begins where the board's does
         sta WSYNC
         sty COLUBK

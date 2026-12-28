@@ -59,3 +59,11 @@
 - **The box.** Fourteen paintings. Six were of cards on a table, and an image model only knows ordinary playing cards. Eight were of a fox with a letter in its mouth. It never once held the letter, but in one the letter lies open beside a fox who looks pleased with itself. On the cartridge those two cards say "A letter, and not quite honest."
 - **Cards from a real pack** can go in on the report page, laid out as they lie on the table.
 - The history was checked again before it went into a book. Nothing we read shows that Mlle Lenormand ever used these cards, and the booklet says so.
+
+**How it works, 2026-12-28.** A short how-to had been planned for ESPERON. Michael asked if the other machines had one, and none did: they say which button to press, and not what the machine is doing or what to do with the answer. He wanted it to be the same in all of them.
+
+- **One page or a long one?** He asked whether it should scroll. It fits on one page, so you can see all of it at once: what you do, what it does, what it is for. He suggested a colour for each, which divides the page better than lines would.
+- **Down, on every title.** Nothing used it, on any of the machines. ESPERON has the page first and the others follow.
+- **A picture, not words.** The cartridge usually writes letters four dots apart, which gives 24 to a line. This page never changes, so it is stored as a picture with the letters closer together. That also leaves time to change the colour on every row, and it needs no memory at all.
+- **A colour for each part of the reading.** Also Michael's. The past is blue, your mind violet, the reason gold, and what is next green. The counters on the board, the words, the last page and the report on the phone all agree.
+- **Two cycles.** The large cards came out a line too long, because the program reached them two cycles later than before. One write moved past the end of the line, and they fit again. The fixed part of the cartridge is now full to the last byte.

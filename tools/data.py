@@ -38,6 +38,7 @@ SAY = {                                 # what the screen says between cards, tw
     "AGAIN": ("THAT IS YOUR FORTUNE.", "< READ IT AGAIN >"),
     "ANY": ("THAT IS YOUR FORTUNE.", "< LOOK AT ANY CARD >"),
     "TITLE": ("THAT IS YOUR FORTUNE.", "< START AGAIN >"),
+    "HOW": ("DOWN: HOW IT WORKS", ""),      # the title's upper line, by turns
     "LOOK": ("MOVE TO ANY CARD.", "FIRE: BACK"),
 }
 WAYS = ("THE PAST:", "ON YOUR MIND:", "THE REASON WHY:", "WHAT IS NEXT:")       # left, above, below, right

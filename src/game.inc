@@ -36,6 +36,8 @@ Title   lda #0
         lda #1
         sta pos
         sta pos+1
+        lda #WORDS
+        sta ink
         jsr Home
         jsr Players
         lda #S_TITLE
@@ -43,7 +45,14 @@ Title   lda #0
 Players lda menu
         clc
         adc #SAY_FORTUNE
-        jmp Tell
+        jsr Tell
+        bit frame               ; the upper line takes turns with how it works
+        bpl .r
+        lda #SAY_HOW
+        jsr Nth
+        sta one
+        sty one+1
+.r      rts
 
         SUBROUTINE
 GaWork  cmp #0
@@ -152,7 +161,17 @@ Titled  lda joyNew
 .set    sta menu
         jsr Tick
         jsr Players
-.same   lda held
+.same   lda joyNew
+        and #$20                ; down
+        beq .turn
+        lda #ROOM_HOW
+        sta nextroom
+        rts
+.turn   lda frame
+        and #$7F
+        bne .fire
+        jsr Players
+.fire   lda held
         cmp #$80
         bne .r
         ldx menu

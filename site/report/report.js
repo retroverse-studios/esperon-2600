@@ -28,7 +28,7 @@ function picture(c, small) {
 }
 function sign(n) { return el("img", "", { src: `img/cards/sign-${n}.png`, width: 6, height: 8, alt: "", className: "sign" }); }
 function part(p, i) {
-  const s = el("section", "", { className: "pair" }), two = el("div", "", { className: "two" }), d = el("div"), h = el("h2");
+  const s = el("section", "", { className: `pair part-${i + 1}` }), two = el("div", "", { className: "two" }), d = el("div"), h = el("h2");
   h.append(sign(i + 1), document.createTextNode(p.name));
   two.append(...p.cards.map((c) => picture(c, true)));
   const ul = el("ul");

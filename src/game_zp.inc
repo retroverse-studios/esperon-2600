@@ -36,6 +36,7 @@ view    ds 1                    ; 1: the dice are over the board. $80: the board
 xs      ds 2                    ; where each counter is on the screen,
 ys      ds 2                    ; and in which row: 2 for the top one, 4, 8 and so on
 menu    ds 1                    ; the title's choice: a fortune, one player, two
+ink     ds 1                    ; the colour of the two lines of words
 ptr     ds 12                   ; six pictures, for the kernel
 tail    ds 2                    ; the right half of the second line, if it is from somewhere else
 pair    ds 1                    ; NUSIZ for the blue counter: $20 marks one card, $21 the next one too, and $60 the one below
@@ -51,6 +52,7 @@ me      = dirn                  ; the card that is you, 27 or 28
 home    = turned                ; and where it lies, as deal counts
 sign    = pot                   ; the sign to draw beside the words, when they are up
 todo    = stuck                 ; pieces of the page of words still to draw
+hue     = stuck+1               ; the colour of the counter that marks a pair
 choice  = who                   ; what next
 at      = hop                   ; the card being looked at
 next    = die                   ; the shuffle: cards still to do

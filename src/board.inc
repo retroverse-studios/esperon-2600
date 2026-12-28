@@ -16,6 +16,12 @@ INK_A   = $00
 INK_B   = $42
 RED     = $44
 BLUE    = $84
+WORDS   = $2E
+PAST_HUE = $94                  ; a reading's five parts: the counter's colour, on a white card. The words are 8 brighter
+MIND_HUE = $64
+WHY_HUE = $24
+NEXT_HUE = $C4
+TRY_HUE = $04
 DICE    = $0E
 
         MAC LO                  ; column {1} of row X of a shuffled board: 11 cycles,
@@ -197,12 +203,17 @@ Shuffled                        ; 38
         sta ENAM0               ; 6
         lda en1                 ; 9
         sta ENAM1               ; 12
-        LO 1                    ; 23
+        lda hue                 ; 15: the pair's own colour, before its counter is drawn
+        sta COLUP1              ; 18
+        bit kt                  ; 21
+        nop                     ; 23
         nop                     ; 25
         nop                     ; 27
         lda #CARD               ; 29
         sta COLUPF              ; 32
-        HI 1                    ; 39
+        bit kt                  ; 35
+        nop                     ; 37
+        nop                     ; 39
         LO 2                    ; 50
         HI 2                    ; 57
         bit kt                  ; 60
@@ -232,8 +243,10 @@ Shuffled                        ; 38
         nop                     ; 27
         lda #CARD               ; 29
         sta COLUPF              ; 32
-        jsr Return              ; 44
-        jsr Return              ; 56
+        LO 1                    ; 43
+        HI 1                    ; 50
+        bit kt                  ; 53
+        bit kt                  ; 56
         nop                     ; 58
         nop                     ; 60
         lda #TABLE              ; 62
@@ -279,7 +292,7 @@ Below    sta HMCLR
         sta NUSIZ1
         lda #$10
         sta CTRLPF
-        lda SayCol
+        lda ink
         sta COLUP0
         sta COLUP1
         jmp GaGive

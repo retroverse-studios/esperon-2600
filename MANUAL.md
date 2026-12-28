@@ -22,7 +22,15 @@ Plug a joystick into the left port and turn the console on. Left and right choos
 | Fire, held and let go | Shuffles the cards | Shakes the dice and throws them |
 | Fire | Turns the page | Takes the move |
 | Left, right | Pages back and on. Choices | Which die to move by |
+| Down, on the title | How it works, on one page | How it works |
 | RESET | Back to the title | Back to the title |
+
+**In a hurry?** Push down on the title. One page says what you do, what the cartridge does with it, and what the answer is for. Fire goes back.
+
+<div class="pair">
+<img src="site/img/m-how.png" alt="WHAT YOU DO in yellow, WHAT IT DOES in blue and WHAT IT IS FOR in green, with two lines under each">
+<img src="site/img/m-ask.png" alt="The 36 cards, and THINK OF A QUESTION. HOLD FIRE TO SHUFFLE">
+</div>
 
 ## Your fortune
 
@@ -31,25 +39,25 @@ Say which card is you, the gentleman or the lady. Think of your question. There 
 Hold fire to shuffle, and let go when it feels right. All 36 cards are laid out. A red counter marks yours, and it always has eight cards around it.
 
 <div class="pair">
-<img src="site/img/m-past.png" alt="The board with two cards marked in blue beside the red one, an hourglass, and THE PAST: HOUSE & FOX">
+<img src="site/img/m-past.png" alt="The board with two cards marked in blue beside the red one, and in the same blue an hourglass and THE PAST: HOUSE & FOX">
 <img src="site/img/m-zoom.png" alt="The house and the fox drawn large in colour, with YOUR OWN HOUSE, AND NOT QUITE HONEST">
 </div>
 
 Those eight are read in four pairs. First you see where a pair lies. Turn the page, and you see the two cards up close with their sentence.
 
-| Sign | The pair | What it is about |
-| --- | --- | --- |
-| Hourglass | Left of you, and the corner above it | The past |
-| Thought bubble | Above you, and the corner to its right | What is on your mind |
-| Question mark | Below you, and the corner to its left | The reason why |
-| Arrow | Right of you, and the corner below it | What is next |
+| Sign | Colour | The pair | What it is about |
+| --- | --- | --- | --- |
+| Hourglass | Blue | Left of you, and the corner above it | The past |
+| Thought bubble | Violet | Above you, and the corner to its right | What is on your mind |
+| Question mark | Gold | Below you, and the corner to its left | The reason why |
+| Arrow | Green | Right of you, and the corner below it | What is next |
 
-After those comes something to try, from the card on your right.
+The counters on the board, the words and the last page all use the same colour for a pair. After the four comes something to try, in white, from the card on your right.
 
 ### All of it on one page
 
 <div class="pair">
-<img src="site/img/m-whole.png" alt="All four sentences on one screen, each with its sign, and RING THEM UP at the bottom">
+<img src="site/img/m-whole.png" alt="All four sentences on one screen, each with its sign and in its own colour, and RING THEM UP at the bottom">
 <img src="site/img/m-end.png" alt="The board again, with THAT IS YOUR FORTUNE and SEND TO MY PHONE">
 </div>
 

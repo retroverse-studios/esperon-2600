@@ -9,22 +9,19 @@
 
         SUBROUTINE
 GaKernel
-        bit view
-        bvs Zoom
-        lda view
+        bit view                ; the large cards have no time to spare before their first line
+        bvc .small
+        jmp Zoom
+.small  lda view
         cmp #$20
         beq AllWords
         lda #SL_BOARD
         sta $3F
         jmp Board
-AllWords ldy #78                ; no board: the kit's whole picture, which is words, in the colour the board left.
-        sta WSYNC               ; It is late, so two lines go by in place of the top row, which is blank
-        sta WSYNC
-        jmp HiGo
 GaGive  jsr Return              ; long after the HMOVE that put the sprites back
         sta HMCLR
         jmp HiTail
-SayCol  .byte $2E
+        include "words.inc"
         include "zoom.inc"
 
 ; The QR code's: what must run while its bank of RAM is in the window, or another slice. HEXON's.

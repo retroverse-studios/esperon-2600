@@ -44,6 +44,9 @@ def cases(n):
     return out
 
 
+HUES = [0x9C, 0x6C, 0x2C, 0xCC, 0x0C]        # the cartridge's colours for past, mind, why, next and something to try
+
+
 def art():
     """The large cards, 32 dots by 28 rows, and the signs. The page stretches them to a television's shape."""
     from PIL import Image
@@ -62,7 +65,7 @@ def art():
         for y, row in enumerate(s):
             for x, c in enumerate(row[:6]):
                 if c == "#":
-                    im.putpixel((x, y), (*rgb(0x2C), 255))
+                    im.putpixel((x, y), (*rgb(HUES[n - 1]), 255))
         im.save(os.path.join(out, f"sign-{n}.png"), optimize=True)
 
 

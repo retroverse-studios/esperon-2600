@@ -43,13 +43,7 @@ FoInit  lda state
 .same   inx
         cpx #36
         bne .each
-        lda #$80
-        sta view
-        lda #$20
-        sta pair
-        lda #0
-        sta todo
-        sta sign
+        jsr Plain
         lda #28
         sta pos
         lda #29
@@ -257,7 +251,14 @@ Page    lda #0                  ; so that no page goes by unread
         ldx page
         lda PageSign,x
         sta sign
-        ldy #72-65
+        beq .grey
+        tay                     ; each pair has a colour, for its counter and its words
+        lda Hues-1,y
+        sta hue
+        ora #8
+        sta ink
+        tya
+.grey   ldy #72-65
         jsr Sign
         lda page
         bne .some
@@ -356,6 +357,7 @@ End     jsr Plain
         ldx #8
         ldy #9
         jmp Noise
+Hues    .byte PAST_HUE, MIND_HUE, WHY_HUE, NEXT_HUE, TRY_HUE
 PageSign .byte 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 0       ; beside the words
 Beside  .byte -6, -1, 1, 6      ; behind, over, under, ahead
 Corner  .byte -7, 5, -5, 7      ; and the corner after each, going round
@@ -481,6 +483,10 @@ Plain   lda #$80
         sta todo
         sta sign
         sta pos+1
+        lda #BLUE
+        sta hue
+        lda #WORDS
+        sta ink
         rts
 
 ; Choose: left and right through the four, and fire.
@@ -584,5 +590,7 @@ Look    lda held
         tax
 .r      rts
 
-        include "bigptr.inc"
         include "signs.inc"
+        ALIGN 256               ; eight tables of 36, and none may cross a page: Large has no cycle for it
+        ds 4
+        include "bigptr.inc"

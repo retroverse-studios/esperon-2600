@@ -97,17 +97,22 @@ class Game(Lab):
             out.append(" ".join(uncells("".join(GLYPH.get(c, "?") for c in cell)).split()))
         return tuple(out)
 
+    def titled(self, name, choice):
+        """the title: its upper line is the name and how it works, by turns"""
+        said = self.said()
+        assert said in ((name, choice), ("DOWN: HOW IT WORKS", choice)), said
+
     def now(self):
         return [self.z("pos"), self.z("pos", 1)], [self.z("purse"), self.z("purse", 1)], self.z("pot"), [self.z("stuck"), self.z("stuck", 1)]
 
     def start(self, two):
         self.frames(20)
-        assert self.said() == ("ESPERON", "< YOUR FORTUNE >"), self.said()
+        self.titled("ESPERON", "< YOUR FORTUNE >")
         self.press("R")
-        assert self.said() == ("THE GAME OF HOPE", "< ONE PLAYER >"), self.said()
+        self.titled("THE GAME OF HOPE", "< ONE PLAYER >")
         if two:
             self.press("L"); self.press("L")            # round the other way
-            assert self.said() == ("THE GAME OF HOPE", "< TWO PLAYERS >"), self.said()
+            self.titled("THE GAME OF HOPE", "< TWO PLAYERS >")
         self.press(fire=True)
 
     def turn(self, rules, two, rng, dice=None, moved=False, way=None):

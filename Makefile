@@ -15,7 +15,11 @@ $(GEN)/say.inc: tools/data.py tools/font.py tools/pictures.py tools/large.py too
 	@mkdir -p $(GEN)
 	python3 tools/data.py $(GEN)
 
-$(ROM): $(SRC) $(GEN)/font.inc $(GEN)/say.inc
+$(GEN)/how_pic.inc: tools/how.py tools/font.py words/how.txt
+	@mkdir -p $(GEN)
+	python3 tools/how.py $@
+
+$(ROM): $(SRC) $(GEN)/font.inc $(GEN)/say.inc $(GEN)/how_pic.inc
 	dasm src/main.asm -Isrc -I$(KIT)/src -I$(GEN) -I$(DASM_INC) -f3 -v0 -o$@ -lbuild/esperon.lst -sbuild/esperon.sym
 	@size=$$(wc -c < $@); if [ $$size -ne 32768 ]; then echo "FAIL: ROM is $$size bytes, not 32768"; exit 1; fi
 
@@ -24,6 +28,7 @@ test: $(ROM)
 	python3 tests/test_fair.py
 	python3 tests/test_fortune.py
 	python3 tests/test_game.py
+	python3 tests/test_how.py
 
 # The web page's copies of the cartridge, its words and pictures, the things to print, and its document pages.
 # Needs Pillow, Node, pandoc, Chrome, pdftoppm and the studio's landing-kit beside this folder.

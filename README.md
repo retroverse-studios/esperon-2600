@@ -4,21 +4,21 @@ Lenormand cards for the Atari 2600, and the dice game they came from. Thirty-six
 
 **[Its page](https://esperon-2600.retroverse.studio/)**, where the machine is still under a dust sheet. [Its manual](https://esperon-2600.retroverse.studio/manual.html), [its report page](https://esperon-2600.retroverse.studio/report.html) and [the things to print](https://esperon-2600.retroverse.studio/print.html) are open.
 
-**Status, 2026-12-27:** it tells a fortune and sends it to a phone, and the board game plays from beginning to end, against the cartridge or between two people. There are a [manual](MANUAL.md), a box and labels, a booklet of what the cards mean, a poster, and a pack to cut out. A title picture and its own page are still to come. The [brief](BRIEF.md) says what is planned and the [journal](JOURNAL.md) tells how it goes.
+**Status, 2026-12-28:** it tells a fortune and sends it to a phone, and the board game plays from beginning to end, against the cartridge or between two people. There are a [manual](MANUAL.md), a box and labels, a booklet of what the cards mean, a poster, and a pack to cut out. A title picture and its own page are still to come. The [brief](BRIEF.md) says what is planned and the [journal](JOURNAL.md) tells how it goes.
 
 ## Try it
 
 `stella -bs 3E downloads/esperon.bin`, a 32K cartridge. The arrow keys and the space bar are the joystick, and F2 is RESET (Fn+F2 on a Mac laptop).
 
-Left and right on the title choose a fortune, a game for one or a game for two. Fire begins.
+Left and right on the title choose a fortune, a game for one or a game for two. Fire begins. Down shows how it works, on one page.
 
 ### Your fortune
 
 1. Say which card is you, the gentleman or the lady.
 2. Think of a question, and hold fire to shuffle. Let go when you like.
 3. All 36 cards are laid out, and a red counter marks yours. Fire or right turns the page, and left goes back.
-4. The card on your left is the past. The one above is what is on your mind, the one below is the reason why, and the one on your right is what is next. Each place has a sign of its own beside the words. Each card is read with the corner beside it, and the corner gives it its colouring: the Tower and the Rider are "An office, on its way to you."
-5. Each pair has two pages. The first marks the two cards in blue on the board and names them. The second shows them large and in colour, the first upper left and its companion lower right, with their sentence below.
+4. The card on your left is the past. The one above is what is on your mind, the one below is the reason why, and the one on your right is what is next. Each place has a sign and a colour of its own. Each card is read with the corner beside it, and the corner gives it its colouring: the Tower and the Rider are "An office, on its way to you."
+5. Each pair has two pages. The first marks the two cards on the board, in the pair's colour, and names them. The second shows them large and in colour, the first upper left and its companion lower right, with their sentence below.
 6. The card ahead of you suggests something to try.
 7. The last page has all four sentences and the advice together, to read from top to bottom.
 8. Then choose with left and right: send it to a phone, read it again, look at any of the 36 cards, or start again.
@@ -27,12 +27,12 @@ Left and right on the title choose a fortune, a game for one or a game for two. 
 
 To make sense of it, join the four into one story about your question:
 
-| Sign and label | Where the cards lie | What it is about | One reading |
+| Sign, label and colour | Where the cards lie | What it is about | One reading |
 | --- | --- | --- | --- |
-| hourglass, PAST | left | what has been | The House and the Fox: "Your own house, and not quite honest." |
-| thought bubble, MIND | above | what you are thinking about | The Tree and the Dog: "A deep root, and you can trust it." |
-| ?, WHY | below | what is underneath it all | The Stork and the Snake: "A change, with a twist in it." |
-| arrow, NEXT | right | what is coming | The Birds and the Bear: "A conversation, with real weight." |
+| hourglass, PAST, blue | left | what has been | The House and the Fox: "Your own house, and not quite honest." |
+| thought bubble, MIND, violet | above | what you are thinking about | The Tree and the Dog: "A deep root, and you can trust it." |
+| ?, WHY, gold | below | what is underneath it all | The Stork and the Snake: "A change, with a twist in it." |
+| arrow, NEXT, green | right | what is coming | The Birds and the Bear: "A conversation, with real weight." |
 
 The cards do not know your question. They give you four hints, and you decide what each has to do with it. Here is one way to tell this reading. Something at home was not quite straight. You are thinking about an old tie that you can trust. Things are shifting underneath, and a serious talk is on the way. The advice was "Ring them up." Somebody else would tell it differently, and that is the game.
 
@@ -44,7 +44,7 @@ The cards do not know your question. They give you four hints, and you decide wh
 4. At the Heart, choose the gentleman or the lady.
 5. The first to the Anchor, card 35, takes the pot. You must arrive forwards: a throw past card 36 is walked back.
 
-`make` builds it, with [dasm](https://dasm-assembler.github.io/) and Python 3. `make test` checks that the dice and the shuffle are fair, has fortunes told and compares every page with the cards as they lie, checks every dot and colour of the 36 large cards, checks the QR code square by square, and plays whole games and every card by the joystick against the rules written a second time. What the cards say and do in the game is in [`words/cards.txt`](words/cards.txt), what they say in a reading is in [`words/readings.txt`](words/readings.txt), their small pictures are in [`tools/pictures.py`](tools/pictures.py), and the large ones are in [`tools/large.py`](tools/large.py). `kit/` is the lab kit that the other machines are built on.
+`make` builds it, with [dasm](https://dasm-assembler.github.io/) and Python 3. `make test` checks that the dice and the shuffle are fair, has fortunes told and compares every page with the cards as they lie, checks every dot and colour of the 36 large cards, checks the QR code square by square, reads the page about how it works dot by dot, and plays whole games and every card by the joystick against the rules written a second time. What the cards say and do in the game is in [`words/cards.txt`](words/cards.txt), what they say in a reading is in [`words/readings.txt`](words/readings.txt), how it works is in [`words/how.txt`](words/how.txt), their small pictures are in [`tools/pictures.py`](tools/pictures.py), and the large ones are in [`tools/large.py`](tools/large.py). `kit/` is the lab kit that the other machines are built on.
 
 ## The rules
 

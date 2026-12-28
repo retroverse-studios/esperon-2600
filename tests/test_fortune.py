@@ -27,7 +27,8 @@ WAYS = [("THE PAST:", (0, -1), (-1, -1)), ("ON YOUR MIND:", (-1, 0), (-1, 1)),
 
 
 BIG = [[(*(pictures.bits(dots[k:k + 8]) for k in (0, 8, 16)), ink) for dots, ink in p] for p in large.large()]
-GRP0, GRP1, COLUP0, NUSIZ1, ENAM1 = 0x1B, 0x1C, 0x06, 0x05, 0x1E
+GRP0, GRP1, COLUP0, COLUP1, NUSIZ1, ENAM1 = 0x1B, 0x1C, 0x06, 0x07, 0x05, 0x1E
+HUES = [0x94, 0x64, 0x24, 0xC4, 0x04]           # past, mind, why, next and something to try: the counter. The words are 8 brighter
 
 
 def name(n):
@@ -77,6 +78,19 @@ class Teller(Game):
         rows = [["".join("#" if (x, t + y) in lit else "." for x in range(n)) for y in range(8)] for t in tops]
         return [0 if not any("#" in r for r in s) else 1 + [[r[:n] for r in p] for p in pictures.signs()].index(s) for s in rows]
 
+    def colours(self):
+        """The colour of the blue counter, if there is one on, and of each line of words from the top"""
+        counter, now, words = None, None, []
+        for _, line in sorted(self.sent().items()):
+            for _, r, v in line:
+                if r == COLUP1:
+                    now = v
+            if any(r == ENAM1 and v & 2 for _, r, v in line):
+                counter = now                       # its colour comes later on the same line, and before the first card
+            if sum(r in (GRP0, GRP1) for _, r, _ in line) == 6 and not any(r == 0x08 for _, r, _ in line):
+                words.append(now)                   # no playfield colour on it: not the board, nor a large card
+        return counter, [v for i, v in enumerate(words) if not i or v != words[i - 1]]
+
     def marked(self):
         """Which cards the blue counter marks, 1 to 36."""
         c, two, rows = (self.z("xs", 1) - 40) // 16, 0, []
@@ -93,7 +107,7 @@ class Teller(Game):
 
     def begin(self, me, hold):
         self.frames(30)
-        assert self.said() == ("ESPERON", "< YOUR FORTUNE >"), self.said()
+        self.titled("ESPERON", "< YOUR FORTUNE >")
         self.press(fire=True)
         self.until(lambda: self.z("room") == 1 and not self.z("clearing"))
         self.frames(3)
@@ -128,6 +142,9 @@ class Teller(Game):
             assert self.large() == cards, (i, cards)
             self.frames(3)
             assert blue is None or self.marked() == blue, (i, blue, self.marked())
+            hue = HUES[(i - 1) // 2] if 0 < i < 11 else None
+            if i < 10:
+                assert self.colours() == (hue if blue else None, [hue + 8 if hue is not None else 0x2E]), (i, self.colours())
             if i == 10:
                 assert self.z("todo")               # still being written: back, and on again
                 self.press("L"); self.frames(12)
@@ -138,6 +155,7 @@ class Teller(Game):
                 assert self.said([r + d for r in (4, 20, 36, 52) for d in (0, 7)], 2) == whole, (self.said([r + d for r in (4, 20, 36, 52) for d in (0, 7)]), whole)
                 assert self.signs([2, 18, 34, 50, 65], 6) == [1, 2, 3, 4, 5]
                 assert self.said(signs=2) == words and self.z("view") == 0x20
+                assert self.colours() == (None, [h + 8 for h in HUES]), self.colours()
             if i in (3, 4):                         # back a page, and on again
                 self.press("L"); self.frames(9)
                 assert self.said(signs=2) == pages[i - 1][0] and self.large() == pages[i - 1][2], self.said()

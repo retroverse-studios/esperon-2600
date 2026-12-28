@@ -1,0 +1,13 @@
+# The page behind DOWN on the title. A blank line ends a part: its first line is the heading.
+# All the Fortune Machines have the same three headings, in the same colours.
+WHAT YOU DO
+THINK OF A QUESTION, THEN
+HOLD FIRE TO SHUFFLE.
+
+WHAT IT DOES
+IT READS THE EIGHT CARDS
+AROUND YOURS, IN PAIRS.
+
+WHAT IT IS FOR
+JOIN THE FOUR LINES INTO
+A STORY THAT FITS YOU.

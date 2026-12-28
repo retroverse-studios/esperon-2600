@@ -1,23 +1,27 @@
 ; words.inc: the page with all of the reading. No board: the kit's whole picture, which is words, in five bands,
 ; each in the colour that its pair had. It is the kit's own loop, without the cursor.
 ; Between two bands is a blank row, and the colour changes there.
+; TwoLines is the lowest two bands of it, under the board: a colour for each line of words, from ink and upink.
 
         SUBROUTINE
-AllWords lda #RAM_PIC
+TwoLines ldx #1
+        ldy #14                 ; row 15 is blank
+        bne .go                 ; always
+AllWords ldx #5
+        ldy #78                 ; it is late, so the first row, which is blank, is not drawn either
+.go     stx krow
+        lda #RAM_PIC
         sta $3E
-        lda #5
-        sta krow
-        ldy #79                 ; it is late, so the first row, which is blank, is not drawn either
         sta WSYNC
-.band   lda #0                  ; the row above may have ended in letters
-        sta GRP0
-        sta GRP1
-        dey
-        dec krow
-        bmi .end
-        ldx krow
-        lda BandInk,x
-        sta COLUP0
+.band   ldx krow
+        lda ink
+        cpx #1
+        bcc .own
+        lda upink
+        cpx #2
+        bcc .own
+        lda BandInk-2,x
+.own    sta COLUP0
         sta COLUP1
         lda BandEnd,x
         sta kt
@@ -70,8 +74,13 @@ AllWords lda #RAM_PIC
             ECHO "the loop of the page of words crosses a page, at", .row
             ERR
         ENDIF
-        beq .band               ; always
+        lda #0                  ; the row above may have ended in letters
+        sta GRP0
+        sta GRP1
+        dey
+        dec krow
+        bmi .end
+        jmp .band               ; too far for a branch
 .end    sta WSYNC
         jmp HiEnd
-BandEnd .byte 0, 15, 30, 46, 62 ; from the bottom: something to try, next, why, mind and past
-BandInk .byte TRY_HUE+8, NEXT_HUE+8, WHY_HUE+8, MIND_HUE+8, PAST_HUE+8
+; BandEnd and BandInk are at the end of zoom.inc, whose loops must each stay within a page.

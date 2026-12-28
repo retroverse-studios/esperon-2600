@@ -9,6 +9,9 @@ third   = pDH+1
 from    = loud+1
 which   = from+1
 ; The kernel's, in the kit's text scratch, which is idle while the picture is drawn.
+; Two bytes of the kit's that nothing here uses: there is no cursor, and no multiplying.
+ink     = cur                   ; the colour of the lower line of words,
+upink   = mb                    ; and of the upper one
 kt      = mw
 en0     = ys                    ; bit 1: is each counter in this row of cards? The next bit is the next row's
 en1     = ys+1
@@ -36,7 +39,6 @@ view    ds 1                    ; 1: the dice are over the board. $80: the board
 xs      ds 2                    ; where each counter is on the screen,
 ys      ds 2                    ; and in which row: 2 for the top one, 4, 8 and so on
 menu    ds 1                    ; the title's choice: a fortune, one player, two
-ink     ds 1                    ; the colour of the two lines of words
 ptr     ds 12                   ; six pictures, for the kernel
 tail    ds 2                    ; the right half of the second line, if it is from somewhere else
 pair    ds 1                    ; NUSIZ for the blue counter: $20 marks one card, $21 the next one too, and $60 the one below

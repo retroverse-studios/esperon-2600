@@ -76,3 +76,7 @@
 - **64K.** That is five more slices than 32K had, so the cartridge is twice the size and ten slices are empty.
 - **Eyes.** The first ones were neat and almost invisible. The console shows every other line of each part of the picture, so anything one row high is half gone. They are four and five rows high now.
 - **Left alone.** Before the shuffle, two minutes with nothing touched bring the fox back. After that the cards wait for as long as you like, and so does a game.
+
+**White tells, yellow does, 2026-12-28.** Michael asked if the two lines of words could follow a standard: white for information, yellow for the stick and fire. There was none. So all five Fortune Machines have one rule now, in `tools/ink.py`, and one test for it.
+
+- Both lines were always one colour, because the lab kit draws them together. The page with the whole reading already changed colour between its parts, so the two lines are drawn by the end of that same loop. The table under the cards is black now, also Michael's idea, and the cards stand out more.

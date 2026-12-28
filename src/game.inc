@@ -26,8 +26,6 @@ GaInit  lda #0
         sta who
         lda #$20
         sta pair
-        lda #WORDS
-        sta ink
         jsr Home
         ldx menu                ; the title's choice: 1 one player, 2 two
         dex
@@ -67,7 +65,15 @@ GaWork  cmp #0
         jmp Words
 
         SUBROUTINE
-TellAnd jsr Tell
+TellAnd ldx #TELLS              ; white, but the turn of somebody with a joystick is yellow
+        stx ink
+        cmp #SAY_ESP
+        beq .tells
+        cmp #SAY_BLUE+1
+        bcs .tells
+        ldx #DOES
+.tells  stx upink
+        jsr Tell
         lda #<line
         sta two
         sta tail
@@ -378,6 +384,10 @@ Offer   ldx which
         sta pos,x
         sec
         sbc #1
+        ldx #DOES
+        stx ink
+        ldx #TELLS
+        stx upink
         ldx #SL_CARDS           ; its name
         jsr Say
         ldy #23
@@ -482,6 +492,9 @@ Walk    lda clock
         sty stuck,x
 .alone  sec
         sbc #1
+        ldx #TELLS
+        stx ink
+        stx upink
         ldx #SL_CARDS           ; what the card says
         jsr Say
         lda #S_CARD
@@ -530,7 +543,9 @@ Walk    lda clock
         ldx #7
         ldy #30
         jmp Noise
-.heart  lda #SAY_PICK
+.heart  lda #DOES
+        sta ink
+        lda #SAY_PICK
         jsr Tell
         lda #S_HEART
         jmp Go

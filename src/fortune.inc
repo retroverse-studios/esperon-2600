@@ -278,6 +278,7 @@ Page    lda #0                  ; so that no page goes by unread
         sta hue
         ora #8
         sta ink
+        sta upink
         tya
 .grey   ldy #72-65
         jsr Sign
@@ -506,8 +507,10 @@ Plain   lda #$80
         sta pos+1
         lda #BLUE
         sta hue
-        lda #WORDS
+        lda #DOES
         sta ink
+        lda #TELLS
+        sta upink
         rts
 
 ; Choose: left and right through the four, and fire.
@@ -552,6 +555,8 @@ Choose  lda clock
         sta at
         jsr PosOf
         sta pos+1
+        lda #DOES
+        sta upink
         lda #SAY_LOOK
         jsr Tell
         lda #F_LOOK
@@ -601,6 +606,9 @@ Look    lda held
         jsr PosOf
         sta pos+1
         jsr .tick
+        lda #TELLS
+        sta ink
+        sta upink
         lda deal,x
         ldx #SL_MEAN
         jmp Say

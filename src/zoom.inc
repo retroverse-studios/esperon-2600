@@ -168,3 +168,7 @@ Zoom    lda #SL_FORTUNE         ; where the pointers are
         bit kt                  ; 70
         sta HMOVE               ; 73
         jmp Below
+
+; The page of words': where each band ends, and its colour.
+BandEnd .byte 0, 6, 15, 30, 46, 62      ; from the bottom: something to try, in two, and next, why, mind and past
+BandInk .byte NEXT_HUE+8, WHY_HUE+8, MIND_HUE+8, PAST_HUE+8

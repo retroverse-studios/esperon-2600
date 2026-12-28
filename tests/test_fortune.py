@@ -15,6 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(ROOT, "tests"), os.path.join(ROOT, "kit", "tools"), os.path.join(ROOT, "tools")]
 import data                                     # noqa: E402
 import large, pictures, qr                      # noqa: E402
+from ink import DOES, TELLS                     # noqa: E402
 from labtest import report                      # noqa: E402
 from test_game import Game, ROM, SYM, CARDS     # noqa: E402
 from test_fair import stir                      # noqa: E402
@@ -144,7 +145,7 @@ class Teller(Game):
             assert blue is None or self.marked() == blue, (i, blue, self.marked())
             hue = HUES[(i - 1) // 2] if 0 < i < 11 else None
             if i < 10:
-                assert self.colours() == (hue if blue else None, [hue + 8 if hue is not None else 0x2E]), (i, self.colours())
+                assert self.colours() == (hue if blue else None, [hue + 8] if hue is not None else [TELLS, DOES]), (i, self.colours())
             if i == 10:
                 assert self.z("todo")               # still being written: back, and on again
                 self.press("L"); self.frames(12)

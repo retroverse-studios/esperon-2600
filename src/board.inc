@@ -10,13 +10,14 @@
 ; moves them back. A row is 2 lines of table, 13 of picture, and 5 for the counters.
 ; The dice take the place of the third row and the fourth.
 
-TABLE   = $D0
+TABLE   = $00
 CARD    = $0E
 INK_A   = $00
 INK_B   = $42
 RED     = $44
 BLUE    = $84
-WORDS   = $2E
+TELLS   = $0E                   ; words that tell you something, and words about the stick and fire. tools/ink.py has the rule
+DOES    = $1C
 PAST_HUE = $94                  ; a reading's five parts: the counter's colour, on a white card. The words are 8 brighter
 MIND_HUE = $64
 WHY_HUE = $24
@@ -292,9 +293,7 @@ Below    sta HMCLR
         sta NUSIZ1
         lda #$10
         sta CTRLPF
-        lda ink
-        sta COLUP0
-        sta COLUP1
+        sta WSYNC
         jmp GaGive
 
 ; The dice: 40 lines, in place of two rows of cards.

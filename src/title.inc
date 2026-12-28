@@ -76,9 +76,6 @@ tslice  = tlight+8              ; the slice of the picture
         lda #0                  ; a blank row, and then the words
         sta GRP0
         sta GRP1
-        lda ink
-        sta COLUP0
-        sta COLUP1
         sta WSYNC
         jmp GaGive
 .zone
@@ -109,7 +106,7 @@ TiInit  lda rnd                 ; the cards and the dice turn from here on
         sta state
         sta view
         sta loud
-        lda #WORDS
+        lda #DOES
         sta ink
         lda #SL_MENU
         sta tslice
@@ -126,6 +123,8 @@ TiSay   stx keep
         sta two+1
         sta tail+1
         ldx keep
+        lda TiInk,x
+        sta upink
         lda TiSayLo,x
         sta one
         lda TiSayHi,x

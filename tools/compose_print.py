@@ -36,7 +36,7 @@ W, H = 1500, 2000
 INK, PAPER, DIM = (10, 32, 16), (251, 243, 228), (168, 204, 160)
 GOLD, RED = (244, 207, 92), (240, 116, 50)       # the tag line, and the bullets
 COLUMN = [3, 33, 27, 14, 35]     # the cards down the side: the ship, the key, the letter, the fox, the anchor
-CLOTH = (20, 60, 0)
+CLOTH = (0, 0, 0)                 # the table under the cards, black as on the cartridge
 TTC = "/System/Library/Fonts/Supplemental/Futura.ttc"
 TITLE = "ESPERON"
 KIND = "36 CARDS THAT TELL A FORTUNE, AND A DICE GAME"
@@ -81,7 +81,7 @@ def window(w, h, focus=FOCUS):
 
 
 def beside(img, x0, x1, top, bottom, gap):
-    """The painting, with a column of the cartridge's cards on the green down its right side."""
+    """The painting, with a column of the cartridge's cards on the black table down its right side."""
     wide, d = round((x1 - x0) * 0.2), ImageDraw.Draw(img)
     d.rectangle([x1 - wide, top, x1, bottom], fill=CLOTH)
     step, edge = (bottom - top) / len(COLUMN), round(wide * 0.09)

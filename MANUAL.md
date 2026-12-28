@@ -8,7 +8,7 @@ The shuffle and the dice are fair. The meanings are the usual ones, in our own w
 
 <div class="pair">
 <img src="site/img/m-title.png" alt="The title screen: ESPERON over a fox on a harbour wall at night, with a ship, an open letter and the moon, and the words FIRE: TAKE A CARD and YOUR FORTUNE">
-<img src="site/img/m-who.png" alt="All 36 cards on green, in six rows of six, with a red mark on the gentleman and a blue one on the lady, and WHICH CARD IS YOU?">
+<img src="site/img/m-who.png" alt="All 36 cards on black, in six rows of six, with a red mark on the gentleman and a blue one on the lady, and WHICH CARD IS YOU?">
 </div>
 
 Plug a joystick into the left port and turn the console on. A fox is sitting on the harbour wall with a letter. It says it found it like that. Left and right choose what to do, and fire begins.
@@ -27,6 +27,8 @@ Plug a joystick into the left port and turn the console on. A fox is sitting on 
 | Nothing at all, for two minutes | Before you shuffle, the title comes back for the next person. After that your cards wait for you | The game waits for you |
 
 On the title, SELECT moves to the next choice and RESET begins, as fire does.
+
+**The colours of the words.** White tells you something. Yellow is something to do with the stick or fire. Each part of your fortune has a colour of its own, which is in the table further down.
 
 **In a hurry?** Push down on the title. One page says what you do, what the cartridge does with it, and what the answer is for. Push down again and it draws a QR code. Point a phone at it, and this manual opens there. Fire goes back.
 

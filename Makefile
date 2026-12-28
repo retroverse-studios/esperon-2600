@@ -11,7 +11,7 @@ all: $(ROM)
 $(GEN)/font.inc: tools/font.py $(KIT)/tools/make_font.py
 	@mkdir -p $(GEN)
 	python3 tools/font.py $@
-$(GEN)/say.inc: tools/data.py tools/font.py tools/pictures.py tools/large.py tools/qr.py words/cards.txt words/readings.txt
+$(GEN)/say.inc: tools/data.py tools/font.py tools/pictures.py tools/large.py tools/qr.py words/cards.txt words/readings.txt tools/ink.py
 	@mkdir -p $(GEN)
 	python3 tools/data.py $(GEN)
 
@@ -19,7 +19,7 @@ $(GEN)/how_pic.inc: tools/how.py tools/font.py words/how.txt
 	@mkdir -p $(GEN)
 	python3 tools/how.py $@
 
-$(GEN)/title_say.inc: tools/title.py tools/data.py tools/font.py
+$(GEN)/title_say.inc: tools/title.py tools/data.py tools/font.py tools/ink.py
 	@mkdir -p $(GEN)
 	python3 tools/title.py $(GEN)
 
@@ -34,6 +34,7 @@ test: $(ROM)
 	python3 tests/test_fortune.py
 	python3 tests/test_game.py
 	python3 tests/test_how.py
+	python3 tests/test_ink.py
 
 # The web page's copies of the cartridge, its words and pictures, the things to print, and its document pages.
 # Needs Pillow, Node, pandoc, Chrome, pdftoppm and the studio's landing-kit beside this folder.

@@ -147,6 +147,8 @@ def picture(n):
 
 def main(out):
     from data import say, table
+    from ink import does, ink
+    assert all(map(does, OPTIONS))
     head = "; Made by tools/title.py. Do not edit.\n"
     for n in range(6):
         g = picture(n)                          # a strip of 8 dots is 63 bytes, the bottom row first, and one over: four to a page
@@ -156,7 +158,7 @@ def main(out):
         f.write(head + f"TI_ZONES = {len(HUE)}\nTI_SCENE = {SCENE}\n" + table("", [y // 3 for y in reversed(range(H))]))
     with open(os.path.join(out, "title_say.inc"), "w") as f:
         f.write(head + f"TI_SAYS = {len(SAY)}\nTI_LOOKS = {len(LOOKS)}\n" + table("TiHue", HUE) + table("TiLook", [a for a, _ in LOOKS]) + table("TiLong", [b for _, b in LOOKS])
-                + "TiWords\n" + "".join(map(say, SAY + [GAME] + OPTIONS)))
+                + table("TiInk", [ink(t) for t in SAY + [GAME]]) + "TiWords\n" + "".join(map(say, SAY + [GAME] + OPTIONS)))
 
 
 def look(path, scale=3):

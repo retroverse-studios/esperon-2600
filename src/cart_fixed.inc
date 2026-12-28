@@ -20,7 +20,7 @@ GaKernel
         jmp Board
 GaGive  jsr Return              ; long after the HMOVE that put the sprites back
         sta HMCLR
-        jmp HiTail
+        jmp TwoLines
         include "words.inc"
         include "zoom.inc"
 

@@ -29,6 +29,7 @@ RAM_QR          = 1             ; the RAM bank it is shown from
 ROOM_FORTUNE    = 1
 ROOM_QR         = 2
 ROOM_HOW        = 3
+HOW_BACK        = 0             ; and where it goes back to
 
 KIT_SCANLINES   = 1             ; a picture that does not flicker
 KIT_NO_MULTIPLY = 1

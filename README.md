@@ -10,7 +10,7 @@ Lenormand cards for the Atari 2600, and the dice game they came from. Thirty-six
 
 `stella -bs 3E downloads/esperon.bin`, a 32K cartridge. The arrow keys and the space bar are the joystick, and F2 is RESET (Fn+F2 on a Mac laptop).
 
-Left and right on the title choose a fortune, a game for one or a game for two. Fire begins. Down shows how it works, on one page.
+Left and right on the title choose a fortune, a game for one or a game for two. Fire begins. Down shows how it works, on one page, and down again draws a QR code that opens the manual on a phone.
 
 ### Your fortune
 

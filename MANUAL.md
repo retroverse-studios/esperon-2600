@@ -22,13 +22,17 @@ Plug a joystick into the left port and turn the console on. Left and right choos
 | Fire, held and let go | Shuffles the cards | Shakes the dice and throws them |
 | Fire | Turns the page | Takes the move |
 | Left, right | Pages back and on. Choices | Which die to move by |
-| Down, on the title | How it works, on one page | How it works |
+| Down, on the title | How it works, on one page. Down again: a code for this manual | How it works |
 | RESET | Back to the title | Back to the title |
 
-**In a hurry?** Push down on the title. One page says what you do, what the cartridge does with it, and what the answer is for. Fire goes back.
+**In a hurry?** Push down on the title. One page says what you do, what the cartridge does with it, and what the answer is for. Push down again and it draws a QR code. Point a phone at it, and this manual opens there. Fire goes back.
 
 <div class="pair">
 <img src="site/img/m-how.png" alt="WHAT YOU DO in yellow, WHAT IT DOES in blue and WHAT IT IS FOR in green, with two lines under each">
+<img src="site/img/m-manual.png" alt="A QR code in dark blue on white, filling the screen">
+</div>
+
+<div class="pair">
 <img src="site/img/m-ask.png" alt="The 36 cards, and THINK OF A QUESTION. HOLD FIRE TO SHUFFLE">
 </div>
 

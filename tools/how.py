@@ -3,7 +3,7 @@
     python3 tools/how.py OUT.inc            the picture and its colours, for the cartridge
     python3 tools/how.py OUT.png WORDS...   how it will look, for each words/how.txt given
 
-Three parts, each a heading and two lines, and a line at the bottom. words/how.txt has them. The letters are the
+Three parts, each a heading and two lines, and a line at the bottom. Behind it is the QR code for the manual. words/how.txt has them. The letters are the
 cartridge's own, set close together, so that a line holds about 26 of them and not 24.
 """
 import os, sys
@@ -11,11 +11,13 @@ import os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(ROOT, "tools")]
 from font import G, HALVES                  # noqa: E402
+import qr                                   # noqa: E402
 
 WIDE, HIGH = 96, 80
 PARTS = [(0x1A, 0x1E), (0x9A, 0x9E), (0xCA, 0xCE)]     # yellow, blue, green: the heading, and its two lines
 FOOT = 0x0A
-FOOT_WORDS = ("FIRE: BACK", "SEE MANUAL")
+FOOT_WORDS = ("FIRE: BACK", "DOWN: MANUAL")
+MANUAL = "manual.html"                      # on the cartridge's own site. The site packs small in capitals, but a page's name cannot be
 
 
 def glyph(ch):
@@ -62,6 +64,11 @@ def page(path):
     return ["".join(r) for r in dots], ink
 
 
+def code():
+    """the squares of the QR code, from the top row: always the same, since the address is"""
+    return qr.code(3, qr.alnum(qr.SITE) + qr.octets(MANUAL))
+
+
 def main(out):
     dots, ink = page(os.path.join(ROOT, "words", "how.txt"))
     with open(out, "w") as f:
@@ -72,6 +79,10 @@ def main(out):
             put(f, f"How{s}", [int(r[s * 8:s * 8 + 8].replace(".", "0").replace("#", "1"), 2) for r in reversed(dots)])
         f.write("        ALIGN 256\n")
         put(f, "HowInk", ink[::-1])
+        g = code()
+        f.write(f"; The manual's address as a QR code: six strips of playfield, each from the bottom row up\nHOW_N = {len(g)}\n")
+        put(f, "HowCode", qr.picture(3, g))
+        f.write("        IF >HowCode != >[* - 1]\n            ECHO \"the manual's code crosses a page\"\n            ERR\n        ENDIF\n")
 
 
 def put(f, name, vals):

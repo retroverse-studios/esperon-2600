@@ -18,6 +18,8 @@
 <link rel="stylesheet" href="docs.css">
 <script>if (/^#\d{20}$/.test(location.hash)) location.replace("report.html" + location.hash);
 if (location.hash === "#pack") location.replace("report.html#make");</script>
+<link rel="stylesheet" href="trailer/player.css">
+<script src="trailer/player.js" defer></script>
 </head>
 <body style="--light: #8fd0a8; --dark: #12301f">
 <nav class="bar">
@@ -28,13 +30,14 @@ if (location.hash === "#pack") location.replace("report.html#make");</script>
   <a href="print.html">Print</a>
   <a href="ai-use.html">How made</a>
 </nav>
-<header>
+<header data-trailer-stage>
   <div class="words">
     <p class="kind">Lenormand cards for the Atari 2600</p>
     <h1>ESPERON</h1>
     <p class="line">Thirty-six cards with one plain picture each: a ship, a key, a fox, a letter. One card says little alone, so you read them in pairs.</p>
     <p class="state">It tells your fortune and sends it to your phone, and it plays the old dice game that the cards were first made for.</p>
-    <p class="act"><a class="go" href="#play">Take a card</a><a href="manual.html">Read the manual</a></p>
+    <p class="act"><a class="go" href="#play">Take a card</a><a href="manual.html">Read the manual</a>
+<!-- trailer --><a class="go plain" data-poster="trailer/esperon.jpg" data-trailer data-captions="trailer/esperon.vtt" href="trailer/esperon.mp4" aria-label="Watch the ESPERON trailer, 52 seconds">Watch the trailer <span class="rv-time">0:52</span></a><!-- /trailer --></p>
   </div>
   <div class="stand" id="stand"><img src="img/esperon.webp" width="520" height="1090" alt="Painting: an old penny arcade machine, lit from inside"></div>
 </header>

@@ -92,3 +92,5 @@
 - **The shuffle is the cartridge's own.** Where the cards end up depends on the moment the button is let go. A program worked out each time how they would lie, and let go when the letter lay by the fox.
 
 **A bigger one to go to, 2026-12-28.** ESPERON has a web version now, with a painted pack. The report page used to say that one was planned. It links there now, and takes the open reading with it.
+
+**2026-12-30, for fun.** Michael wanted to be sure that people know these are for fun. The manual and the web pages said so, and the cartridge did not. He asked for it to be done the same way in all seven. Under WHAT IT IS FOR, the page behind DOWN said "JOIN THE FOUR LINES INTO A STORY THAT FITS YOU." It starts with FUN. IT IS NOT SCIENCE. now. The web page has a part called "What this is", in the same words as the others, where it had one line at the foot.

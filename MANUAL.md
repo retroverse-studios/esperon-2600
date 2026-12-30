@@ -2,7 +2,7 @@
 
 Thirty-six old picture cards for the Atari 2600. Shuffle them and they tell your fortune. Hand somebody else the joystick and they are the board of a dice game, which is what they were first.
 
-The shuffle and the dice are fair. The meanings are the usual ones, in our own words, and there is no scientific evidence that any of it works. Nothing here predicts anything. If the cards say to ring your brother, that is still a nice thing to do.
+**It is for fun.** The shuffle and the dice are fair. The meanings are the usual ones, in our own words, and there is no scientific evidence that any of it works. Nothing here predicts anything. If the cards say to ring your brother, that is still a nice thing to do.
 
 ## Switch it on
 

@@ -37,7 +37,9 @@ if (location.hash === "#pack") location.replace("report.html#make");</script>
     <p class="line">Thirty-six cards with one plain picture each: a ship, a key, a fox, a letter. One card says little alone, so you read them in pairs.</p>
     <p class="state">It tells your fortune and sends it to your phone, and it plays the old dice game that the cards were first made for.</p>
     <p class="act"><a class="go" href="#play">Take a card</a><a href="manual.html">Read the manual</a>
-<!-- trailer --><a class="go plain" data-poster="trailer/esperon.jpg" data-trailer data-captions="trailer/esperon.vtt" href="trailer/esperon.mp4" aria-label="Watch the ESPERON trailer, 52 seconds">Watch the trailer <span class="rv-time">0:52</span></a><!-- /trailer --></p>
+<!-- trailer --><a class="go plain" data-poster="trailer/esperon.jpg" data-trailer data-captions="trailer/esperon.vtt" href="trailer/esperon.mp4" aria-label="Watch the ESPERON trailer, 52 seconds">Watch the trailer <span class="rv-time">0:52</span></a><!-- /trailer -->
+  <!-- third-voice:cta --><a class="" href="#song">Listen to the song</a><!-- /third-voice:cta -->
+</p>
   </div>
   <div class="stand" id="stand"><img src="img/esperon.webp" width="520" height="1090" alt="Painting: an old penny arcade machine, lit from inside"></div>
 </header>
@@ -133,7 +135,73 @@ if (location.hash === "#pack") location.replace("report.html#make");</script>
     <p>At the end, the Atari draws a QR code if you ask for it, and your fortune opens on your phone. No server gets it. The cards are in the part of the link after the #, and a browser keeps that part to itself.</p>
     <p>Have you got a pack of your own? <a href="report.html#make">Lay out nine cards</a>, and the same page reads them.</p>
   </section>
-  <section class="kin">
+  <!-- third-voice:song -->
+<section id="song" class="phone">
+  <h2>The song</h2>
+  <p><em>Thirty-Six Cards and Two Dice</em>, French cafe chanson. A fox on the harbour wall, 36 old picture cards read in pairs around your own (the past, your mind, the reason why, what comes next), and the dice race the cards were first made for. It is a song to listen to, not music from the cartridge.</p>
+  <audio controls preload="none" src="song/thirty-six-cards-and-two-dice.mp3" style="display:block;width:100%;max-width:36rem;margin:1rem 0"></audio>
+  <div class="act">
+    <a class="go" href="song/thirty-six-cards-and-two-dice.mp3" download>Download the MP3&nbsp;<small>6.1 MB</small></a>
+    <a class="" href="lyrics.html">The lyrics</a>
+  </div>
+  <details style="margin:1rem 0"><summary>The words</summary><p style="white-space:pre-line">There's a fox on the harbour wall, a ship, the moon aglow
+An open letter in its paws, it swears it found it so
+Left for the gentleman, right for the lady, which is you?
+Hold the button down to shuffle, let it go when you are through
+
+Thirty-six cards and two dice
+And a red mark where I sit
+The past is on my left, my mind's above
+And below, the why of it
+On my right is what comes next
+And a little thing to try
+The cards don't know my question
+But they help me wonder why
+
+The house beside the fox: my own house, not quite honest
+The tree beside the dog: a deep root, and I can trust it
+The stork beside the snake: a change, with a twist in it
+The birds beside the bear: a talk with real weight to it
+The card ahead says "Ring them up," so I'll ring my brother too
+If the cards are wrong, well, it's still a nice thing to do
+
+Thirty-six cards and two dice
+And a red mark where I sit
+The past is on my left, my mind's above
+And below, the why of it
+On my right is what comes next
+And a little thing to try
+The cards don't know my question
+But they help me wonder why
+
+If a card means nothing, leave it, come back at the end
+If it still means nothing, it was only a card, my friend
+Shuffle them again if it doesn't fit at all
+The cards will not be offended, nor the fox upon the wall
+
+Then hand the stick to someone else, the cards become a board
+Sixteen marks for each of you, and six into the pot are poured
+Take the left die or the right, or take them both and go
+The ship will sail you on to twelve, the snake will cost you, though
+The coffin and the mountain hold you right there where you are
+Land on the anchor, take the pot, the cross is one too far
+
+Thirty-six cards and two dice
+And a red mark where I sit
+The past is on my left, my mind's above
+And below, the why of it
+On my right is what comes next
+And a little thing to try
+The cards don't know my question
+But they help me wonder why
+
+Thirty-six cards and two dice
+And a fox who found it so</p></details>
+  <p class="small" style="font-size:.9em">Words and music made with generative AI models, and picked by ear by Michael Borck from three takes. <a href="https://third-voice.retroverse.studio/making-of.html">How the song was made</a> · <a href="https://third-voice.retroverse.studio/">A song for every game, on Third Voice</a> · CC BY-NC-SA 4.0</p>
+</section>
+<!-- /third-voice:song -->
+
+<section class="kin">
     <h2>The Fortune Machines</h2>
     <p>There is <a href="https://esperon.retroverse.studio/">a bigger ESPERON for the web</a>, with a painted pack and more ways to lay it out.</p>
     <p>ESPERON is one of eight, and all of them can be played. They stand together in <a href="https://fortune.retroverse.studio/">the arcade</a>.</p>
